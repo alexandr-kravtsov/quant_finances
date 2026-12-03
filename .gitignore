@@ -9,6 +9,7 @@ data/
 trade_flow_outputs_*/
 research/tradeflow/mark_6/outputs/local_forecasts.parquet
 research/tradeflow/mark_6/outputs/checkpoints*/
+research/tradeflow/mark_6/outputs/mark_6_4/local_forecasts.parquet
 # (Это автоматически игнорирует trade_flow_outputs_GAZP, trade_flow_outputs_SBER, и т.д.)
 
 # ==========================================

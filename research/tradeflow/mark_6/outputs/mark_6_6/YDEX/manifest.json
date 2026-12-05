@@ -1,0 +1,29 @@
+{
+  "run_id": "b531d8b5912d1eeb",
+  "ticker": "YDEX",
+  "objective": "sortino",
+  "downside_floor": 0.001,
+  "trial_budget": 250,
+  "policy_trials": 12,
+  "selected_trial": 172,
+  "best_active_trial": 172,
+  "scales": [
+    {
+      "name": "best",
+      "window": 1625,
+      "h": 1115,
+      "trial": 172,
+      "mode": "reverse",
+      "params": {
+        "threshold": 0.8572286647252781
+      },
+      "scale": 0.19991473807088583
+    }
+  ],
+  "fresh_test_start": null,
+  "max_entry_wait": 5.0,
+  "max_exit_wait": 5.0,
+  "annual_sessions": 252,
+  "elapsed_current_run_sec": 2180.875,
+  "cumulative_trial_compute_sec": 2096.494000000006
+}

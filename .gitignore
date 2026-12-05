@@ -9,7 +9,9 @@ data/
 trade_flow_outputs_*/
 research/tradeflow/mark_6/outputs/checkpoints*/
 # (Это автоматически игнорирует trade_flow_outputs_GAZP, trade_flow_outputs_SBER, и т.д.)
-
+research/tradeflow/mark_6/outputs/mark_6_6/GAZP/checkpoints*/
+research/tradeflow/mark_6/outputs/mark_6_6/YDEX/checkpoints*/
+research/tradeflow/mark_6/outputs/mark_6_6/SMLT/checkpoints*/
 # ==========================================
 # 4. СЕКРЕТЫ И КЛЮЧИ (Критически важно!)
 # ==========================================

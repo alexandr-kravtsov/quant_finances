@@ -3,7 +3,7 @@
   "ticker": "SMLT",
   "objective": "sortino",
   "downside_floor": 0.001,
-  "trial_budget": 500,
+  "trial_budget": 300,
   "policy_trials": 12,
   "selected_trial": 470,
   "best_active_trial": 470,
@@ -27,6 +27,6 @@
   "max_entry_wait": 5.0,
   "max_exit_wait": 5.0,
   "annual_sessions": 252,
-  "elapsed_current_run_sec": 2891.374999999999,
+  "elapsed_current_run_sec": 6.640999999999622,
   "cumulative_trial_compute_sec": 2585.604999999985
 }

@@ -27,6 +27,6 @@
   "max_entry_wait": 5.0,
   "max_exit_wait": 5.0,
   "annual_sessions": 252,
-  "elapsed_current_run_sec": 396.53099999999995,
+  "elapsed_current_run_sec": 25.28100000000086,
   "cumulative_trial_compute_sec": 2585.28600000001
 }

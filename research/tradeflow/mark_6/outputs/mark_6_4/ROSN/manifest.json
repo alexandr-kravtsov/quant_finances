@@ -1,0 +1,29 @@
+{
+  "run_id": "91438b1c4f99eff0",
+  "ticker": "ROSN",
+  "objective": "sortino",
+  "downside_floor": 0.001,
+  "trial_budget": 100,
+  "policy_trials": 12,
+  "selected_trial": 66,
+  "best_active_trial": 66,
+  "scales": [
+    {
+      "name": "best",
+      "window": 1765,
+      "h": 915,
+      "trial": 66,
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.9461425419468603
+      },
+      "scale": 0.17799384839859672
+    }
+  ],
+  "fresh_test_start": null,
+  "max_entry_wait": 5.0,
+  "max_exit_wait": 5.0,
+  "annual_sessions": 252,
+  "elapsed_current_run_sec": 1259.5,
+  "cumulative_trial_compute_sec": 1178.2960000000094
+}

@@ -3,7 +3,7 @@
   "ticker": "YDEX",
   "objective": "sortino",
   "downside_floor": 0.001,
-  "trial_budget": 250,
+  "trial_budget": 300,
   "policy_trials": 12,
   "selected_trial": 172,
   "best_active_trial": 172,
@@ -24,6 +24,6 @@
   "max_entry_wait": 5.0,
   "max_exit_wait": 5.0,
   "annual_sessions": 252,
-  "elapsed_current_run_sec": 2180.875,
-  "cumulative_trial_compute_sec": 2096.494000000006
+  "elapsed_current_run_sec": 414.20300000000134,
+  "cumulative_trial_compute_sec": 2494.506000000001
 }

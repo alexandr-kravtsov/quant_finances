@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "mark": "6.4",
+  "legacy_mark": "6.6",
+  "run_id": "ecab5ff1adbf8ecc",
+  "ticker": "VTBR",
+  "window_trades": 185,
+  "horizon_seconds": 375,
+  "policy": "reverse",
+  "policy_params": {
+    "threshold": 1.9461425419468603
+  },
+  "signal_scale": 0.07836710603575105,
+  "feature_order": [
+    "move",
+    "vol",
+    "tfi",
+    "count",
+    "activity",
+    "impact",
+    "delta",
+    "persistence",
+    "concentration",
+    "share0_e60",
+    "share1_e60",
+    "share2_e60",
+    "switch_e60",
+    "tfi_25_e60",
+    "abs_tfi_e60",
+    "log_activity_e60",
+    "impact_25_e60",
+    "absorption_rate_e60",
+    "persistence_25_e60",
+    "kmeans_0",
+    "kmeans_1",
+    "kmeans_2",
+    "kmeans_3",
+    "kmeans_4",
+    "dbscan_-1",
+    "dbscan_0"
+  ],
+  "class_order": [
+    "down",
+    "flat",
+    "up"
+  ],
+  "class_ids": [
+    0,
+    1,
+    2
+  ],
+  "label_bps": 8.0,
+  "decision_step_seconds": 5,
+  "max_entry_wait_seconds": 5.0,
+  "max_exit_wait_seconds": 5.0,
+  "research_roundtrip_bps": 6.0,
+  "timezone": "Europe/Moscow",
+  "required_live_cutoff": "23:00",
+  "historical_cutoff": "last_trade_of_calendar_day",
+  "live_trading_approved": false,
+  "preprocessing": {
+    "base_window": 25,
+    "history_days": 5,
+    "ewma_halflife_seconds": 60,
+    "cluster_cols": [
+      "share0_e60",
+      "share1_e60",
+      "share2_e60",
+      "switch_e60",
+      "tfi_25_e60",
+      "abs_tfi_e60",
+      "log_activity_e60",
+      "impact_25_e60",
+      "absorption_rate_e60",
+      "persistence_25_e60"
+    ],
+    "k_values": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "db_values": [
+      -1,
+      0
+    ],
+    "seed": 13
+  },
+  "model_file": "VTBR_model.pkl",
+  "versions": {
+    "python": "3.12.4",
+    "catboost": "1.2.10",
+    "sklearn": "1.4.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2"
+  },
+  "notes": "Research export only. Live agent must reproduce causal raw features, warm up with prior sessions, validate BBO/latency/fees and enforce 23:00 Moscow cutoff. No order placement.",
+  "model_sha256": "110ccb72b27ed757d1fabec7915f1a818cc799505130c5e95a0a1d976d3e33fd"
+}

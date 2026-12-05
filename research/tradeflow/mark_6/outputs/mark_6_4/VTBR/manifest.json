@@ -1,0 +1,29 @@
+{
+  "run_id": "ecab5ff1adbf8ecc",
+  "ticker": "VTBR",
+  "objective": "sortino",
+  "downside_floor": 0.001,
+  "trial_budget": 300,
+  "policy_trials": 12,
+  "selected_trial": 63,
+  "best_active_trial": 63,
+  "scales": [
+    {
+      "name": "best",
+      "window": 185,
+      "h": 375,
+      "trial": 63,
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.9461425419468603
+      },
+      "scale": 0.07836710603575105
+    }
+  ],
+  "fresh_test_start": null,
+  "max_entry_wait": 5.0,
+  "max_exit_wait": 5.0,
+  "annual_sessions": 252,
+  "elapsed_current_run_sec": 5783.344000000001,
+  "cumulative_trial_compute_sec": 3998.791000000001
+}

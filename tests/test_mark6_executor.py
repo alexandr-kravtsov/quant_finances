@@ -121,7 +121,7 @@ def test_cursor_overlap_nanosecond_and_page_cap(monkeypatch):
         mock=False;base_url='https://mock';timeout=1
         def __init__(self):self._session=self;self.n=3
         def get(self,url,params,timeout,verify):
-            assert verify is True;start=params['start'];return Response({'trades.cursor':{'data':[[start,self.n,2]]},'trades':rows.iloc[start:min(start+2,self.n)].copy()})
+            assert verify is True or (isinstance(verify,str) and Path(verify).is_file());start=params['start'];return Response({'trades.cursor':{'data':[[start,self.n,2]]},'trades':rows.iloc[start:min(start+2,self.n)].copy()})
         def _normalize_trades(self,raw,*args):return raw
     p=Provider();tape=Tape(p,'GAZP');a=tape.read('2026-12-01');assert a.tradeno.tolist()==[100,101,102];p.n=5;b=tape.read('2026-12-01');assert b.tradeno.tolist()==[103,104];assert tape.read('2026-12-01').empty
 

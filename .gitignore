@@ -22,7 +22,7 @@ API.env
 .env.local
 *.env
 tokens.json
-secrets/
+certificates/
 
 # ==========================================
 # 5. БИНАРНЫЕ ФАЙЛЫ МОДЕЛЕЙ (Не коммитим)

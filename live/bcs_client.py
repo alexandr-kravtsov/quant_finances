@@ -39,8 +39,8 @@ class BCSClient:
         verify_ssl: bool = False,
     ):
         if load_dotenv is not None:
-            load_dotenv(Path(__file__).resolve().parents[1] / "API.env", override=False)
-            load_dotenv(Path(__file__).resolve().parents[2] / "API.env", override=False)
+            env_path = Path(__file__).resolve().parents[1] / "API.env"
+            load_dotenv(env_path, override=True)
 
         # BCS web cabinet tokens are REFRESH tokens.  BCS_TRADE_TOKEN is kept
         # as a backward-compatible variable name from the previous version.

@@ -1,11 +1,13 @@
 """JERICHON Terminal — existing black/red design, new Trade Flow worker."""
 from pathlib import Path
+from html import escape
 import sys
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 ROOT=Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
+from live.mark6_history import events_csv
 from src.agents.executor.bundle import discover
 from live.mark6_engine import Mark6Engine, install_and_start
 from live import trading_controller
@@ -31,21 +33,27 @@ st.markdown('# ⚡ TERMINAL — LIVE TRADING')
 st.caption('Trade Flow Mark 6.4 / 6.6 · CatBoost · Raw Trades · PAPER на реальных рыночных данных')
 if 'mark6_detail' not in st.session_state:st.session_state.mark6_detail=None
 
-def sign_label(v):return ('BUY','buy') if v>1e-12 else ('SELL','sell') if v< -1e-12 else ('FLAT','flat')
 def money(v):return f'{v:,.2f} ₽' if v is not None else '—'
+def seconds(v):return '—' if v is None else f'{v:.2f} с'
+def position(v):
+    n=v.get('lots',0)
+    return ('LONG','buy','bull') if n>0 else ('SHORT','sell','bear') if n<0 else ('НЕТ ПОЗИЦИИ','flat','')
+STATUS={'WARMING':'Прогрев','WAITING_NEW_SIGNAL':'Ожидание нового сигнала','STALE_SIGNAL':'Сигнал устарел (>5 с или часы)','NOT_ARMED':'Исполнение отключено','NO_PRICE':'Нет цены','FILLED':'Виртуальное исполнение','NO_POSITION_CHANGE':'Позиция не изменена','INSUFFICIENT_CAPITAL':'Недостаточно капитала на лот','PAUSED':'Пауза','CUTOFF':'Закрытие сессии'}
 
 def card(engine,t,v):
-    lots=v.get('lots',0); eq=v['equity']; cap=v['capital']; pnl=(eq/cap-1)*100; sig,cls=sign_label(v.get('target',0.)); price=money(v.get('price')); state=v['state']; paused=v['paused']; pclass='pnl-pos' if pnl>=0 else 'pnl-neg'; side='LONG' if lots>0 else 'SHORT' if lots<0 else 'NONE'; border='bull' if lots>0 else 'bear' if lots<0 else ''
-    st.markdown(f'''<div class="card {border}"><div style="display:flex;justify-content:space-between;align-items:center"><div class="ticker">{t}</div><div style="color:#888;font-size:.8rem">{'⏸ ПАУЗА' if paused else '▶ '+state}</div></div><div class="price">{price}</div><div class="{cls}" style="font-size:1.2rem;margin:8px 0">{sig}</div><div style="font-size:.9rem;color:#ccc">Позиция: <b>{side}</b><br>Лоты: <b>{abs(lots)}</b> | Акции: <b>{abs(v.get('shares',0))}</b><br>PnL: <span class="{pclass}">{pnl:+.2f}%</span> ({eq:,.0f} ₽)<br>Цель модели: {v.get('target',0.):+.2f} | Decisions: {v.get('decisions',0)}</div></div>''',unsafe_allow_html=True)
+    lots=v.get('lots',0); eq=v['equity']; state=v['state']; paused=v['paused']; side,cls,border=position(v)
+    pnl=v.get('session_pnl',0.); pct=v.get('session_pnl_pct',0.); pct_text='—' if pct is None else f'{pct:+.2f}%'; pclass='pnl-pos' if pnl>=0 else 'pnl-neg'
+    status=state if state in ('HALTED','STOPPED') else STATUS.get(v.get('execution_status'), 'Ожидание')
+    st.markdown(f'''<div class="card {border}"><div style="display:flex;justify-content:space-between;align-items:center"><div class="ticker">{escape(t)}</div><div style="color:#bbb;font-size:.8rem">{escape(state)}</div></div><div class="price">{money(v.get('price'))}</div><div class="{cls}" style="font-size:1.2rem;margin:8px 0">{side}</div><div style="font-size:.9rem;color:#ddd">Лоты: <b>{abs(lots)}</b> | Акции: <b>{abs(v.get('shares',0))}</b><br>Цена входа: {money(v.get('entry'))}<br>PnL за день (текущий запуск): <span class="{pclass}">{pnl:+,.2f} ₽ ({pct_text})</span><br>Equity: {money(eq)}<br>Исполнений за день: <b>{v.get('session_fills',0)}</b><br>Цель модели: {v.get('target',0.):+.2f}<br>Возраст данных: {seconds(v.get('lag'))} | сигнал при проверке: {seconds(v.get('signal_age'))}<br>Устаревших сигналов: {v.get('stale_count',0)}<br>Последний результат: {escape(status)}</div></div>''',unsafe_allow_html=True)
     if v.get('error'):st.error(v['error'])
     a,b=st.columns(2)
-    if a.button('▶ Возобновить' if paused else '⏸ Остановить',key=f'm6_pause_{t}',disabled=state in ('HALTED','STOPPED')):engine.set_paused(t,not paused);st.rerun()
+    if a.button('▶ Возобновить' if paused else '⏸ Пауза',key=f'm6_pause_{t}',disabled=state in ('HALTED','STOPPED')):engine.set_paused(t,not paused);st.rerun()
     if b.button('🔍 Детали',key=f'm6_detail_{t}'):st.session_state.mark6_detail=t;st.rerun()
 
 def details(t,v):
     if st.button('⬅ Назад к терминалу'):st.session_state.mark6_detail=None;st.rerun()
     st.markdown(f'## 📊 Детали торговли: {t}')
-    a,b,c,d=st.columns(4);a.metric('💰 Капитал',money(v['capital']));b.metric('📈 PnL',money(v['equity']-v['capital']));c.metric('🎯 Лоты',v.get('lots',0));d.metric('⚡ Signal',sign_label(v.get('target',0))[0])
+    a,b,c,d=st.columns(4);a.metric('💰 Капитал',money(v['capital']));b.metric('📈 PnL за день',money(v.get('session_pnl',0)));c.metric('🎯 Лоты',v.get('lots',0));d.metric('Позиция',position(v)[0])
     st.caption(f"Run {v.get('run_id','—')} | W={v.get('window','—')} | H={v.get('horizon','—')} s | {v.get('policy','—')} | lot={v.get('lot_size','—')}")
     if v.get('forecast'):
         f=v['forecast'];a,b,c,d=st.columns(4);a.metric('P(down)',f"{f['down']:.2%}");b.metric('P(flat)',f"{f['flat']:.2%}");c.metric('P(up)',f"{f['up']:.2%}");d.metric('μ, bps',f"{f['mu']:+.3f}")
@@ -60,9 +68,23 @@ def details(t,v):
     else:st.info('Ожидание сделок…')
     st.markdown('### 📜 История сделок по тикеру (PAPER)')
     if fills:
-        df=pd.DataFrame(fills);st.dataframe(df,use_container_width=True,height=300);st.download_button('CSV (последние 200 исполнений)',df.to_csv(index=False).encode('utf-8-sig'),f'{t}_paper.csv',key=f'm6_csv_{t}')
+        df=pd.DataFrame(fills);st.dataframe(df,use_container_width=True,height=300);st.caption('Последние 200 исполнений; полный журнал доступен ниже.')
     else:st.info('Сделок пока не было.')
+    if v.get('logpath'):st.caption('Журнал: '+v['logpath'])
     if v.get('error'):st.error(v['error'])
+
+def archive():
+    with st.expander('📁 Архив PAPER — все запуски'):
+        paths=sorted((ROOT/'data/live_state/mark6').glob('*/*.jsonl'),key=lambda p:p.stat().st_mtime,reverse=True)
+        if not paths:st.info('Журналов пока нет.');return
+        chosen=st.selectbox('Журнал',paths,format_func=lambda p:f'{p.stem} | {p.parent.name}',key='mark6_archive_path')
+        st.caption(str(chosen.relative_to(ROOT)))
+        kind=st.selectbox('Тип экспорта',['paper_fill','decision','poll'],format_func=lambda k:{'paper_fill':'Все исполнения','decision':'Решения модели','poll':'Задержки и состояние'}[k],key='mark6_archive_kind')
+        if st.button('Подготовить CSV',key='mark6_prepare_csv'):
+            st.session_state.mark6_export=(str(chosen),kind,events_csv(chosen,kind))
+        cached=st.session_state.get('mark6_export')
+        if cached and cached[:2]==(str(chosen),kind):st.download_button('Скачать CSV',cached[2],f'{chosen.stem}_{chosen.parent.name}_{kind}.csv',key='mark6_archive_csv')
+        st.caption('JSONL на диске содержит также исходные сделки и метаданные. CSV — снимок на момент подготовки.')
 
 engine=trading_controller.get_engine()
 if engine is not None and not isinstance(engine,Mark6Engine):
@@ -88,7 +110,7 @@ else:
     @st.fragment(run_every='5s')
     def monitor():
         snap=engine.snapshot(); states=snap['tickers']; st.markdown('### 🎛️ Панель управления')
-        a,b,c,d=st.columns(4);a.metric('ENGINE','RUNNING' if engine.running else 'STOPPING');b.metric('BCS MODE','PAPER');c.metric('Equity',money(sum(v['equity'] for v in states.values())))
+        a,b,c,d=st.columns(4);a.metric('ENGINE',('HALTED' if all(v['state']=='HALTED' for v in states.values()) else 'RUNNING') if engine.running else 'STOPPING');b.metric('BCS MODE','PAPER');c.metric('Equity',money(sum(v['equity'] for v in states.values())))
         if d.button('⏹ ОСТАНОВИТЬ ТЕРМИНАЛ',disabled=not engine.running):engine.stop();st.rerun()
         st.caption('Остановка прекращает обработку; не является закрытием брокерских позиций. Пауза не закрывает PAPER-позицию; 23:00 MSK — расчётное закрытие.')
         t=st.session_state.mark6_detail
@@ -98,6 +120,8 @@ else:
             for i,(t,v) in enumerate(states.items()):
                 with cols[i%len(cols)]:card(engine,t,v)
             with st.expander('🔬 ДИАГНОСТИКА'):
-                st.dataframe(pd.DataFrame([{k:v.get(k) for k in ['ticker','state','run_id','raw_count','decisions','fill_count','lag','reference_equity','updated','error']} for v in states.values()]),use_container_width=True,hide_index=True)
+                st.dataframe(pd.DataFrame([{k:v.get(k) for k in ['ticker','state','run_id','raw_count','decisions','fill_count','lag','signal_age','stale_count','eligible_count','execution_status','session_pnl','reference_equity','updated','error']} for v in states.values()]),use_container_width=True,hide_index=True)
         if not engine.running and not engine.alive():st.rerun()
     monitor()
+
+archive()

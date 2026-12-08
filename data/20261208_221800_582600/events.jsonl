@@ -1,0 +1,346 @@
+{"kind": "ws_error", "ticker": "GAZP", "destination": "MXSE.securities", "headers": {"content-length": "13", "message": "Access denied", "error-code": "error.gateway.access-denied"}, "body": "Access denied"}
+{"kind": "ws_error", "ticker": "ROSN", "destination": "MXSE.securities", "headers": {"content-length": "13", "message": "Access denied", "error-code": "error.gateway.access-denied"}, "body": "Access denied"}
+{"kind": "ws_error", "ticker": "ROSN", "destination": "MXSE.trades", "headers": {"content-length": "13", "message": "Access denied", "error-code": "error.gateway.access-denied"}, "body": "Access denied"}
+{"kind": "ws_error", "ticker": "GAZP", "destination": "MXSE.trades", "headers": {"content-length": "29", "message": "Доступ запрещен", "error-code": "error.gateway.access-denied"}, "body": "Доступ запрещен"}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 11420.999999999822, "rows": 43190, "initial": true, "recv_ns": 1796757492023054300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757492168202600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757494192647700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 15436.999999999898, "rows": 79553, "initial": true, "recv_ns": 1796757496036647300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757496177992500}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757496291741400, "rows": [[18353164001, 1796757481000000000, 95.23, 3.0, 1, 1796757496291741400], [18353164002, 1796757481000000000, 95.23, 1.0, 1, 1796757496291741400], [18353164003, 1796757481000000000, 95.23, 5.0, 1, 1796757496291741400], [18353164004, 1796757481000000000, 95.23, 1.0, 1, 1796757496291741400], [18353164005, 1796757481000000000, 95.23, 7.0, 1, 1796757496291741400], [18353164006, 1796757481000000000, 95.23, 17.0, 1, 1796757496291741400], [18353164017, 1796757481000000000, 95.23, 65.0, 1, 1796757496291741400], [18353164184, 1796757490000000000, 95.23, 1.0, 1, 1796757496291741400], [18353164210, 1796757491000000000, 95.23, 1.0, 1, 1796757496291741400], [18353164213, 1796757491000000000, 95.22, 1.0, -1, 1796757496291741400], [18353164236, 1796757492000000000, 95.22, 1.0, -1, 1796757496291741400]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 186.99999999989814, "rows": 11, "initial": false, "recv_ns": 1796757496291741400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757498205126800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757498221718900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 110.00000000012733, "rows": 0, "initial": false, "recv_ns": 1796757500220872100}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 311.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757500411348400}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757502207551800}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757502326049800, "rows": [[18353164259, 1796757494000000000, 95.22, 1.0, -1, 1796757502326049800], [18353164325, 1796757496000000000, 95.22, 1.0, -1, 1796757502326049800], [18353164332, 1796757496000000000, 95.22, 10.0, -1, 1796757502326049800], [18353164333, 1796757496000000000, 95.22, 25.0, -1, 1796757502326049800], [18353164334, 1796757496000000000, 95.22, 12.0, -1, 1796757502326049800], [18353164335, 1796757496000000000, 95.21, 18.0, -1, 1796757502326049800], [18353164353, 1796757498000000000, 95.23, 2.0, 1, 1796757502326049800]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 219.00000000005093, "rows": 7, "initial": false, "recv_ns": 1796757502326049800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 438.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757504547292600}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757504793092300, "rows": [[18353164340, 1796757496000000000, 311.3, 1.0, 1, 1796757504793092300]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 686.9999999998981, "rows": 1, "initial": false, "recv_ns": 1796757504793092300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757506162588700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757506179321100}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757508197669800}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757508324056200, "rows": [[18353164408, 1796757502000000000, 95.21, 1.0, -1, 1796757508324056200], [18353164485, 1796757505000000000, 95.21, 1.0, -1, 1796757508324056200]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 202.99999999997453, "rows": 2, "initial": false, "recv_ns": 1796757508324056200}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757510183032600}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757510292035200, "rows": [[18353164469, 1796757505000000000, 311.3, 150.0, 1, 1796757510292035200], [18353164496, 1796757506000000000, 311.25, 1.0, -1, 1796757510292035200]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 186.99999999989814, "rows": 2, "initial": false, "recv_ns": 1796757510292035200}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757512189587200}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 155.99999999994907, "rows": 0, "initial": false, "recv_ns": 1796757512266755900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757514185024800}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757514269419700, "rows": [[18353164499, 1796757506000000000, 95.21, 1.0, -1, 1796757514269419700], [18353164512, 1796757507000000000, 95.21, 1.0, -1, 1796757514269419700], [18353164648, 1796757511000000000, 95.21, 1.0, -1, 1796757514269419700]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 155.99999999994907, "rows": 3, "initial": false, "recv_ns": 1796757514269419700}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757516183632000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 391.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757516498165200}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757518195646100}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 438.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757518543671900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757520179380300}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757520198120200}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757522190692200}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757522303262100, "rows": [[18353164696, 1796757514000000000, 311.3, 6.0, 1, 1796757522303262100], [18353164780, 1796757520000000000, 311.3, 5.0, 1, 1796757522303262100]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 188.00000000010186, "rows": 2, "initial": false, "recv_ns": 1796757522303262100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757524184978100}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757524201380600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 297.00000000002547, "rows": 0, "initial": false, "recv_ns": 1796757526403878400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 327.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757526440015500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757528196433500}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 547.0000000000255, "rows": 0, "initial": false, "recv_ns": 1796757528668195800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757530181873500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757530235024500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757532203270800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 110.00000000012733, "rows": 0, "initial": false, "recv_ns": 1796757532219090500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757534234148500}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757534237194600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757536186262700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757536204279300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757538178797100}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757538285006700, "rows": [[18353165035, 1796757531000000000, 95.21, 45.0, -1, 1796757538285006700], [18353165036, 1796757531000000000, 95.21, 250.0, -1, 1796757538285006700]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 172.00000000002547, "rows": 2, "initial": false, "recv_ns": 1796757538285006700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757540192815900}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757540386746000, "rows": [[18353165085, 1796757535000000000, 311.3, 1.0, 1, 1796757540386746000], [18353165153, 1796757536000000000, 311.25, 10.0, -1, 1796757540386746000], [18353165170, 1796757537000000000, 311.3, 435.0, 1, 1796757540386746000]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 266.0000000000764, "rows": 3, "initial": false, "recv_ns": 1796757540386746000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757542175704000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757542191405600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 141.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757544256761200}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757544372098200, "rows": [[18353165201, 1796757538000000000, 95.22, 5.0, 1, 1796757544372098200], [18353165202, 1796757538000000000, 95.22, 1.0, 1, 1796757544372098200], [18353165203, 1796757538000000000, 95.22, 1.0, 1, 1796757544372098200], [18353165204, 1796757538000000000, 95.22, 1.0, 1, 1796757544372098200]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 266.0000000000764, "rows": 4, "initial": false, "recv_ns": 1796757544372098200}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 155.99999999994907, "rows": 0, "initial": false, "recv_ns": 1796757546269560700}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757546526506900, "rows": [[18353165261, 1796757542000000000, 311.3, 15.0, 1, 1796757546526506900]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 405.99999999994907, "rows": 1, "initial": false, "recv_ns": 1796757546526506900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757548236952700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 188.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757548308992300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757550255403200}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757550339147000, "rows": [[18353165309, 1796757543000000000, 95.22, 50.0, 1, 1796757550339147000], [18353165382, 1796757546000000000, 95.22, 14.0, 1, 1796757550339147000], [18353165383, 1796757546000000000, 95.22, 1.0, 1, 1796757550339147000], [18353165384, 1796757546000000000, 95.22, 1.0, 1, 1796757550339147000], [18353165385, 1796757546000000000, 95.22, 31.0, 1, 1796757550339147000], [18353165386, 1796757546000000000, 95.22, 15.0, 1, 1796757550339147000]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 219.00000000005093, "rows": 6, "initial": false, "recv_ns": 1796757550339147000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757552186395700}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757552404580700, "rows": [[18353165322, 1796757544000000000, 311.3, 1.0, 1, 1796757552404580700], [18353165356, 1796757545000000000, 311.3, 2.0, 1, 1796757552404580700]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 280.99999999994907, "rows": 2, "initial": false, "recv_ns": 1796757552404580700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757554261921500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 155.99999999994907, "rows": 0, "initial": false, "recv_ns": 1796757554293028900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757556203585900}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757556293363700, "rows": [[18353165482, 1796757547000000000, 95.22, 1.0, 1, 1796757556293363700], [18353165484, 1796757548000000000, 95.21, 1.0, -1, 1796757556293363700], [18353165485, 1796757548000000000, 95.2, 6.0, -1, 1796757556293363700], [18353165486, 1796757548000000000, 95.2, 1258.0, -1, 1796757556293363700], [18353165603, 1796757551000000000, 95.21, 5.0, 1, 1796757556293363700], [18353165604, 1796757551000000000, 95.21, 15.0, 1, 1796757556293363700]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 155.99999999994907, "rows": 6, "initial": false, "recv_ns": 1796757556293363700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757558192731800}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757558486776700, "rows": [[18353165665, 1796757553000000000, 311.3, 99.0, 1, 1796757558486776700], [18353165729, 1796757554000000000, 311.3, 1.0, 1, 1796757558486776700], [18353165878, 1796757556000000000, 311.3, 9.0, 1, 1796757558486776700], [18353165879, 1796757556000000000, 311.3, 1.0, 1, 1796757558486776700]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 344.00000000005093, "rows": 4, "initial": false, "recv_ns": 1796757558486776700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757560204363800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 79.00000000017826, "rows": 0, "initial": false, "recv_ns": 1796757560220123200}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757562212764600}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757562369168400, "rows": [[18353165923, 1796757558000000000, 95.2, 424.0, -1, 1796757562369168400], [18353165924, 1796757558000000000, 95.2, 100.0, -1, 1796757562369168400], [18353165925, 1796757558000000000, 95.2, 1.0, -1, 1796757562369168400], [18353165926, 1796757558000000000, 95.2, 1.0, -1, 1796757562369168400], [18353165927, 1796757558000000000, 95.2, 15.0, -1, 1796757562369168400]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 233.9999999999236, "rows": 5, "initial": false, "recv_ns": 1796757562369168400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757564208017600}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757564339506700, "rows": [[18353165999, 1796757561000000000, 311.3, 1.0, 1, 1796757564339506700]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 188.00000000010186, "rows": 1, "initial": false, "recv_ns": 1796757564339506700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757566195690900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 204.00000000017826, "rows": 0, "initial": false, "recv_ns": 1796757566349607700}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757568210262300}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757568824009200, "rows": [[18353166038, 1796757562000000000, 95.18, 331.0, -1, 1796757568824009200], [18353166043, 1796757562000000000, 95.18, 1.0, -1, 1796757568824009200]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 686.9999999998981, "rows": 2, "initial": false, "recv_ns": 1796757568824009200}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757570204712500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 79.00000000017826, "rows": 0, "initial": false, "recv_ns": 1796757570223208900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757572201614900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 79.00000000017826, "rows": 0, "initial": false, "recv_ns": 1796757572221084900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 79.00000000017826, "rows": 0, "initial": false, "recv_ns": 1796757574227816400}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757574364492300, "rows": [[18353166218, 1796757568000000000, 95.18, 9.0, -1, 1796757574364492300], [18353166221, 1796757568000000000, 95.17, 4.0, -1, 1796757574364492300], [18353166222, 1796757568000000000, 95.17, 4.0, -1, 1796757574364492300], [18353166237, 1796757569000000000, 95.16, 1.0, 1, 1796757574364492300]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 233.9999999999236, "rows": 4, "initial": false, "recv_ns": 1796757574364492300}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757576213726100}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 110.00000000012733, "rows": 0, "initial": false, "recv_ns": 1796757576253714800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 157.0000000001528, "rows": 0, "initial": false, "recv_ns": 1796757578308436800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 172.00000000002547, "rows": 0, "initial": false, "recv_ns": 1796757578323852600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757580210457500}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757580301451000, "rows": [[18353166410, 1796757575000000000, 95.15, 1.0, -1, 1796757580301451000], [18353166411, 1796757575000000000, 95.15, 19.0, -1, 1796757580301451000], [18353166452, 1796757576000000000, 95.15, 1983.0, -1, 1796757580301451000], [18353166453, 1796757576000000000, 95.15, 15.0, -1, 1796757580301451000], [18353166454, 1796757576000000000, 95.15, 1.0, -1, 1796757580301451000], [18353166455, 1796757576000000000, 95.15, 1.0, -1, 1796757580301451000]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 157.0000000001528, "rows": 6, "initial": false, "recv_ns": 1796757580301451000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757582231185500}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757582508827600, "rows": [[18353166478, 1796757577000000000, 311.25, 3.0, -1, 1796757582508827600], [18353166479, 1796757577000000000, 311.25, 4.0, -1, 1796757582508827600], [18353166480, 1796757577000000000, 311.25, 1.0, -1, 1796757582508827600], [18353166481, 1796757577000000000, 311.2, 24.0, -1, 1796757582508827600], [18353166484, 1796757578000000000, 311.2, 3.0, -1, 1796757582508827600]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 375.0, "rows": 5, "initial": false, "recv_ns": 1796757582508827600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757584201636000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757584217959300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757586202845900}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757586296584100, "rows": [[18353166582, 1796757583000000000, 95.17, 1.0, 1, 1796757586296584100]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 157.0000000001528, "rows": 1, "initial": false, "recv_ns": 1796757586296584100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757588202582700}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757588293740300, "rows": [[18353166600, 1796757584000000000, 311.3, 25.0, 1, 1796757588293740300]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 172.00000000002547, "rows": 1, "initial": false, "recv_ns": 1796757588293740300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757590192874600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757590212657000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757592196392400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 110.00000000012733, "rows": 0, "initial": false, "recv_ns": 1796757592253943900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757594225607500}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757594241662700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 79.00000000017826, "rows": 0, "initial": false, "recv_ns": 1796757596225615300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 297.00000000002547, "rows": 0, "initial": false, "recv_ns": 1796757596422050600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757598242669200}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757598330571900, "rows": [[18353166784, 1796757591000000000, 95.17, 15.0, 1, 1796757598330571900], [18353166814, 1796757593000000000, 95.17, 10.0, 1, 1796757598330571900], [18353166832, 1796757594000000000, 95.15, 2.0, -1, 1796757598330571900]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 188.00000000010186, "rows": 3, "initial": false, "recv_ns": 1796757598330571900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757600212786500}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757600332805200, "rows": [[18353166848, 1796757595000000000, 311.3, 1.0, 1, 1796757600332805200], [18353166886, 1796757597000000000, 311.3, 200.0, 1, 1796757600332805200]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 202.99999999997453, "rows": 2, "initial": false, "recv_ns": 1796757600332805200}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757602226723600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757602237302200}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757604229527900}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757604380020900, "rows": [[18353166887, 1796757597000000000, 95.17, 1.0, 1, 1796757604380020900]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 235.00000000012733, "rows": 1, "initial": false, "recv_ns": 1796757604380020900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757606234816800}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757606384040800, "rows": [[18353166912, 1796757598000000000, 311.3, 70.0, 1, 1796757606384040800], [18353166969, 1796757601000000000, 311.25, 7.0, -1, 1796757606384040800], [18353166970, 1796757601000000000, 311.2, 13.0, -1, 1796757606384040800], [18353166977, 1796757601000000000, 311.2, 10.0, -1, 1796757606384040800]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 250.0, "rows": 4, "initial": false, "recv_ns": 1796757606384040800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757608231310000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 264.99999999987267, "rows": 0, "initial": false, "recv_ns": 1796757608388391300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 47.000000000025466, "rows": 0, "initial": false, "recv_ns": 1796757610182928400}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757610287088600, "rows": [[18353167042, 1796757604000000000, 95.17, 3.0, 1, 1796757610287088600]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 141.0000000000764, "rows": 1, "initial": false, "recv_ns": 1796757610287088600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 172.00000000002547, "rows": 0, "initial": false, "recv_ns": 1796757612336180200}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757612442994500, "rows": [[18353167091, 1796757606000000000, 311.3, 40.0, 1, 1796757612442994500], [18353167105, 1796757607000000000, 311.3, 150.0, 1, 1796757612442994500]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 297.00000000002547, "rows": 2, "initial": false, "recv_ns": 1796757612442994500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 79.00000000017826, "rows": 0, "initial": false, "recv_ns": 1796757614217972500}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757614232633900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757616268125100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 172.00000000002547, "rows": 0, "initial": false, "recv_ns": 1796757616342914700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757618264917500}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757618336167500, "rows": [[18353167214, 1796757612000000000, 311.2, 1.0, -1, 1796757618336167500]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 188.00000000010186, "rows": 1, "initial": false, "recv_ns": 1796757618336167500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757620240029300}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757620267917600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757622265413700}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757622372740800, "rows": [[18353167247, 1796757615000000000, 95.15, 1.0, -1, 1796757622372740800]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 202.99999999997453, "rows": 1, "initial": false, "recv_ns": 1796757622372740800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757624246351200}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757624380631000, "rows": [[18353167269, 1796757616000000000, 311.2, 13877.0, -1, 1796757624380631000], [18353167270, 1796757616000000000, 311.2, 123.0, -1, 1796757624380631000], [18353167271, 1796757616000000000, 311.2, 77.0, -1, 1796757624380631000], [18353167272, 1796757616000000000, 311.2, 385.0, -1, 1796757624380631000], [18353167273, 1796757616000000000, 311.2, 161.0, -1, 1796757624380631000], [18353167367, 1796757621000000000, 311.1, 1.0, -1, 1796757624380631000], [18353167368, 1796757621000000000, 311.1, 3.0, -1, 1796757624380631000], [18353167371, 1796757621000000000, 311.15, 5.0, 1, 1796757624380631000]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 219.00000000005093, "rows": 8, "initial": false, "recv_ns": 1796757624380631000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757626240812600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757626256626200}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757628262604600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757628284151600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757630297128400}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757630321800600, "rows": [[18353167479, 1796757624000000000, 311.15, 6.0, 1, 1796757630321800600]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 155.99999999994907, "rows": 1, "initial": false, "recv_ns": 1796757630321800600}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757632351334900, "rows": [[18353167510, 1796757625000000000, 95.18, 5.0, 1, 1796757632351334900]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 172.00000000002547, "rows": 1, "initial": false, "recv_ns": 1796757632351334900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 405.99999999994907, "rows": 0, "initial": false, "recv_ns": 1796757632561628400}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757634253920000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 139.99999999987267, "rows": 0, "initial": false, "recv_ns": 1796757634315492500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 266.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757636430640400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 389.99999999987267, "rows": 0, "initial": false, "recv_ns": 1796757636563727600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757638236700400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 139.99999999987267, "rows": 0, "initial": false, "recv_ns": 1796757638322676400}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757640232866100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757640249186700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757642242847300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 641.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757642800932100}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757644241377700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757644257952800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757646251299400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757646287794900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757648262650800}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757648409030500, "rows": [[18353167872, 1796757643000000000, 95.2, 2.0, 1, 1796757648409030500], [18353167873, 1796757644000000000, 95.2, 20.0, 1, 1796757648409030500]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 233.9999999999236, "rows": 2, "initial": false, "recv_ns": 1796757648409030500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757650221588800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757650252898900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757652288501500}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757652306075100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757654246338300}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757654341161900, "rows": [[18353168019, 1796757650000000000, 311.15, 3.0, 1, 1796757654341161900]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 188.00000000010186, "rows": 1, "initial": false, "recv_ns": 1796757654341161900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757656247152400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757656263534600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757658256137700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757658271455900}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757660325070500, "rows": [[18353168070, 1796757652000000000, 311.1, 2.0, -1, 1796757660325070500], [18353168257, 1796757657000000000, 311.2, 1.0, 1, 1796757660325070500]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 172.00000000002547, "rows": 2, "initial": false, "recv_ns": 1796757660325070500}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 1092.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757661270497300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757662233676600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 375.0, "rows": 0, "initial": false, "recv_ns": 1796757662554908500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 266.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757664420066500}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 250.0, "rows": 0, "initial": false, "recv_ns": 1796757664421202900}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757666370345600, "rows": [[18353168274, 1796757658000000000, 311.1, 2.0, -1, 1796757666370345600]]}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757666371348500, "rows": [[18353168297, 1796757659000000000, 95.19, 1.0, -1, 1796757666371348500], [18353168364, 1796757662000000000, 95.2, 30.0, 1, 1796757666371348500]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 202.99999999997453, "rows": 1, "initial": false, "recv_ns": 1796757666370345600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 186.99999999989814, "rows": 2, "initial": false, "recv_ns": 1796757666371348500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757668222489000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757668238835700}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757670243450600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757670259950200}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757672357575300, "rows": [[18353168455, 1796757664000000000, 311.15, 2.0, 1, 1796757672357575300]]}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757672375833200, "rows": [[18353168521, 1796757666000000000, 95.19, 30.0, -1, 1796757672375833200]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 202.99999999997453, "rows": 1, "initial": false, "recv_ns": 1796757672357575300}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 202.99999999997453, "rows": 1, "initial": false, "recv_ns": 1796757672375833200}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 63.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757674230111900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757674246903400}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757676250707900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 217.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757676402589700}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 188.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757678348879600}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757678531349800, "rows": [[18353168696, 1796757675000000000, 95.19, 69.0, -1, 1796757678531349800], [18353168697, 1796757675000000000, 95.19, 21.0, -1, 1796757678531349800]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 358.9999999999236, "rows": 2, "initial": false, "recv_ns": 1796757678531349800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757680259188500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757680276278600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 391.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757682547378900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 389.99999999987267, "rows": 0, "initial": false, "recv_ns": 1796757682568386500}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757684337157600, "rows": [[18353168725, 1796757678000000000, 311.15, 1.0, 1, 1796757684337157600]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 172.00000000002547, "rows": 1, "initial": false, "recv_ns": 1796757684337157600}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757684407543600, "rows": [[18353168706, 1796757676000000000, 95.2, 2.0, 1, 1796757684407543600], [18353168749, 1796757679000000000, 95.19, 3.0, -1, 1796757684407543600]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 233.9999999999236, "rows": 2, "initial": false, "recv_ns": 1796757684407543600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757686244736700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 358.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757686531091200}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757688261125000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757688281137900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757690235317300}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757690371217600, "rows": [[18353168835, 1796757684000000000, 95.2, 200.0, 1, 1796757690371217600], [18353168907, 1796757686000000000, 95.2, 50.0, 1, 1796757690371217600]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 186.99999999989814, "rows": 2, "initial": false, "recv_ns": 1796757690371217600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 186.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757692358240800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 202.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757692366987100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757694252982300}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757694422683700, "rows": [[18353168947, 1796757689000000000, 311.15, 5.0, 1, 1796757694422683700]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 266.0000000000764, "rows": 1, "initial": false, "recv_ns": 1796757694422683700}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 172.00000000002547, "rows": 0, "initial": false, "recv_ns": 1796757696336557100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 250.0, "rows": 0, "initial": false, "recv_ns": 1796757696428708000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757698236237200}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 202.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757698386638300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757700245458600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 157.0000000001528, "rows": 0, "initial": false, "recv_ns": 1796757700352596400}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 422.00000000002547, "rows": 0, "initial": false, "recv_ns": 1796757702592909800}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757702758932600, "rows": [[18353169062, 1796757694000000000, 95.19, 8.0, -1, 1796757702758932600], [18353169063, 1796757694000000000, 95.18, 42.0, -1, 1796757702758932600], [18353169175, 1796757698000000000, 95.18, 18.0, -1, 1796757702758932600], [18353169176, 1796757698000000000, 95.18, 13.0, -1, 1796757702758932600]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 563.0000000001019, "rows": 4, "initial": false, "recv_ns": 1796757702758932600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757704250103600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 141.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757704335487600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757706238913800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757706280690300}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757708360898000, "rows": [[18353169284, 1796757703000000000, 311.1, 1.0, -1, 1796757708360898000], [18353169285, 1796757703000000000, 311.1, 1.0, -1, 1796757708360898000], [18353169286, 1796757703000000000, 311.1, 1.0, -1, 1796757708360898000], [18353169287, 1796757703000000000, 311.1, 5.0, -1, 1796757708360898000], [18353169310, 1796757704000000000, 311.1, 2.0, -1, 1796757708360898000]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 186.99999999989814, "rows": 5, "initial": false, "recv_ns": 1796757708360898000}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757708378075000, "rows": [[18353169338, 1796757705000000000, 95.2, 200.0, 1, 1796757708378075000]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 188.00000000010186, "rows": 1, "initial": false, "recv_ns": 1796757708378075000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757710250959900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 157.0000000001528, "rows": 0, "initial": false, "recv_ns": 1796757710354811100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 266.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757712463310000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 452.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757712623874600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757714270320000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 110.00000000012733, "rows": 0, "initial": false, "recv_ns": 1796757714309049300}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757716264868100}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 155.99999999994907, "rows": 0, "initial": false, "recv_ns": 1796757716339512600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 250.0, "rows": 0, "initial": false, "recv_ns": 1796757718462771300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 530.9999999999491, "rows": 0, "initial": false, "recv_ns": 1796757718703347600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757720257504500}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 219.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757720420697800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757722248895100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757722285430400}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757724245495200}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757724514530100, "rows": [[18353169611, 1796757716000000000, 95.18, 36.0, -1, 1796757724514530100], [18353169612, 1796757716000000000, 95.18, 2.0, -1, 1796757724514530100]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 311.99999999989814, "rows": 2, "initial": false, "recv_ns": 1796757724514530100}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 407.0000000001528, "rows": 0, "initial": false, "recv_ns": 1796757726597257000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 530.9999999999491, "rows": 0, "initial": false, "recv_ns": 1796757726734082400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757728285246000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 282.0000000001528, "rows": 0, "initial": false, "recv_ns": 1796757728477527300}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757730326812200, "rows": [[18353169812, 1796757724000000000, 311.15, 292.0, 1, 1796757730326812200], [18353169813, 1796757724000000000, 311.15, 100.0, 1, 1796757730326812200], [18353169814, 1796757724000000000, 311.2, 8.0, 1, 1796757730326812200], [18353169821, 1796757725000000000, 311.1, 193.0, -1, 1796757730326812200], [18353169822, 1796757725000000000, 311.1, 5.0, -1, 1796757730326812200], [18353169823, 1796757725000000000, 311.05, 10.0, -1, 1796757730326812200], [18353169824, 1796757725000000000, 311.05, 104.0, -1, 1796757730326812200]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 141.0000000000764, "rows": 7, "initial": false, "recv_ns": 1796757730326812200}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757730391108900, "rows": [[18353169750, 1796757722000000000, 95.18, 5.0, 1, 1796757730391108900], [18353169800, 1796757724000000000, 95.18, 26.0, 1, 1796757730391108900], [18353169846, 1796757726000000000, 95.17, 1.0, -1, 1796757730391108900]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 186.99999999989814, "rows": 3, "initial": false, "recv_ns": 1796757730391108900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757732290547300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 266.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757732457180400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757734302617300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 577.9999999999745, "rows": 0, "initial": false, "recv_ns": 1796757734772813300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 110.00000000012733, "rows": 0, "initial": false, "recv_ns": 1796757736305668500}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757737363491500, "rows": [[18353169989, 1796757733000000000, 95.18, 1.0, 1, 1796757737363491500]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 1155.999999999949, "rows": 1, "initial": false, "recv_ns": 1796757737363491500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757738277359100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 219.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757738427224600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757740316532600}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757740401223000, "rows": [[18353170055, 1796757738000000000, 311.2, 50.0, 1, 1796757740401223000]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 186.99999999989814, "rows": 1, "initial": false, "recv_ns": 1796757740401223000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757742286975200}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 1108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757743324223600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757744324055500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 358.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757744577627900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757746308274400}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757746353010900}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757748333030700}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757748524004700, "rows": [[18353170209, 1796757746000000000, 95.18, 1.0, 1, 1796757748524004700]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 295.99999999982174, "rows": 1, "initial": false, "recv_ns": 1796757748524004700}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 188.00000000010186, "rows": 0, "initial": false, "recv_ns": 1796757750433687700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 327.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757750550335300}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757752309768800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 94.00000000005093, "rows": 0, "initial": false, "recv_ns": 1796757752337958800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757754360985600}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 1077.9999999999745, "rows": 0, "initial": false, "recv_ns": 1796757755306621800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757756293326000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757756319026700}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 141.0000000000764, "rows": 0, "initial": false, "recv_ns": 1796757758372817900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 170.99999999982174, "rows": 0, "initial": false, "recv_ns": 1796757758396187700}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757760313519600}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 125.0, "rows": 0, "initial": false, "recv_ns": 1796757760371034900}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 92.9999999998472, "rows": 0, "initial": false, "recv_ns": 1796757762321304100}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757762398099800, "rows": [[18353170434, 1796757754000000000, 311.2, 10.0, 1, 1796757762398099800], [18353170446, 1796757755000000000, 311.1, 1.0, -1, 1796757762398099800], [18353170447, 1796757755000000000, 311.05, 499.0, -1, 1796757762398099800]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 139.99999999987267, "rows": 3, "initial": false, "recv_ns": 1796757762398099800}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757764329417700}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757764386960800, "rows": [[18353170536, 1796757760000000000, 95.17, 10.0, -1, 1796757764386960800]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 155.99999999994907, "rows": 1, "initial": false, "recv_ns": 1796757764386960800}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757766281220300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 77.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757766330632000}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757768339448000}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757768356352500}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 108.9999999999236, "rows": 0, "initial": false, "recv_ns": 1796757770356151100}
+{"kind": "rest_batch", "ticker": "GAZP", "recv_ns": 1796757779174673100, "rows": [[18353170570, 1796757762000000000, 95.17, 10.0, -1, 1796757779174673100]]}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 8952.999999999975, "rows": 1, "initial": false, "recv_ns": 1796757779174673100}
+{"kind": "rest_poll", "ticker": "GAZP", "elapsed_ms": 61.99999999989814, "rows": 0, "initial": false, "recv_ns": 1796757779291794500}
+{"kind": "rest_batch", "ticker": "ROSN", "recv_ns": 1796757780287743300, "rows": [[18353170646, 1796757766000000000, 311.05, 1.0, -1, 1796757780287743300], [18353170647, 1796757766000000000, 311.05, 69.0, -1, 1796757780287743300], [18353170648, 1796757766000000000, 311.0, 2.0, -1, 1796757780287743300], [18353170649, 1796757766000000000, 311.0, 6.0, -1, 1796757780287743300], [18353170650, 1796757766000000000, 311.0, 2.0, -1, 1796757780287743300], [18353170651, 1796757766000000000, 311.0, 4.0, -1, 1796757780287743300], [18353170652, 1796757766000000000, 311.0, 1.0, -1, 1796757780287743300], [18353170653, 1796757766000000000, 311.0, 150.0, -1, 1796757780287743300], [18353170654, 1796757766000000000, 311.0, 665.0, -1, 1796757780287743300], [18353170721, 1796757768000000000, 311.1, 1.0, 1, 1796757780287743300], [18353170904, 1796757774000000000, 311.1, 1.0, 1, 1796757780287743300]]}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 8030.999999999949, "rows": 11, "initial": false, "recv_ns": 1796757780287743300}
+{"kind": "rest_poll", "ticker": "ROSN", "elapsed_ms": 202.99999999997453, "rows": 0, "initial": false, "recv_ns": 1796757780537000900}

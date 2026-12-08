@@ -1,0 +1,197 @@
+{
+  "auth_mode": "passport",
+  "duration_requested_s": 300,
+  "results": [
+    {
+      "ticker": "GAZP",
+      "errors": 0,
+      "polls": 141,
+      "new_trades": 76,
+      "initial_load_ms": 13985.000000000127,
+      "initial_rows": 79618,
+      "poll_duration_ms": {
+        "n": 141,
+        "p50": 94.0,
+        "p95": 469.0,
+        "p99": 1175.2,
+        "max": 6938.0
+      },
+      "trade_age_ms": {
+        "n": 76,
+        "p50": 6379.217,
+        "p95": 8487.406,
+        "p99": 8487.406,
+        "max": 8487.406
+      },
+      "newest_trade_age_ms": {
+        "n": 29,
+        "p50": 4580.267,
+        "p95": 8077.621,
+        "p99": 8444.469,
+        "max": 8446.059
+      },
+      "mode": "tradeno"
+    },
+    {
+      "ticker": "ROSN",
+      "errors": 0,
+      "polls": 143,
+      "new_trades": 81,
+      "initial_load_ms": 9280.999999999949,
+      "initial_rows": 43221,
+      "poll_duration_ms": {
+        "n": 143,
+        "p50": 94.0,
+        "p95": 388.5,
+        "p99": 898.74,
+        "max": 7890.0
+      },
+      "trade_age_ms": {
+        "n": 81,
+        "p50": 5690.007,
+        "p95": 13401.121,
+        "p99": 13401.121,
+        "max": 13401.121
+      },
+      "newest_trade_age_ms": {
+        "n": 26,
+        "p50": 5204.118,
+        "p95": 7808.553,
+        "p99": 7851.552,
+        "max": 7854.916
+      },
+      "mode": "tradeno"
+    },
+    {
+      "ticker": "GAZP",
+      "destination": "MXSE.securities",
+      "status": "AUTH_ERROR",
+      "columns": [],
+      "message_types": {},
+      "messages": 0,
+      "rows": 0,
+      "valid_trade_rows": 0,
+      "handshake_ms": 177.36009999998714,
+      "missing_fields": [
+        "BUYSELL",
+        "PRICE",
+        "QUANTITY",
+        "TRADENO",
+        "TRADETIME"
+      ],
+      "ping_rtt_ms": {
+        "n": 0
+      },
+      "update_interval_ms": {
+        "n": 0
+      },
+      "trade_age_ms": {
+        "n": 0
+      }
+    },
+    {
+      "ticker": "GAZP",
+      "destination": "MXSE.trades",
+      "status": "AUTH_ERROR",
+      "columns": [],
+      "message_types": {},
+      "messages": 0,
+      "rows": 0,
+      "valid_trade_rows": 0,
+      "handshake_ms": 168.6518999999862,
+      "missing_fields": [
+        "BUYSELL",
+        "PRICE",
+        "QUANTITY",
+        "TRADENO",
+        "TRADETIME"
+      ],
+      "ping_rtt_ms": {
+        "n": 0
+      },
+      "update_interval_ms": {
+        "n": 0
+      },
+      "trade_age_ms": {
+        "n": 0
+      }
+    },
+    {
+      "ticker": "ROSN",
+      "destination": "MXSE.securities",
+      "status": "AUTH_ERROR",
+      "columns": [],
+      "message_types": {},
+      "messages": 0,
+      "rows": 0,
+      "valid_trade_rows": 0,
+      "handshake_ms": 169.21970000021247,
+      "missing_fields": [
+        "BUYSELL",
+        "PRICE",
+        "QUANTITY",
+        "TRADENO",
+        "TRADETIME"
+      ],
+      "ping_rtt_ms": {
+        "n": 0
+      },
+      "update_interval_ms": {
+        "n": 0
+      },
+      "trade_age_ms": {
+        "n": 0
+      }
+    },
+    {
+      "ticker": "ROSN",
+      "destination": "MXSE.trades",
+      "status": "AUTH_ERROR",
+      "columns": [],
+      "message_types": {},
+      "messages": 0,
+      "rows": 0,
+      "valid_trade_rows": 0,
+      "handshake_ms": 181.2184000000343,
+      "missing_fields": [
+        "BUYSELL",
+        "PRICE",
+        "QUANTITY",
+        "TRADENO",
+        "TRADETIME"
+      ],
+      "ping_rtt_ms": {
+        "n": 0
+      },
+      "update_interval_ms": {
+        "n": 0
+      },
+      "trade_age_ms": {
+        "n": 0
+      }
+    }
+  ],
+  "comparison": [
+    {
+      "ticker": "GAZP",
+      "destination": "MXSE.securities",
+      "status": "INSUFFICIENT_TRADE_DATA"
+    },
+    {
+      "ticker": "GAZP",
+      "destination": "MXSE.trades",
+      "status": "INSUFFICIENT_TRADE_DATA"
+    },
+    {
+      "ticker": "ROSN",
+      "destination": "MXSE.securities",
+      "status": "INSUFFICIENT_TRADE_DATA"
+    },
+    {
+      "ticker": "ROSN",
+      "destination": "MXSE.trades",
+      "status": "INSUFFICIENT_TRADE_DATA"
+    }
+  ],
+  "warning": "Snapshot/aggregate data are not individual trades; no overlap is not proof of missing entitlement. No live execution approval."
+}

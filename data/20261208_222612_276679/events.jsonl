@@ -1,0 +1,4 @@
+{"kind": "ws_error", "ticker": "ROSN", "destination": "MXSE.securities", "headers": {"content-length": "29", "message": "Доступ запрещен", "error-code": "error.gateway.access-denied"}, "body": "Доступ запрещен"}
+{"kind": "ws_error", "ticker": "GAZP", "destination": "MXSE.trades", "headers": {"content-length": "29", "message": "Доступ запрещен", "error-code": "error.gateway.access-denied"}, "body": "Доступ запрещен"}
+{"kind": "ws_error", "ticker": "ROSN", "destination": "MXSE.trades", "headers": {"content-length": "13", "message": "Access denied", "error-code": "error.gateway.access-denied"}, "body": "Access denied"}
+{"kind": "ws_error", "ticker": "GAZP", "destination": "MXSE.securities", "headers": {"content-length": "13", "message": "Access denied", "error-code": "error.gateway.access-denied"}, "body": "Access denied"}

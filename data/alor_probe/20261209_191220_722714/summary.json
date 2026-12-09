@@ -1,0 +1,268 @@
+{
+  "mode": "all",
+  "tickers": [
+    "GAZP",
+    "ROSN"
+  ],
+  "clock_warning": "Synchronize Windows clock; event age includes clock offset. Relative paired receive delta uses same local clock.",
+  "status": "INCOMPLETE",
+  "lot_sizes": {
+    "GAZP": 10,
+    "ROSN": 1
+  },
+  "live": {
+    "GAZP": {
+      "rest_errors": [
+        "Missing ALGOPACK_TOKEN"
+      ],
+      "ws_fields": [
+        "board",
+        "existing",
+        "id",
+        "oi",
+        "orderno",
+        "price",
+        "qty",
+        "side",
+        "symbol",
+        "time",
+        "timestamp"
+      ],
+      "ws_errors": [],
+      "ws_ack": true,
+      "snapshot_rows": 0,
+      "ws_invalid": 0,
+      "ws_handshake_ms": 246.73510000002352,
+      "ws_ping_rtt_ms": 24.79640000001382,
+      "ack_ns": 1796832743579612800,
+      "ws_end_ns": 1796832923555084100,
+      "interrupted": false,
+      "rest_thread_alive_at_stop": false,
+      "ws_live_rows": 101,
+      "ws_age_ms": {
+        "n": 101,
+        "p50": 3323.852,
+        "p95": 3332.0305,
+        "p99": 3333.1352,
+        "minimum": 3315.892,
+        "maximum": 3333.739
+      },
+      "rest_poll_ms": {
+        "n": 0
+      },
+      "rest_age_ms": {
+        "n": 0
+      },
+      "rest_newest_trade_age_ms": {
+        "n": 0
+      },
+      "rest_incremental_rows": 0,
+      "clock_negative_ws_rows": 0,
+      "comparison_window_ns": [
+        1796832743579612800,
+        1796832923555084100
+      ],
+      "comparison_status": "INSUFFICIENT_COMMON_WINDOW"
+    },
+    "ROSN": {
+      "rest_errors": [
+        "Missing ALGOPACK_TOKEN"
+      ],
+      "ws_fields": [
+        "board",
+        "existing",
+        "id",
+        "oi",
+        "orderno",
+        "price",
+        "qty",
+        "side",
+        "symbol",
+        "time",
+        "timestamp"
+      ],
+      "ws_errors": [],
+      "ws_ack": true,
+      "snapshot_rows": 0,
+      "ws_invalid": 0,
+      "ws_handshake_ms": 246.73510000002352,
+      "ws_ping_rtt_ms": 24.79640000001382,
+      "ack_ns": 1796832743610306200,
+      "ws_end_ns": 1796832923555084100,
+      "interrupted": false,
+      "rest_thread_alive_at_stop": false,
+      "ws_live_rows": 65,
+      "ws_age_ms": {
+        "n": 65,
+        "p50": 3324.7237,
+        "p95": 3345.8192,
+        "p99": 3345.89948,
+        "minimum": 3314.8056,
+        "maximum": 3346.0422
+      },
+      "rest_poll_ms": {
+        "n": 0
+      },
+      "rest_age_ms": {
+        "n": 0
+      },
+      "rest_newest_trade_age_ms": {
+        "n": 0
+      },
+      "rest_incremental_rows": 0,
+      "clock_negative_ws_rows": 0,
+      "comparison_window_ns": [
+        1796832743610306200,
+        1796832923555084100
+      ],
+      "comparison_status": "INSUFFICIENT_COMMON_WINDOW"
+    }
+  },
+  "history": {
+    "2026-12-08": {
+      "GAZP": {
+        "alor_history": {
+          "total": 82771,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "status": "ERROR",
+        "error_type": "RuntimeError",
+        "error": "Missing ALGOPACK_TOKEN"
+      },
+      "ROSN": {
+        "alor_history": {
+          "total": 45214,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "status": "ERROR",
+        "error_type": "RuntimeError",
+        "error": "Missing ALGOPACK_TOKEN"
+      }
+    },
+    "2026-12-07": {
+      "GAZP": {
+        "alor_history": {
+          "total": 101466,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "status": "ERROR",
+        "error_type": "RuntimeError",
+        "error": "Missing ALGOPACK_TOKEN"
+      },
+      "ROSN": {
+        "alor_history": {
+          "total": 56647,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "status": "ERROR",
+        "error_type": "RuntimeError",
+        "error": "Missing ALGOPACK_TOKEN"
+      }
+    },
+    "2026-12-06": {
+      "GAZP": {
+        "alor_history": {
+          "total": 9067,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "status": "ERROR",
+        "error_type": "RuntimeError",
+        "error": "Missing ALGOPACK_TOKEN"
+      },
+      "ROSN": {
+        "alor_history": {
+          "total": 5159,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "status": "ERROR",
+        "error_type": "RuntimeError",
+        "error": "Missing ALGOPACK_TOKEN"
+      }
+    }
+  },
+  "history_compared_days_all_tickers": 0
+}

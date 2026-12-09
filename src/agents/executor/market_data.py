@@ -205,6 +205,13 @@ def _trade_key(row):
     return (int(row.t),int(row.tradeno),float(row.price),float(row.quantity),int(row.s))
 
 
+class TapeNotReady(RuntimeError):
+    """Transient disagreement between the forward page and reverse watermark.
+
+    The committed anchor is untouched. Retry later, never skip unseen trades.
+    """
+
+
 class Tape:
     def __init__(self,provider,ticker):
         self.provider=provider; self.ticker=ticker; self.day=None; self.offset=0; self.anchor=None; self.last=None; self.mode=None
@@ -279,7 +286,7 @@ class Tape:
         # First load starts at zero; never use reversed recent-tail as warmup.
         while True:
             _,raw=self._page(day,tradeno=0 if anchor is None else anchor[1],next_trade=0,reversed=0,limit=5000,previous_session=0)
-            if raw.empty: raise RuntimeError('Empty trade page before fixed watermark')
+            if raw.empty: raise TapeNotReady('Empty trade page before fixed watermark; retry from committed anchor')
             ids=_trade_ids(raw)
             if ids.duplicated().any() or not ids.is_monotonic_increasing:
                 raise RuntimeError('TRADENO page is not strictly increasing')
@@ -293,7 +300,26 @@ class Tape:
             if anchor is not None:
                 if _trade_key(z.iloc[0])!=anchor: raise RuntimeError('TRADENO overlap mismatch')
                 z=z.iloc[1:].reset_index(drop=True)
-            if z.empty: raise RuntimeError('TRADENO pagination made no progress')
+            if z.empty:
+                # The inclusive response verified the exact anchor but has no
+                # successor, despite a newer reverse watermark. Try documented
+                # exclusive continuation, not anchor+1 (IDs need not be consecutive).
+                # A stale cache may still give no rows; retry the entire poll later.
+                _,following=self._page(day,tradeno=anchor[1],next_trade=1,reversed=0,limit=5000,previous_session=0)
+                if following.empty:
+                    raise TapeNotReady('TRADENO pagination made no progress; forward snapshot behind watermark')
+                fids=_trade_ids(following)
+                if fids.duplicated().any() or not fids.is_monotonic_increasing:
+                    raise RuntimeError('Exclusive TRADENO page is not strictly increasing')
+                if int(fids.iloc[0])<=anchor[1]:
+                    # No evidence of successful exclusive continuation. In
+                    # particular never discard a repeated anchor and leap ahead.
+                    raise TapeNotReady('TRADENO pagination made no progress; exclusive continuation repeated anchor')
+                if fids.iloc[-1]>=tip[1]:
+                    if not fids.eq(tip[1]).any():
+                        raise RuntimeError('TRADENO watermark missing from exclusive trade page')
+                    following=following.loc[fids.le(tip[1])]
+                z=_canonical_page(self.provider,following,self.ticker,day)
             if anchor is not None and _trade_key(z.iloc[0])[:2]<=anchor[:2]:
                 raise RuntimeError('Late/out-of-order trade: restart required')
             anchor=_trade_key(z.iloc[-1]); frames.append(z)

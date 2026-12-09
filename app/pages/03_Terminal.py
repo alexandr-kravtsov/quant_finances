@@ -35,16 +35,18 @@ if 'mark6_detail' not in st.session_state:st.session_state.mark6_detail=None
 
 def money(v):return f'{v:,.2f} ₽' if v is not None else '—'
 def seconds(v):return '—' if v is None else f'{v:.2f} с'
+def millis(v):return '—' if v is None else f'{v:.1f} мс'
 def position(v):
     n=v.get('lots',0)
     return ('LONG','buy','bull') if n>0 else ('SHORT','sell','bear') if n<0 else ('НЕТ ПОЗИЦИИ','flat','')
-STATUS={'WARMING':'Прогрев','WAITING_NEW_SIGNAL':'Ожидание нового сигнала','STALE_SIGNAL':'Сигнал устарел (>5 с или часы)','NOT_ARMED':'Исполнение отключено','NO_PRICE':'Нет цены','FILLED':'Виртуальное исполнение','NO_POSITION_CHANGE':'Позиция не изменена','INSUFFICIENT_CAPITAL':'Недостаточно капитала на лот','PAUSED':'Пауза','CUTOFF':'Закрытие сессии'}
+STATUS={'CLOCK_CHECK':'Проверка времени','WARMING':'Прогрев','WAITING_NEW_SIGNAL':'Ожидание нового сигнала','STALE_SIGNAL':'Возраст сигнала/цены выше выбранного лимита', 'TAPE_RETRY':'Поток временно не согласован — повторяем запрос', 'HALTED':'Остановлен','NOT_ARMED':'Исполнение отключено','NO_PRICE':'Нет цены','FILLED':'Виртуальное исполнение','NO_POSITION_CHANGE':'Позиция не изменена','INSUFFICIENT_CAPITAL':'Недостаточно капитала на лот','PAUSED':'Пауза','CUTOFF':'Закрытие сессии'}
 
 def card(engine,t,v):
     lots=v.get('lots',0); eq=v['equity']; state=v['state']; paused=v['paused']; side,cls,border=position(v)
     pnl=v.get('session_pnl',0.); pct=v.get('session_pnl_pct',0.); pct_text='—' if pct is None else f'{pct:+.2f}%'; pclass='pnl-pos' if pnl>=0 else 'pnl-neg'
     status=state if state in ('HALTED','STOPPED') else STATUS.get(v.get('execution_status'), 'Ожидание')
-    st.markdown(f'''<div class="card {border}"><div style="display:flex;justify-content:space-between;align-items:center"><div class="ticker">{escape(t)}</div><div style="color:#bbb;font-size:.8rem">{escape(state)}</div></div><div class="price">{money(v.get('price'))}</div><div class="{cls}" style="font-size:1.2rem;margin:8px 0">{side}</div><div style="font-size:.9rem;color:#ddd">Лоты: <b>{abs(lots)}</b> | Акции: <b>{abs(v.get('shares',0))}</b><br>Цена входа: {money(v.get('entry'))}<br>PnL за день (текущий запуск): <span class="{pclass}">{pnl:+,.2f} ₽ ({pct_text})</span><br>Equity: {money(eq)}<br>Исполнений за день: <b>{v.get('session_fills',0)}</b><br>Цель модели: {v.get('target',0.):+.2f}<br>Возраст данных: {seconds(v.get('lag'))} | сигнал при проверке: {seconds(v.get('signal_age'))}<br>Устаревших сигналов: {v.get('stale_count',0)}<br>Последний результат: {escape(status)}</div></div>''',unsafe_allow_html=True)
+    alor_info=(f'Источник: ALOR WS | доставка: {millis(v.get("wire_age_ms"))}<br>Смещение часов: {millis(v.get("clock_offset_ms"))} | ± {millis(v.get("clock_uncertainty_ms"))}<br>Источник времени: {escape(str(v.get("clock_source") or "—"))}<br>Прогрев: {v.get("alor_warm_rows",0)} строк / {v.get("alor_warm_span_seconds",0):.0f} с<br>История: {v.get("history_loaded_days",0)}/5 {escape(str(v.get("history_loading_date") or ""))}<br>') if v.get('data_source')=='ALOR_WS' else 'Источник: MOEX REST<br>'
+    st.markdown(f'''<div class="card {border}"><div style="display:flex;justify-content:space-between;align-items:center"><div class="ticker">{escape(t)}</div><div style="color:#bbb;font-size:.8rem">{escape(state)}</div></div><div class="price">{money(v.get('price'))}</div><div class="{cls}" style="font-size:1.2rem;margin:8px 0">{side}</div><div style="font-size:.9rem;color:#ddd">Лоты: <b>{abs(lots)}</b> | Акции: <b>{abs(v.get('shares',0))}</b><br>Цена входа: {money(v.get('entry'))}<br>PnL за день (текущий запуск): <span class="{pclass}">{pnl:+,.2f} ₽ ({pct_text})</span><br>Equity: {money(eq)}<br>Исполнений за день: <b>{v.get('session_fills',0)}</b><br>Эталонных исполнений (без задержки, дробные): <b>{v.get('reference_fills',0)}</b><br>Эталонных закрытых эпизодов: {v.get('reference_episodes',0)}<br>Цель модели: {v.get('target',0.):+.2f}<br>{alor_info}Возраст данных модели: {seconds(v.get('lag'))} | сигнал при проверке: {seconds(v.get('signal_age'))}<br>Лимит PAPER: {v.get('paper_max_age',5):g} с | устаревших проверок: {v.get('stale_count',0)}<br>Из них могли изменить направление: {v.get('stale_action_count',0)}<br>Объединено в пачках: {v.get('superseded_count',0)} | позиция без изменений: {v.get('no_change_count',0)}<br>Повторов API: {v.get('retry_count',0)}<br>Последний результат: {escape(status)}</div></div>''',unsafe_allow_html=True)
     if v.get('error'):st.error(v['error'])
     a,b=st.columns(2)
     if a.button('▶ Возобновить' if paused else '⏸ Пауза',key=f'm6_pause_{t}',disabled=state in ('HALTED','STOPPED')):engine.set_paused(t,not paused);st.rerun()
@@ -55,6 +57,7 @@ def details(t,v):
     st.markdown(f'## 📊 Детали торговли: {t}')
     a,b,c,d=st.columns(4);a.metric('💰 Капитал',money(v['capital']));b.metric('📈 PnL за день',money(v.get('session_pnl',0)));c.metric('🎯 Лоты',v.get('lots',0));d.metric('Позиция',position(v)[0])
     st.caption(f"Run {v.get('run_id','—')} | W={v.get('window','—')} | H={v.get('horizon','—')} s | {v.get('policy','—')} | lot={v.get('lot_size','—')}")
+    if v.get('history_dates'):st.caption('Даты завершённых сессий прогрева: '+', '.join(v['history_dates']))
     if v.get('forecast'):
         f=v['forecast'];a,b,c,d=st.columns(4);a.metric('P(down)',f"{f['down']:.2%}");b.metric('P(flat)',f"{f['flat']:.2%}");c.metric('P(up)',f"{f['up']:.2%}");d.metric('μ, bps',f"{f['mu']:+.3f}")
     chart=v.get('chart',[]);fills=v.get('fills',[])
@@ -79,7 +82,7 @@ def archive():
         if not paths:st.info('Журналов пока нет.');return
         chosen=st.selectbox('Журнал',paths,format_func=lambda p:f'{p.stem} | {p.parent.name}',key='mark6_archive_path')
         st.caption(str(chosen.relative_to(ROOT)))
-        kind=st.selectbox('Тип экспорта',['paper_fill','decision','poll'],format_func=lambda k:{'paper_fill':'Все исполнения','decision':'Решения модели','poll':'Задержки и состояние'}[k],key='mark6_archive_kind')
+        kind=st.selectbox('Тип экспорта',['paper_fill','decision','poll','tape_retry'],format_func=lambda k:{'paper_fill':'Все исполнения','decision':'Решения модели','poll':'Задержки и состояние','tape_retry':'Повторные запросы API'}[k],key='mark6_archive_kind')
         if st.button('Подготовить CSV',key='mark6_prepare_csv'):
             st.session_state.mark6_export=(str(chosen),kind,events_csv(chosen,kind))
         cached=st.session_state.get('mark6_export')
@@ -100,9 +103,15 @@ if engine is None or (not engine.running and not engine.alive()):
     if selected:
         st.markdown('#### 💰 Распределение капитала');cols=st.columns(min(3,len(selected)))
         for i,t in enumerate(selected):cols[i%len(cols)].metric(t,money(total/len(selected)))
-    st.info('PAPER: реальные данные, целые лоты и симуляция исполнений. Торговые заявки БКС не отправляются. Режим LIVE заблокирован до проверки брокерского контура и golden replay.')
-    if st.button('🚀 ЗАПУСТИТЬ ТЕРМИНАЛ',use_container_width=True,type='primary',disabled=not selected):
-        e=Mark6Engine(ROOT,{t:models[t] for t in selected},float(total))
+    source=st.radio('Источник оперативных сделок', ['alor','moex'],format_func=lambda x:'АЛОР WebSocket (PAPER)' if x=='alor' else 'AlgoPack REST (резерв)',key='mark6_source')
+    if source=='alor':st.caption('Модель: секунды MOEX; исходное время АЛОР сохраняется отдельно. Прогрев: 5 завершённых дней АЛОР (кэш/HTTP), затем последние сделки WS и минимум 5 минут покрытия. При разрыве — HALTED, без догоняющих исполнений.')
+    age=5. if source=='alor' else st.radio('Допустимый возраст данных/сигнала для PAPER', [5.,30.],format_func=lambda x:'5 с — строгий контроль (по умолчанию)' if x==5 else '30 с — эксперимент с задержанным REST-потоком',key='mark6_paper_age')
+    if age==30:st.warning('Эксперимент PAPER: разрешено до 30 с возраста сигнала и последней сделки. Цена последней полученной сделки MOEX — только приближение, не цена исполнения БКС. Результат нельзя считать эквивалентом Golden Replay или LIVE.')
+    st.info('PAPER: реальные данные, целые лоты и симуляция исполнений. Торговые заявки БКС не отправляются. Исследовательский интервал сигнал → следующая сделка остаётся 5 с. LIVE заблокирован.')
+    too_many=source=='alor' and len(selected)>10
+    if too_many:st.error('Для АЛОР выберите не более 10 тикеров (один WS на тикер).')
+    if st.button('🚀 ЗАПУСТИТЬ ТЕРМИНАЛ',use_container_width=True,type='primary',disabled=not selected or too_many):
+        e=Mark6Engine(ROOT,{t:models[t] for t in selected},float(total),paper_max_age=age,source=source)
         try:install_and_start(e)
         except RuntimeError as exc:st.error(str(exc));st.stop()
         st.session_state.mark6_detail=None;st.rerun()
@@ -110,9 +119,10 @@ else:
     @st.fragment(run_every='5s')
     def monitor():
         snap=engine.snapshot(); states=snap['tickers']; st.markdown('### 🎛️ Панель управления')
-        a,b,c,d=st.columns(4);a.metric('ENGINE',('HALTED' if all(v['state']=='HALTED' for v in states.values()) else 'RUNNING') if engine.running else 'STOPPING');b.metric('BCS MODE','PAPER');c.metric('Equity',money(sum(v['equity'] for v in states.values())))
+        a,b,c,d=st.columns(4);a.metric('ENGINE',('HALTED' if all(v['state']=='HALTED' for v in states.values()) else 'RUNNING') if engine.running else 'STOPPING');b.metric('MODE','PAPER / '+('ALOR WS' if next(iter(states.values())).get('data_source')=='ALOR_WS' else 'MOEX REST'));c.metric('Equity',money(sum(v['equity'] for v in states.values())))
         if d.button('⏹ ОСТАНОВИТЬ ТЕРМИНАЛ',disabled=not engine.running):engine.stop();st.rerun()
-        st.caption('Остановка прекращает обработку; не является закрытием брокерских позиций. Пауза не закрывает PAPER-позицию; 23:00 MSK — расчётное закрытие.')
+        if any(v.get('paper_max_age',5)>5 for v in states.values()):st.warning('PAPER 30 с: задержанный поток, последняя сделка MOEX как proxy цены; не результат LIVE.')
+        st.caption('Эталонные исполнения — дробный портфель, после прогрева; не виртуальные исполнения по текущей цене. Остановка прекращает обработку; не является закрытием брокерских позиций. Пауза не закрывает PAPER-позицию; 23:00 MSK — расчётное закрытие.')
         t=st.session_state.mark6_detail
         if t in states:details(t,states[t])
         else:
@@ -120,7 +130,7 @@ else:
             for i,(t,v) in enumerate(states.items()):
                 with cols[i%len(cols)]:card(engine,t,v)
             with st.expander('🔬 ДИАГНОСТИКА'):
-                st.dataframe(pd.DataFrame([{k:v.get(k) for k in ['ticker','state','run_id','raw_count','decisions','fill_count','lag','signal_age','stale_count','eligible_count','execution_status','session_pnl','reference_equity','updated','error']} for v in states.values()]),use_container_width=True,hide_index=True)
+                st.dataframe(pd.DataFrame([{k:v.get(k) for k in ['ticker','data_source','state','run_id','wire_age_ms','clock_source','clock_offset_ms','clock_uncertainty_ms','clock_ntp_hosts','clock_https_samples','alor_warm_rows','alor_warm_span_seconds','alor_ws_live','alor_snapshot_rows','alor_duplicates','raw_count','decisions','live_decisions','events_count','reference_fills','reference_episodes','fill_count','lag','signal_age','paper_max_age','stale_count','stale_action_count','superseded_count','eligible_count','no_change_count','retry_count','execution_status','session_pnl','reference_equity','updated','error']} for v in states.values()]),use_container_width=True,hide_index=True)
         if not engine.running and not engine.alive():st.rerun()
     monitor()
 

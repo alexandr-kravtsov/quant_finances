@@ -50,6 +50,20 @@ class Strategy:
             last=g.t.iloc[-1]; complete=g[g.t<last]; self.pending=g[g.t==last].copy()
             out.extend(self._consume(complete,armed,cutover))
         return out
+    def push_complete(self,z,armed=False,cutover=0):
+        """ALOR-only: transport sealed each timestamp group before delivery.
+        Ordinary push/replay contract is unchanged. No double group buffering.
+        """
+        if z.empty:return []
+        if self.pending is not None:raise RuntimeError('Cannot mix sealed and unsealed feeds')
+        out=[]
+        for day,g in z.groupby('day',sort=False):
+            if self.day!=day:self.new_day(day)
+            if self.last_t is not None and self.day==day and self.count and int(g.t.iloc[0])<=self.last_t:
+                raise RuntimeError('Sealed group chronology violated')
+            out.extend(self._consume(g,armed,cutover))
+        return out
+
     def finish_replay(self):
         # Last timestamp is not an eligible entry in reference prepare().
         if self.pending is not None:

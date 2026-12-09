@@ -1,0 +1,3620 @@
+{
+  "source_root": "C:\\JERICHON-Git\\JERICHON\\data",
+  "local_dates": {
+    "GAZP": [
+      "2026-12-01",
+      "2026-11-27",
+      "2026-11-26",
+      "2026-11-25",
+      "2026-11-24",
+      "2026-11-23",
+      "2026-11-21",
+      "2026-11-20",
+      "2026-11-19",
+      "2026-11-18",
+      "2026-11-17",
+      "2026-11-16",
+      "2026-11-13",
+      "2026-11-12",
+      "2026-11-11",
+      "2026-11-10",
+      "2026-11-06",
+      "2026-11-05",
+      "2026-11-03",
+      "2026-11-02",
+      "2026-10-29",
+      "2026-10-28",
+      "2026-10-27",
+      "2026-10-26",
+      "2026-10-23",
+      "2026-10-22",
+      "2026-10-20",
+      "2026-10-19",
+      "2026-10-15",
+      "2026-10-13"
+    ],
+    "ROSN": [
+      "2026-12-01",
+      "2026-11-27",
+      "2026-11-26",
+      "2026-11-25",
+      "2026-11-24",
+      "2026-11-23",
+      "2026-11-21",
+      "2026-11-20",
+      "2026-11-19",
+      "2026-11-18",
+      "2026-11-17",
+      "2026-11-16",
+      "2026-11-13",
+      "2026-11-12",
+      "2026-11-11",
+      "2026-11-10",
+      "2026-11-06",
+      "2026-11-05",
+      "2026-11-03",
+      "2026-11-02",
+      "2026-10-29",
+      "2026-10-28",
+      "2026-10-27",
+      "2026-10-26",
+      "2026-10-23",
+      "2026-10-22",
+      "2026-10-20",
+      "2026-10-19",
+      "2026-10-15",
+      "2026-10-13"
+    ]
+  },
+  "requested_dates": null,
+  "days": {
+    "2026-12-01": {
+      "GAZP": {
+        "stage": "done",
+        "local_files": [
+          {
+            "file": "C:\\JERICHON-Git\\JERICHON\\data\\realtime\\GAZP\\2026-12-01\\trades.parquet",
+            "raw_rows": 145942,
+            "normalized_rows": 145942,
+            "outside_day_rows": 0,
+            "removed_rows": 0
+          }
+        ],
+        "alor_history": {
+          "total": 147481,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "alor_source": "ALOR HTTP",
+        "comparison": {
+          "alor": {
+            "rows": 147481,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 10532,
+            "quantity_sum": 12442984.0,
+            "buy_pct": 49.790142,
+            "first_t_ns": 1796097581421708000,
+            "last_t_ns": 1796158198967806000
+          },
+          "moex": {
+            "rows": 145942,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 12305000.0,
+            "buy_pct": 49.644379,
+            "first_t_ns": 1796097581000000000,
+            "last_t_ns": 1796156726000000000
+          },
+          "alor_unique": 147481,
+          "moex_unique": 145942,
+          "common_ids": 145942,
+          "moex_id_coverage_pct": 100.0,
+          "alor_id_coverage_pct": 98.956476,
+          "id_jaccard_pct": 98.956476,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.115114,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 145942,
+              "p50": 514.012,
+              "p95": 951.8130499999994,
+              "p99": 989.776,
+              "minimum": 0.021,
+              "maximum": 999.95
+            },
+            "time_abs_ms": {
+              "n": 145942,
+              "p50": 514.012,
+              "p95": 951.8130499999994,
+              "p99": 989.776,
+              "minimum": 0.021,
+              "maximum": 999.95
+            },
+            "moex_over_alor_qty": {
+              "n": 145942,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 6,
+              "moex_coverage_pct": 0.004111,
+              "alor_coverage_pct": 0.004068,
+              "jaccard_pct": 0.002045
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 1,
+              "moex_coverage_pct": 0.000685,
+              "alor_coverage_pct": 0.000678,
+              "jaccard_pct": 0.000341
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 168,
+              "moex_coverage_pct": 0.115114,
+              "alor_coverage_pct": 0.113913,
+              "jaccard_pct": 0.057288
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 4,
+              "moex_coverage_pct": 0.002741,
+              "alor_coverage_pct": 0.002712,
+              "jaccard_pct": 0.001363
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 3,
+              "moex_coverage_pct": 0.002056,
+              "alor_coverage_pct": 0.002034,
+              "jaccard_pct": 0.001022
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 684,
+              "moex_coverage_pct": 0.468679,
+              "alor_coverage_pct": 0.463789,
+              "jaccard_pct": 0.233655
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 125,
+              "moex_coverage_pct": 0.08565,
+              "alor_coverage_pct": 0.084757,
+              "jaccard_pct": 0.042619
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 14825,
+              "moex_coverage_pct": 10.158145,
+              "alor_coverage_pct": 10.052142,
+              "jaccard_pct": 5.321287
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 301,
+              "moex_coverage_pct": 0.206246,
+              "alor_coverage_pct": 0.204094,
+              "jaccard_pct": 0.102688
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 827,
+              "moex_coverage_pct": 0.566663,
+              "alor_coverage_pct": 0.56075,
+              "jaccard_pct": 0.282642
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 120,
+              "moex_coverage_pct": 0.082224,
+              "alor_coverage_pct": 0.081366,
+              "jaccard_pct": 0.040913
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 7369,
+              "moex_coverage_pct": 5.049266,
+              "alor_coverage_pct": 4.996576,
+              "jaccard_pct": 2.576087
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 884,
+              "moex_coverage_pct": 0.60572,
+              "alor_coverage_pct": 0.599399,
+              "jaccard_pct": 0.302182
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 145942,
+              "moex_coverage_pct": 100.0,
+              "alor_coverage_pct": 98.956476,
+              "jaccard_pct": 98.956476
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 2216,
+              "moex_coverage_pct": 1.518411,
+              "alor_coverage_pct": 1.502566,
+              "jaccard_pct": 0.760971
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 7369,
+              "moex_coverage_pct": 5.049266,
+              "alor_coverage_pct": 4.996576,
+              "jaccard_pct": 2.576087
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 884,
+              "moex_coverage_pct": 0.60572,
+              "alor_coverage_pct": 0.599399,
+              "jaccard_pct": 0.302182
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 145942,
+            "moex_coverage_pct": 100.0,
+            "alor_coverage_pct": 98.956476,
+            "jaccard_pct": 98.956476
+          }
+        },
+        "common_time_ns": [
+          1796097581421708000,
+          1796156726000000000
+        ],
+        "common_time_comparison": {
+          "alor": {
+            "rows": 145936,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 10499,
+            "quantity_sum": 12303637.0,
+            "buy_pct": 49.642994,
+            "first_t_ns": 1796097581421708000,
+            "last_t_ns": 1796156721167885000
+          },
+          "moex": {
+            "rows": 145909,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 12301238.0,
+            "buy_pct": 49.639844,
+            "first_t_ns": 1796097600000000000,
+            "last_t_ns": 1796156726000000000
+          },
+          "alor_unique": 145936,
+          "moex_unique": 145909,
+          "common_ids": 145903,
+          "moex_id_coverage_pct": 99.995888,
+          "alor_id_coverage_pct": 99.977387,
+          "id_jaccard_pct": 99.973277,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.115145,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 145903,
+              "p50": 514.086,
+              "p95": 951.815,
+              "p99": 989.776,
+              "minimum": 0.021,
+              "maximum": 999.95
+            },
+            "time_abs_ms": {
+              "n": 145903,
+              "p50": 514.086,
+              "p95": 951.815,
+              "p99": 989.776,
+              "minimum": 0.021,
+              "maximum": 999.95
+            },
+            "moex_over_alor_qty": {
+              "n": 145903,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 6,
+              "moex_coverage_pct": 0.004112,
+              "alor_coverage_pct": 0.004111,
+              "jaccard_pct": 0.002056
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 1,
+              "moex_coverage_pct": 0.000685,
+              "alor_coverage_pct": 0.000685,
+              "jaccard_pct": 0.000343
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 168,
+              "moex_coverage_pct": 0.11514,
+              "alor_coverage_pct": 0.115119,
+              "jaccard_pct": 0.057598
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 4,
+              "moex_coverage_pct": 0.002741,
+              "alor_coverage_pct": 0.002741,
+              "jaccard_pct": 0.001371
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 3,
+              "moex_coverage_pct": 0.002056,
+              "alor_coverage_pct": 0.002056,
+              "jaccard_pct": 0.001028
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 684,
+              "moex_coverage_pct": 0.468785,
+              "alor_coverage_pct": 0.468699,
+              "jaccard_pct": 0.234922
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 125,
+              "moex_coverage_pct": 0.08567,
+              "alor_coverage_pct": 0.085654,
+              "jaccard_pct": 0.042849
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 14825,
+              "moex_coverage_pct": 10.160442,
+              "alor_coverage_pct": 10.158563,
+              "jaccard_pct": 5.351599
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 301,
+              "moex_coverage_pct": 0.206293,
+              "alor_coverage_pct": 0.206255,
+              "jaccard_pct": 0.103243
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 827,
+              "moex_coverage_pct": 0.566792,
+              "alor_coverage_pct": 0.566687,
+              "jaccard_pct": 0.284175
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 120,
+              "moex_coverage_pct": 0.082243,
+              "alor_coverage_pct": 0.082228,
+              "jaccard_pct": 0.041135
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 7365,
+              "moex_coverage_pct": 5.047667,
+              "alor_coverage_pct": 5.046733,
+              "jaccard_pct": 2.588934
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 882,
+              "moex_coverage_pct": 0.604486,
+              "alor_coverage_pct": 0.604375,
+              "jaccard_pct": 0.303131
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 145903,
+              "moex_coverage_pct": 99.995888,
+              "alor_coverage_pct": 99.977387,
+              "jaccard_pct": 99.973277
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 2204,
+              "moex_coverage_pct": 1.510531,
+              "alor_coverage_pct": 1.510251,
+              "jaccard_pct": 0.760942
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 7365,
+              "moex_coverage_pct": 5.047667,
+              "alor_coverage_pct": 5.046733,
+              "jaccard_pct": 2.588934
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 882,
+              "moex_coverage_pct": 0.604486,
+              "alor_coverage_pct": 0.604375,
+              "jaccard_pct": 0.303131
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 145903,
+            "moex_coverage_pct": 99.995888,
+            "alor_coverage_pct": 99.977387,
+            "jaccard_pct": 99.973277
+          }
+        },
+        "raw_feature_comparison": {
+          "window": 685,
+          "common_decision_buckets": 10501,
+          "alor_buckets": 10745,
+          "moex_buckets": 10501,
+          "features": {
+            "tfi": {
+              "n": 10469,
+              "equal_pct": 64.447416,
+              "abs_error": {
+                "n": 10469,
+                "p50": 0.0,
+                "p95": 0.015858119726181032,
+                "p99": 0.0731797188520423,
+                "minimum": 0.0,
+                "maximum": 0.9545717760920525
+              },
+              "pearson": 0.9978826184609487
+            },
+            "count": {
+              "n": 10469,
+              "equal_pct": 76.645334,
+              "abs_error": {
+                "n": 10469,
+                "p50": 0.0,
+                "p95": 0.011678829789161682,
+                "p99": 0.04181022197008048,
+                "minimum": 0.0,
+                "maximum": 0.9781021624803543
+              },
+              "pearson": 0.9981624973147158
+            },
+            "move": {
+              "n": 10469,
+              "equal_pct": 74.438819,
+              "abs_error": {
+                "n": 10469,
+                "p50": 0.0,
+                "p95": 2.992130279541017,
+                "p99": 6.0150536727905255,
+                "minimum": 0.0,
+                "maximum": 28.169654846191406
+              },
+              "pearson": 0.9936031746479027
+            },
+            "activity": {
+              "n": 10466,
+              "equal_pct": 0.793044,
+              "abs_error": {
+                "n": 10466,
+                "p50": 0.0012203007936477661,
+                "p95": 0.07489728927612305,
+                "p99": 0.6696058273315494,
+                "minimum": 1.1920928955078125e-07,
+                "maximum": 577.331901550293
+              },
+              "pearson": 0.7877897167382083
+            },
+            "impact": {
+              "n": 10469,
+              "equal_pct": 74.391059,
+              "abs_error": {
+                "n": 10469,
+                "p50": 0.0,
+                "p95": 3.0004302978515627,
+                "p99": 6.9307777214050175,
+                "minimum": 0.0,
+                "maximum": 154.09449005126953
+              },
+              "pearson": 0.9743316270786576
+            },
+            "delta": {
+              "n": 10360,
+              "equal_pct": 63.590734,
+              "abs_error": {
+                "n": 10360,
+                "p50": 0.0,
+                "p95": 0.02935511171817777,
+                "p99": 0.11214282184839247,
+                "minimum": 0.0,
+                "maximum": 1.1690793931484222
+              },
+              "pearson": 0.9975694107777943
+            },
+            "persistence": {
+              "n": 10469,
+              "equal_pct": 63.406247,
+              "abs_error": {
+                "n": 10469,
+                "p50": 0.0,
+                "p95": 9.0,
+                "p99": 34.0,
+                "minimum": 0.0,
+                "maximum": 4524.0
+              },
+              "pearson": 0.9950539198565472
+            },
+            "concentration": {
+              "n": 10469,
+              "equal_pct": 65.106505,
+              "abs_error": {
+                "n": 10469,
+                "p50": 0.0,
+                "p95": 0.0008237466216087345,
+                "p99": 0.005443606376647945,
+                "minimum": 0.0,
+                "maximum": 0.2891094535589218
+              },
+              "pearson": 0.9917045276452231
+            },
+            "vol": {
+              "n": 10469,
+              "equal_pct": 74.448371,
+              "abs_error": {
+                "n": 10469,
+                "p50": 0.0,
+                "p95": 0.005668330192565919,
+                "p99": 0.022615575790405268,
+                "minimum": 0.0,
+                "maximum": 2.3382651805877686
+              },
+              "pearson": 0.995341766271911
+            }
+          }
+        },
+        "status": "COMPARED",
+        "note": "Local file coverage is not certified; bucket similarity is not exact identity."
+      },
+      "ROSN": {
+        "stage": "done",
+        "local_files": [
+          {
+            "file": "C:\\JERICHON-Git\\JERICHON\\data\\realtime\\ROSN\\2026-12-01\\trades.parquet",
+            "raw_rows": 65823,
+            "normalized_rows": 65823,
+            "outside_day_rows": 0,
+            "removed_rows": 0
+          }
+        ],
+        "alor_history": {
+          "total": 66213,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "alor_source": "ALOR HTTP",
+        "comparison": {
+          "alor": {
+            "rows": 66213,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 4675,
+            "quantity_sum": 7221926.0,
+            "buy_pct": 47.764034,
+            "first_t_ns": 1796097578990279000,
+            "last_t_ns": 1796158189000092000
+          },
+          "moex": {
+            "rows": 65823,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 7177394.0,
+            "buy_pct": 47.720402,
+            "first_t_ns": 1796097578000000000,
+            "last_t_ns": 1796156852000000000
+          },
+          "alor_unique": 66213,
+          "moex_unique": 65823,
+          "common_ids": 65823,
+          "moex_id_coverage_pct": 100.0,
+          "alor_id_coverage_pct": 99.410992,
+          "id_jaccard_pct": 99.410992,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.174711,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 65823,
+              "p50": 495.79,
+              "p95": 950.898,
+              "p99": 990.279,
+              "minimum": 0.054,
+              "maximum": 999.984
+            },
+            "time_abs_ms": {
+              "n": 65823,
+              "p50": 495.79,
+              "p95": 950.898,
+              "p99": 990.279,
+              "minimum": 0.054,
+              "maximum": 999.984
+            },
+            "moex_over_alor_qty": {
+              "n": 65823,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 115,
+              "moex_coverage_pct": 0.174711,
+              "alor_coverage_pct": 0.173682,
+              "jaccard_pct": 0.087173
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 7201,
+              "moex_coverage_pct": 10.939945,
+              "alor_coverage_pct": 10.875508,
+              "jaccard_pct": 5.768414
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 60,
+              "moex_coverage_pct": 0.091154,
+              "alor_coverage_pct": 0.090617,
+              "jaccard_pct": 0.045463
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 65823,
+              "moex_coverage_pct": 100.0,
+              "alor_coverage_pct": 99.410992,
+              "jaccard_pct": 99.410992
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 582,
+              "moex_coverage_pct": 0.884189,
+              "alor_coverage_pct": 0.878981,
+              "jaccard_pct": 0.44274
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 65823,
+            "moex_coverage_pct": 100.0,
+            "alor_coverage_pct": 99.410992,
+            "jaccard_pct": 99.410992
+          }
+        },
+        "common_time_ns": [
+          1796097578990279000,
+          1796156852000000000
+        ],
+        "common_time_comparison": {
+          "alor": {
+            "rows": 65822,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 4673,
+            "quantity_sum": 7177391.0,
+            "buy_pct": 47.721127,
+            "first_t_ns": 1796097578990279000,
+            "last_t_ns": 1796156843201441000
+          },
+          "moex": {
+            "rows": 65650,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 7162199.0,
+            "buy_pct": 47.821782,
+            "first_t_ns": 1796097600000000000,
+            "last_t_ns": 1796156852000000000
+          },
+          "alor_unique": 65822,
+          "moex_unique": 65650,
+          "common_ids": 65649,
+          "moex_id_coverage_pct": 99.998477,
+          "alor_id_coverage_pct": 99.73717,
+          "id_jaccard_pct": 99.735655,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.175174,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 65649,
+              "p50": 495.402,
+              "p95": 947.7351999999997,
+              "p99": 989.637,
+              "minimum": 0.054,
+              "maximum": 999.984
+            },
+            "time_abs_ms": {
+              "n": 65649,
+              "p50": 495.402,
+              "p95": 947.7351999999997,
+              "p99": 989.637,
+              "minimum": 0.054,
+              "maximum": 999.984
+            },
+            "moex_over_alor_qty": {
+              "n": 65649,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 115,
+              "moex_coverage_pct": 0.175171,
+              "alor_coverage_pct": 0.174714,
+              "jaccard_pct": 0.087548
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 7201,
+              "moex_coverage_pct": 10.968774,
+              "alor_coverage_pct": 10.940111,
+              "jaccard_pct": 5.794594
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 60,
+              "moex_coverage_pct": 0.091394,
+              "alor_coverage_pct": 0.091155,
+              "jaccard_pct": 0.045658
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 65649,
+              "moex_coverage_pct": 99.998477,
+              "alor_coverage_pct": 99.73717,
+              "jaccard_pct": 99.735655
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 562,
+              "moex_coverage_pct": 0.856055,
+              "alor_coverage_pct": 0.853818,
+              "jaccard_pct": 0.429303
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 65649,
+            "moex_coverage_pct": 99.998477,
+            "alor_coverage_pct": 99.73717,
+            "jaccard_pct": 99.735655
+          }
+        },
+        "raw_feature_comparison": {
+          "window": 1765,
+          "common_decision_buckets": 9183,
+          "alor_buckets": 9343,
+          "moex_buckets": 9183,
+          "features": {
+            "tfi": {
+              "n": 9053,
+              "equal_pct": 77.410803,
+              "abs_error": {
+                "n": 9053,
+                "p50": 0.0,
+                "p95": 0.0034225791692733746,
+                "p99": 0.02416853070259088,
+                "minimum": 0.0,
+                "maximum": 0.2505505681037903
+              },
+              "pearson": 0.9996571171851814
+            },
+            "count": {
+              "n": 9053,
+              "equal_pct": 85.861041,
+              "abs_error": {
+                "n": 9053,
+                "p50": 0.0,
+                "p95": 0.0022662878036499023,
+                "p99": 0.013597730547189713,
+                "minimum": 0.0,
+                "maximum": 0.1779036819934845
+              },
+              "pearson": 0.999890555210942
+            },
+            "move": {
+              "n": 9053,
+              "equal_pct": 85.894179,
+              "abs_error": {
+                "n": 9053,
+                "p50": 0.0,
+                "p95": 1.5635238647460934,
+                "p99": 4.6659637069702145,
+                "minimum": 0.0,
+                "maximum": 26.15192985534668
+              },
+              "pearson": 0.9984900366203389
+            },
+            "activity": {
+              "n": 9053,
+              "equal_pct": 3.943444,
+              "abs_error": {
+                "n": 9053,
+                "p50": 0.00015926361083984375,
+                "p95": 0.005721092224121084,
+                "p99": 0.036901674270629826,
+                "minimum": 0.0,
+                "maximum": 42.016939640045166
+              },
+              "pearson": 0.9624325493155909
+            },
+            "impact": {
+              "n": 9053,
+              "equal_pct": 85.849994,
+              "abs_error": {
+                "n": 9053,
+                "p50": 0.0,
+                "p95": 3.023246765136718,
+                "p99": 6.1582441711425755,
+                "minimum": 0.0,
+                "maximum": 88.1659049987793
+              },
+              "pearson": 0.9939670599900327
+            },
+            "delta": {
+              "n": 8700,
+              "equal_pct": 76.252874,
+              "abs_error": {
+                "n": 8700,
+                "p50": 0.0,
+                "p95": 0.006361802294850346,
+                "p99": 0.037430883944034606,
+                "minimum": 0.0,
+                "maximum": 0.30196237936615944
+              },
+              "pearson": 0.9996353272860011
+            },
+            "persistence": {
+              "n": 9053,
+              "equal_pct": 76.604441,
+              "abs_error": {
+                "n": 9053,
+                "p50": 0.0,
+                "p95": 4.0,
+                "p99": 24.0,
+                "minimum": 0.0,
+                "maximum": 6495.0
+              },
+              "pearson": 0.9970169366762105
+            },
+            "concentration": {
+              "n": 9053,
+              "equal_pct": 79.487463,
+              "abs_error": {
+                "n": 9053,
+                "p50": 0.0,
+                "p95": 0.00011555999517440723,
+                "p99": 0.0009122204780578596,
+                "minimum": 0.0,
+                "maximum": 0.21379687637090683
+              },
+              "pearson": 0.9969688682849508
+            },
+            "vol": {
+              "n": 9053,
+              "equal_pct": 86.302883,
+              "abs_error": {
+                "n": 9053,
+                "p50": 0.0,
+                "p95": 0.0015210628509521422,
+                "p99": 0.0075114679336547195,
+                "minimum": 0.0,
+                "maximum": 0.11807715892791748
+              },
+              "pearson": 0.9997534706922301
+            }
+          }
+        },
+        "status": "COMPARED",
+        "note": "Local file coverage is not certified; bucket similarity is not exact identity."
+      }
+    },
+    "2026-11-27": {
+      "GAZP": {
+        "stage": "done",
+        "local_files": [
+          {
+            "file": "C:\\JERICHON-Git\\JERICHON\\data\\realtime\\GAZP\\2026-11-27\\trades.parquet",
+            "raw_rows": 113795,
+            "normalized_rows": 113795,
+            "outside_day_rows": 0,
+            "removed_rows": 0
+          }
+        ],
+        "alor_history": {
+          "total": 115329,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "alor_source": "ALOR HTTP",
+        "comparison": {
+          "alor": {
+            "rows": 115329,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 7477,
+            "quantity_sum": 10244940.0,
+            "buy_pct": 54.68876,
+            "first_t_ns": 1795751986184312000,
+            "last_t_ns": 1795812594826575000
+          },
+          "moex": {
+            "rows": 113795,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 10082578.0,
+            "buy_pct": 54.773936,
+            "first_t_ns": 1795751986000000000,
+            "last_t_ns": 1795807848000000000
+          },
+          "alor_unique": 115329,
+          "moex_unique": 113795,
+          "common_ids": 113795,
+          "moex_id_coverage_pct": 100.0,
+          "alor_id_coverage_pct": 98.669892,
+          "id_jaccard_pct": 98.669892,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.220572,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 113795,
+              "p50": 492.081,
+              "p95": 951.513,
+              "p99": 988.67672,
+              "minimum": 0.002,
+              "maximum": 999.977
+            },
+            "time_abs_ms": {
+              "n": 113795,
+              "p50": 492.081,
+              "p95": 951.513,
+              "p99": 988.67672,
+              "minimum": 0.002,
+              "maximum": 999.977
+            },
+            "moex_over_alor_qty": {
+              "n": 113795,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 4,
+              "moex_coverage_pct": 0.003515,
+              "alor_coverage_pct": 0.003468,
+              "jaccard_pct": 0.001746
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 1,
+              "moex_coverage_pct": 0.000879,
+              "alor_coverage_pct": 0.000867,
+              "jaccard_pct": 0.000436
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 251,
+              "moex_coverage_pct": 0.220572,
+              "alor_coverage_pct": 0.217638,
+              "jaccard_pct": 0.109668
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 5,
+              "moex_coverage_pct": 0.004394,
+              "alor_coverage_pct": 0.004335,
+              "jaccard_pct": 0.002182
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 4,
+              "moex_coverage_pct": 0.003515,
+              "alor_coverage_pct": 0.003468,
+              "jaccard_pct": 0.001746
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 1,
+              "moex_coverage_pct": 0.000879,
+              "alor_coverage_pct": 0.000867,
+              "jaccard_pct": 0.000436
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 401,
+              "moex_coverage_pct": 0.352388,
+              "alor_coverage_pct": 0.347701,
+              "jaccard_pct": 0.175321
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 70,
+              "moex_coverage_pct": 0.061514,
+              "alor_coverage_pct": 0.060696,
+              "jaccard_pct": 0.03056
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 12411,
+              "moex_coverage_pct": 10.906455,
+              "alor_coverage_pct": 10.761387,
+              "jaccard_pct": 5.726929
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 160,
+              "moex_coverage_pct": 0.140604,
+              "alor_coverage_pct": 0.138734,
+              "jaccard_pct": 0.06988
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 397,
+              "moex_coverage_pct": 0.348873,
+              "alor_coverage_pct": 0.344233,
+              "jaccard_pct": 0.173569
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 60,
+              "moex_coverage_pct": 0.052726,
+              "alor_coverage_pct": 0.052025,
+              "jaccard_pct": 0.026194
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 3720,
+              "moex_coverage_pct": 3.269036,
+              "alor_coverage_pct": 3.225555,
+              "jaccard_pct": 1.65037
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 606,
+              "moex_coverage_pct": 0.532537,
+              "alor_coverage_pct": 0.525453,
+              "jaccard_pct": 0.265187
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 113795,
+              "moex_coverage_pct": 100.0,
+              "alor_coverage_pct": 98.669892,
+              "jaccard_pct": 98.669892
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 1886,
+              "moex_coverage_pct": 1.657366,
+              "alor_coverage_pct": 1.635322,
+              "jaccard_pct": 0.829967
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 3720,
+              "moex_coverage_pct": 3.269036,
+              "alor_coverage_pct": 3.225555,
+              "jaccard_pct": 1.65037
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 606,
+              "moex_coverage_pct": 0.532537,
+              "alor_coverage_pct": 0.525453,
+              "jaccard_pct": 0.265187
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 113795,
+            "moex_coverage_pct": 100.0,
+            "alor_coverage_pct": 98.669892,
+            "jaccard_pct": 98.669892
+          }
+        },
+        "common_time_ns": [
+          1795751986184312000,
+          1795807848000000000
+        ],
+        "common_time_comparison": {
+          "alor": {
+            "rows": 113794,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 7474,
+            "quantity_sum": 10082574.0,
+            "buy_pct": 54.773538,
+            "first_t_ns": 1795751986184312000,
+            "last_t_ns": 1795807841300733000
+          },
+          "moex": {
+            "rows": 113757,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 10082219.0,
+            "buy_pct": 54.776409,
+            "first_t_ns": 1795752000000000000,
+            "last_t_ns": 1795807848000000000
+          },
+          "alor_unique": 113794,
+          "moex_unique": 113757,
+          "common_ids": 113756,
+          "moex_id_coverage_pct": 99.999121,
+          "alor_id_coverage_pct": 99.966606,
+          "id_jaccard_pct": 99.965728,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.220648,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 113756,
+              "p50": 492.2105,
+              "p95": 951.513,
+              "p99": 988.6813999999999,
+              "minimum": 0.002,
+              "maximum": 999.977
+            },
+            "time_abs_ms": {
+              "n": 113756,
+              "p50": 492.2105,
+              "p95": 951.513,
+              "p99": 988.6813999999999,
+              "minimum": 0.002,
+              "maximum": 999.977
+            },
+            "moex_over_alor_qty": {
+              "n": 113756,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 4,
+              "moex_coverage_pct": 0.003516,
+              "alor_coverage_pct": 0.003515,
+              "jaccard_pct": 0.001758
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 1,
+              "moex_coverage_pct": 0.000879,
+              "alor_coverage_pct": 0.000879,
+              "jaccard_pct": 0.000439
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 251,
+              "moex_coverage_pct": 0.220646,
+              "alor_coverage_pct": 0.220574,
+              "jaccard_pct": 0.110427
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 5,
+              "moex_coverage_pct": 0.004395,
+              "alor_coverage_pct": 0.004394,
+              "jaccard_pct": 0.002197
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 4,
+              "moex_coverage_pct": 0.003516,
+              "alor_coverage_pct": 0.003515,
+              "jaccard_pct": 0.001758
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 1,
+              "moex_coverage_pct": 0.000879,
+              "alor_coverage_pct": 0.000879,
+              "jaccard_pct": 0.000439
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 401,
+              "moex_coverage_pct": 0.352506,
+              "alor_coverage_pct": 0.352391,
+              "jaccard_pct": 0.176535
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 70,
+              "moex_coverage_pct": 0.061535,
+              "alor_coverage_pct": 0.061515,
+              "jaccard_pct": 0.030772
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 12411,
+              "moex_coverage_pct": 10.910098,
+              "alor_coverage_pct": 10.90655,
+              "jaccard_pct": 5.768802
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 160,
+              "moex_coverage_pct": 0.140651,
+              "alor_coverage_pct": 0.140605,
+              "jaccard_pct": 0.070363
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 397,
+              "moex_coverage_pct": 0.34899,
+              "alor_coverage_pct": 0.348876,
+              "jaccard_pct": 0.174771
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 60,
+              "moex_coverage_pct": 0.052744,
+              "alor_coverage_pct": 0.052727,
+              "jaccard_pct": 0.026375
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 3719,
+              "moex_coverage_pct": 3.269249,
+              "alor_coverage_pct": 3.268186,
+              "jaccard_pct": 1.661514
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 605,
+              "moex_coverage_pct": 0.531835,
+              "alor_coverage_pct": 0.531662,
+              "jaccard_pct": 0.266583
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 113756,
+              "moex_coverage_pct": 99.999121,
+              "alor_coverage_pct": 99.966606,
+              "jaccard_pct": 99.965728
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 1868,
+              "moex_coverage_pct": 1.642097,
+              "alor_coverage_pct": 1.641563,
+              "jaccard_pct": 0.82771
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 3719,
+              "moex_coverage_pct": 3.269249,
+              "alor_coverage_pct": 3.268186,
+              "jaccard_pct": 1.661514
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 605,
+              "moex_coverage_pct": 0.531835,
+              "alor_coverage_pct": 0.531662,
+              "jaccard_pct": 0.266583
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 113756,
+            "moex_coverage_pct": 99.999121,
+            "alor_coverage_pct": 99.966606,
+            "jaccard_pct": 99.965728
+          }
+        },
+        "raw_feature_comparison": {
+          "window": 685,
+          "common_decision_buckets": 9375,
+          "alor_buckets": 9889,
+          "moex_buckets": 9375,
+          "features": {
+            "tfi": {
+              "n": 9357,
+              "equal_pct": 68.045314,
+              "abs_error": {
+                "n": 9357,
+                "p50": 0.0,
+                "p95": 0.013928937911987216,
+                "p99": 0.058252557516098105,
+                "minimum": 0.0,
+                "maximum": 0.48601457476615906
+              },
+              "pearson": 0.999202682903497
+            },
+            "count": {
+              "n": 9357,
+              "equal_pct": 78.604254,
+              "abs_error": {
+                "n": 9357,
+                "p50": 0.0,
+                "p95": 0.011678829789161682,
+                "p99": 0.03795622110366821,
+                "minimum": 0.0,
+                "maximum": 0.47007298469543457
+              },
+              "pearson": 0.9991234720962998
+            },
+            "move": {
+              "n": 9357,
+              "equal_pct": 75.526344,
+              "abs_error": {
+                "n": 9357,
+                "p50": 0.0,
+                "p95": 2.8895882606506342,
+                "p99": 6.733008155822755,
+                "minimum": 0.0,
+                "maximum": 64.71316528320312
+              },
+              "pearson": 0.9943086556298955
+            },
+            "activity": {
+              "n": 9357,
+              "equal_pct": 1.111467,
+              "abs_error": {
+                "n": 9357,
+                "p50": 0.0008840560913085938,
+                "p95": 0.05338268280029296,
+                "p99": 0.5298530960083012,
+                "minimum": 0.0,
+                "maximum": 32.33654451370239
+              },
+              "pearson": 0.9941180401829675
+            },
+            "impact": {
+              "n": 9357,
+              "equal_pct": 75.494282,
+              "abs_error": {
+                "n": 9357,
+                "p50": 0.0,
+                "p95": 2.8935604095458984,
+                "p99": 7.650962357521068,
+                "minimum": 0.0,
+                "maximum": 51.23912811279297
+              },
+              "pearson": 0.9884530893904052
+            },
+            "delta": {
+              "n": 9323,
+              "equal_pct": 67.61772,
+              "abs_error": {
+                "n": 9323,
+                "p50": 0.0,
+                "p95": 0.02524640560150143,
+                "p99": 0.09877307146787713,
+                "minimum": 0.0,
+                "maximum": 0.772765263915062
+              },
+              "pearson": 0.9988958429146404
+            },
+            "persistence": {
+              "n": 9357,
+              "equal_pct": 67.404083,
+              "abs_error": {
+                "n": 9357,
+                "p50": 0.0,
+                "p95": 8.0,
+                "p99": 34.0,
+                "minimum": 0.0,
+                "maximum": 3638.0
+              },
+              "pearson": 0.99672252187575
+            },
+            "concentration": {
+              "n": 9357,
+              "equal_pct": 68.451427,
+              "abs_error": {
+                "n": 9357,
+                "p50": 0.0,
+                "p95": 0.0005954273045062962,
+                "p99": 0.0035086728632450154,
+                "minimum": 0.0,
+                "maximum": 0.13405077904462814
+              },
+              "pearson": 0.9983870297906249
+            },
+            "vol": {
+              "n": 9357,
+              "equal_pct": 75.911083,
+              "abs_error": {
+                "n": 9357,
+                "p50": 0.0,
+                "p95": 0.0047864556312561014,
+                "p99": 0.02080459117889412,
+                "minimum": 0.0,
+                "maximum": 0.6424999237060547
+              },
+              "pearson": 0.9969593222799169
+            }
+          }
+        },
+        "status": "COMPARED",
+        "note": "Local file coverage is not certified; bucket similarity is not exact identity."
+      },
+      "ROSN": {
+        "stage": "done",
+        "local_files": [
+          {
+            "file": "C:\\JERICHON-Git\\JERICHON\\data\\realtime\\ROSN\\2026-11-27\\trades.parquet",
+            "raw_rows": 48278,
+            "normalized_rows": 48278,
+            "outside_day_rows": 0,
+            "removed_rows": 0
+          }
+        ],
+        "alor_history": {
+          "total": 49849,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "alor_source": "ALOR HTTP",
+        "comparison": {
+          "alor": {
+            "rows": 49849,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 6269,
+            "quantity_sum": 6697657.0,
+            "buy_pct": 59.441513,
+            "first_t_ns": 1795751975050670000,
+            "last_t_ns": 1795812598303418000
+          },
+          "moex": {
+            "rows": 48278,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 6382911.0,
+            "buy_pct": 59.447367,
+            "first_t_ns": 1795751975000000000,
+            "last_t_ns": 1795807946000000000
+          },
+          "alor_unique": 49849,
+          "moex_unique": 48278,
+          "common_ids": 48278,
+          "moex_id_coverage_pct": 100.0,
+          "alor_id_coverage_pct": 96.848482,
+          "id_jaccard_pct": 96.848482,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.002071,
+            "time_within_1ms_pct": 0.238204,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 48278,
+              "p50": 488.475,
+              "p95": 947.618,
+              "p99": 986.586,
+              "minimum": 0.0,
+              "maximum": 999.979
+            },
+            "time_abs_ms": {
+              "n": 48278,
+              "p50": 488.475,
+              "p95": 947.618,
+              "p99": 986.586,
+              "minimum": 0.0,
+              "maximum": 999.979
+            },
+            "moex_over_alor_qty": {
+              "n": 48278,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.002071,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 1,
+              "moex_coverage_pct": 0.002071,
+              "alor_coverage_pct": 0.002006,
+              "jaccard_pct": 0.001019
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 115,
+              "moex_coverage_pct": 0.238204,
+              "alor_coverage_pct": 0.230697,
+              "jaccard_pct": 0.117333
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 5054,
+              "moex_coverage_pct": 10.468536,
+              "alor_coverage_pct": 10.138619,
+              "jaccard_pct": 5.430146
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 51,
+              "moex_coverage_pct": 0.105638,
+              "alor_coverage_pct": 0.102309,
+              "jaccard_pct": 0.052
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 48278,
+              "moex_coverage_pct": 100.0,
+              "alor_coverage_pct": 96.848482,
+              "jaccard_pct": 96.848482
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 462,
+              "moex_coverage_pct": 0.956958,
+              "alor_coverage_pct": 0.926799,
+              "jaccard_pct": 0.473046
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 48278,
+            "moex_coverage_pct": 100.0,
+            "alor_coverage_pct": 96.848482,
+            "jaccard_pct": 96.848482
+          }
+        },
+        "common_time_ns": [
+          1795751975050670000,
+          1795807946000000000
+        ],
+        "common_time_comparison": {
+          "alor": {
+            "rows": 48276,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 6188,
+            "quantity_sum": 6382901.0,
+            "buy_pct": 59.445687,
+            "first_t_ns": 1795751975050670000,
+            "last_t_ns": 1795807943761166000
+          },
+          "moex": {
+            "rows": 48251,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 6382589.0,
+            "buy_pct": 59.472343,
+            "first_t_ns": 1795752000000000000,
+            "last_t_ns": 1795807946000000000
+          },
+          "alor_unique": 48276,
+          "moex_unique": 48251,
+          "common_ids": 48249,
+          "moex_id_coverage_pct": 99.995855,
+          "alor_id_coverage_pct": 99.944072,
+          "id_jaccard_pct": 99.939931,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.002073,
+            "time_within_1ms_pct": 0.238347,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 48249,
+              "p50": 488.646,
+              "p95": 947.618,
+              "p99": 986.586,
+              "minimum": 0.0,
+              "maximum": 999.979
+            },
+            "time_abs_ms": {
+              "n": 48249,
+              "p50": 488.646,
+              "p95": 947.618,
+              "p99": 986.586,
+              "minimum": 0.0,
+              "maximum": 999.979
+            },
+            "moex_over_alor_qty": {
+              "n": 48249,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.002072,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 1,
+              "moex_coverage_pct": 0.002072,
+              "alor_coverage_pct": 0.002071,
+              "jaccard_pct": 0.001036
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 115,
+              "moex_coverage_pct": 0.238337,
+              "alor_coverage_pct": 0.238214,
+              "jaccard_pct": 0.11928
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 5027,
+              "moex_coverage_pct": 10.418437,
+              "alor_coverage_pct": 10.413042,
+              "jaccard_pct": 5.493989
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 45,
+              "moex_coverage_pct": 0.093262,
+              "alor_coverage_pct": 0.093214,
+              "jaccard_pct": 0.046641
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 48249,
+              "moex_coverage_pct": 99.995855,
+              "alor_coverage_pct": 99.944072,
+              "jaccard_pct": 99.939931
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 456,
+              "moex_coverage_pct": 0.945058,
+              "alor_coverage_pct": 0.944569,
+              "jaccard_pct": 0.474649
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 48249,
+            "moex_coverage_pct": 99.995855,
+            "alor_coverage_pct": 99.944072,
+            "jaccard_pct": 99.939931
+          }
+        },
+        "raw_feature_comparison": {
+          "window": 1765,
+          "common_decision_buckets": 7779,
+          "alor_buckets": 8200,
+          "moex_buckets": 7779,
+          "features": {
+            "tfi": {
+              "n": 7241,
+              "equal_pct": 77.820743,
+              "abs_error": {
+                "n": 7241,
+                "p50": 0.0,
+                "p95": 0.0027193427085876465,
+                "p99": 0.017699795961380008,
+                "minimum": 0.0,
+                "maximum": 0.4123939573764801
+              },
+              "pearson": 0.9997380050838143
+            },
+            "count": {
+              "n": 7241,
+              "equal_pct": 86.286425,
+              "abs_error": {
+                "n": 7241,
+                "p50": 0.0,
+                "p95": 0.0022662878036499023,
+                "p99": 0.009065157547593117,
+                "minimum": 0.0,
+                "maximum": 0.36827195063233376
+              },
+              "pearson": 0.999713035923575
+            },
+            "move": {
+              "n": 7241,
+              "equal_pct": 84.670626,
+              "abs_error": {
+                "n": 7241,
+                "p50": 0.0,
+                "p95": 2.9859657287597656,
+                "p99": 5.979258155822754,
+                "minimum": 0.0,
+                "maximum": 76.61893844604492
+              },
+              "pearson": 0.9981638680386744
+            },
+            "activity": {
+              "n": 7241,
+              "equal_pct": 4.875017,
+              "abs_error": {
+                "n": 7241,
+                "p50": 0.0001195073127746582,
+                "p95": 0.0038251876831054688,
+                "p99": 0.021434473991394053,
+                "minimum": 0.0,
+                "maximum": 2.5633842945098877
+              },
+              "pearson": 0.9994693661206461
+            },
+            "impact": {
+              "n": 7241,
+              "equal_pct": 84.670626,
+              "abs_error": {
+                "n": 7241,
+                "p50": 0.0,
+                "p95": 2.9859659671783447,
+                "p99": 5.984784698486329,
+                "minimum": 0.0,
+                "maximum": 76.61893844604492
+              },
+              "pearson": 0.9953946773642153
+            },
+            "delta": {
+              "n": 6832,
+              "equal_pct": 76.990632,
+              "abs_error": {
+                "n": 6832,
+                "p50": 0.0,
+                "p95": 0.005350610613822935,
+                "p99": 0.030787986721843217,
+                "minimum": 0.0,
+                "maximum": 0.7380067408084869
+              },
+              "pearson": 0.9995244285968634
+            },
+            "persistence": {
+              "n": 7241,
+              "equal_pct": 77.309764,
+              "abs_error": {
+                "n": 7241,
+                "p50": 0.0,
+                "p95": 4.0,
+                "p99": 17.0,
+                "minimum": 0.0,
+                "maximum": 5709.0
+              },
+              "pearson": 0.9989206540457679
+            },
+            "concentration": {
+              "n": 7241,
+              "equal_pct": 79.712747,
+              "abs_error": {
+                "n": 7241,
+                "p50": 0.0,
+                "p95": 8.816644549369812e-05,
+                "p99": 0.0006856232881546092,
+                "minimum": 0.0,
+                "maximum": 0.048782456666231155
+              },
+              "pearson": 0.9997664839307903
+            },
+            "vol": {
+              "n": 7241,
+              "equal_pct": 85.374948,
+              "abs_error": {
+                "n": 7241,
+                "p50": 0.0,
+                "p95": 0.0018281936645507812,
+                "p99": 0.006148874759674133,
+                "minimum": 0.0,
+                "maximum": 0.1406388282775879
+              },
+              "pearson": 0.9998909740801979
+            }
+          }
+        },
+        "status": "COMPARED",
+        "note": "Local file coverage is not certified; bucket similarity is not exact identity."
+      }
+    },
+    "2026-11-26": {
+      "GAZP": {
+        "stage": "done",
+        "local_files": [
+          {
+            "file": "C:\\JERICHON-Git\\JERICHON\\data\\realtime\\GAZP\\2026-11-26\\trades.parquet",
+            "raw_rows": 90016,
+            "normalized_rows": 90016,
+            "outside_day_rows": 0,
+            "removed_rows": 0
+          }
+        ],
+        "alor_history": {
+          "total": 92524,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "alor_source": "ALOR HTTP",
+        "comparison": {
+          "alor": {
+            "rows": 92524,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 7260,
+            "quantity_sum": 6192761.0,
+            "buy_pct": 55.226752,
+            "first_t_ns": 1795665591478142000,
+            "last_t_ns": 1795726198614886000
+          },
+          "moex": {
+            "rows": 90016,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 6022082.0,
+            "buy_pct": 55.506799,
+            "first_t_ns": 1795665591000000000,
+            "last_t_ns": 1795722125000000000
+          },
+          "alor_unique": 92524,
+          "moex_unique": 90016,
+          "common_ids": 90016,
+          "moex_id_coverage_pct": 100.0,
+          "alor_id_coverage_pct": 97.289352,
+          "id_jaccard_pct": 97.289352,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.105537,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 90016,
+              "p50": 500.817,
+              "p95": 948.37,
+              "p99": 988.72085,
+              "minimum": 0.042,
+              "maximum": 999.985
+            },
+            "time_abs_ms": {
+              "n": 90016,
+              "p50": 500.817,
+              "p95": 948.37,
+              "p99": 988.72085,
+              "minimum": 0.042,
+              "maximum": 999.985
+            },
+            "moex_over_alor_qty": {
+              "n": 90016,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 3,
+              "moex_coverage_pct": 0.003333,
+              "alor_coverage_pct": 0.003242,
+              "jaccard_pct": 0.001644
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 95,
+              "moex_coverage_pct": 0.105537,
+              "alor_coverage_pct": 0.102676,
+              "jaccard_pct": 0.05207
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 1,
+              "moex_coverage_pct": 0.001111,
+              "alor_coverage_pct": 0.001081,
+              "jaccard_pct": 0.000548
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 2,
+              "moex_coverage_pct": 0.002222,
+              "alor_coverage_pct": 0.002162,
+              "jaccard_pct": 0.001096
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 258,
+              "moex_coverage_pct": 0.286616,
+              "alor_coverage_pct": 0.278847,
+              "jaccard_pct": 0.141539
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 29,
+              "moex_coverage_pct": 0.032216,
+              "alor_coverage_pct": 0.031343,
+              "jaccard_pct": 0.015889
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 9024,
+              "moex_coverage_pct": 10.024884,
+              "alor_coverage_pct": 9.753145,
+              "jaccard_pct": 5.200673
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 114,
+              "moex_coverage_pct": 0.126644,
+              "alor_coverage_pct": 0.123211,
+              "jaccard_pct": 0.062491
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 309,
+              "moex_coverage_pct": 0.343272,
+              "alor_coverage_pct": 0.333967,
+              "jaccard_pct": 0.169565
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 26,
+              "moex_coverage_pct": 0.028884,
+              "alor_coverage_pct": 0.028101,
+              "jaccard_pct": 0.014245
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 2720,
+              "moex_coverage_pct": 3.021685,
+              "alor_coverage_pct": 2.939778,
+              "jaccard_pct": 1.512624
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 304,
+              "moex_coverage_pct": 0.337718,
+              "alor_coverage_pct": 0.328563,
+              "jaccard_pct": 0.166817
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 90016,
+              "moex_coverage_pct": 100.0,
+              "alor_coverage_pct": 97.289352,
+              "jaccard_pct": 97.289352
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 1026,
+              "moex_coverage_pct": 1.139797,
+              "alor_coverage_pct": 1.108901,
+              "jaccard_pct": 0.565246
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 2720,
+              "moex_coverage_pct": 3.021685,
+              "alor_coverage_pct": 2.939778,
+              "jaccard_pct": 1.512624
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 304,
+              "moex_coverage_pct": 0.337718,
+              "alor_coverage_pct": 0.328563,
+              "jaccard_pct": 0.166817
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 90016,
+            "moex_coverage_pct": 100.0,
+            "alor_coverage_pct": 97.289352,
+            "jaccard_pct": 97.289352
+          }
+        },
+        "common_time_ns": [
+          1795665591478142000,
+          1795722125000000000
+        ],
+        "common_time_comparison": {
+          "alor": {
+            "rows": 90014,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 7013,
+            "quantity_sum": 6022080.0,
+            "buy_pct": 55.508032,
+            "first_t_ns": 1795665591478142000,
+            "last_t_ns": 1795722123496856000
+          },
+          "moex": {
+            "rows": 89967,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 6015761.0,
+            "buy_pct": 55.502573,
+            "first_t_ns": 1795665600000000000,
+            "last_t_ns": 1795722125000000000
+          },
+          "alor_unique": 90014,
+          "moex_unique": 89967,
+          "common_ids": 89965,
+          "moex_id_coverage_pct": 99.997777,
+          "alor_id_coverage_pct": 99.945564,
+          "id_jaccard_pct": 99.943343,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.105597,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 89965,
+              "p50": 500.849,
+              "p95": 948.3746,
+              "p99": 988.7246,
+              "minimum": 0.042,
+              "maximum": 999.985
+            },
+            "time_abs_ms": {
+              "n": 89965,
+              "p50": 500.849,
+              "p95": 948.3746,
+              "p99": 988.7246,
+              "minimum": 0.042,
+              "maximum": 999.985
+            },
+            "moex_over_alor_qty": {
+              "n": 89965,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 3,
+              "moex_coverage_pct": 0.003335,
+              "alor_coverage_pct": 0.003333,
+              "jaccard_pct": 0.001667
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 95,
+              "moex_coverage_pct": 0.105594,
+              "alor_coverage_pct": 0.105539,
+              "jaccard_pct": 0.052811
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 1,
+              "moex_coverage_pct": 0.001112,
+              "alor_coverage_pct": 0.001111,
+              "jaccard_pct": 0.000556
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 2,
+              "moex_coverage_pct": 0.002223,
+              "alor_coverage_pct": 0.002222,
+              "jaccard_pct": 0.001111
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 258,
+              "moex_coverage_pct": 0.286772,
+              "alor_coverage_pct": 0.286622,
+              "jaccard_pct": 0.143554
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 29,
+              "moex_coverage_pct": 0.032234,
+              "alor_coverage_pct": 0.032217,
+              "jaccard_pct": 0.016115
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 9024,
+              "moex_coverage_pct": 10.030344,
+              "alor_coverage_pct": 10.025107,
+              "jaccard_pct": 5.27852
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 114,
+              "moex_coverage_pct": 0.126713,
+              "alor_coverage_pct": 0.126647,
+              "jaccard_pct": 0.06338
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 309,
+              "moex_coverage_pct": 0.343459,
+              "alor_coverage_pct": 0.34328,
+              "jaccard_pct": 0.17198
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 26,
+              "moex_coverage_pct": 0.028899,
+              "alor_coverage_pct": 0.028884,
+              "jaccard_pct": 0.014448
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": 1,
+              "matched": 2715,
+              "moex_coverage_pct": 3.017773,
+              "alor_coverage_pct": 3.016197,
+              "jaccard_pct": 1.531597
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 0.1,
+              "side_multiplier": -1,
+              "matched": 300,
+              "moex_coverage_pct": 0.333456,
+              "alor_coverage_pct": 0.333281,
+              "jaccard_pct": 0.166963
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 89965,
+              "moex_coverage_pct": 99.997777,
+              "alor_coverage_pct": 99.945564,
+              "jaccard_pct": 99.943343
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 1004,
+              "moex_coverage_pct": 1.115965,
+              "alor_coverage_pct": 1.115382,
+              "jaccard_pct": 0.560966
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": 1,
+              "matched": 2715,
+              "moex_coverage_pct": 3.017773,
+              "alor_coverage_pct": 3.016197,
+              "jaccard_pct": 1.531597
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 10.0,
+              "side_multiplier": -1,
+              "matched": 300,
+              "moex_coverage_pct": 0.333456,
+              "alor_coverage_pct": 0.333281,
+              "jaccard_pct": 0.166963
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 89965,
+            "moex_coverage_pct": 99.997777,
+            "alor_coverage_pct": 99.945564,
+            "jaccard_pct": 99.943343
+          }
+        },
+        "raw_feature_comparison": {
+          "window": 685,
+          "common_decision_buckets": 9193,
+          "alor_buckets": 9672,
+          "moex_buckets": 9193,
+          "features": {
+            "tfi": {
+              "n": 9144,
+              "equal_pct": 70.155293,
+              "abs_error": {
+                "n": 9144,
+                "p50": 0.0,
+                "p95": 0.01311248168349267,
+                "p99": 0.0653437791764735,
+                "minimum": 0.0,
+                "maximum": 1.126650795340538
+              },
+              "pearson": 0.998069692716252
+            },
+            "count": {
+              "n": 9144,
+              "equal_pct": 80.850831,
+              "abs_error": {
+                "n": 9144,
+                "p50": 0.0,
+                "p95": 0.008759140968322754,
+                "p99": 0.03795619945973158,
+                "minimum": 0.0,
+                "maximum": 0.3182481611147523
+              },
+              "pearson": 0.9992435608509196
+            },
+            "move": {
+              "n": 9144,
+              "equal_pct": 78.269904,
+              "abs_error": {
+                "n": 9144,
+                "p50": 0.0,
+                "p95": 1.9848017275333405,
+                "p99": 5.817244954109188,
+                "minimum": 0.0,
+                "maximum": 19.440033435821533
+              },
+              "pearson": 0.9970106404818553
+            },
+            "activity": {
+              "n": 9144,
+              "equal_pct": 1.323272,
+              "abs_error": {
+                "n": 9144,
+                "p50": 0.0008060932159423828,
+                "p95": 0.03313843011856085,
+                "p99": 0.2018376445770262,
+                "minimum": 8.940696716308594e-08,
+                "maximum": 160.42054843902588
+              },
+              "pearson": 0.9072915730105239
+            },
+            "impact": {
+              "n": 9144,
+              "equal_pct": 78.248031,
+              "abs_error": {
+                "n": 9144,
+                "p50": 0.0,
+                "p95": 1.9858856678009034,
+                "p99": 5.8925801455974565,
+                "minimum": 0.0,
+                "maximum": 65.28841400146484
+              },
+              "pearson": 0.9899700273232709
+            },
+            "delta": {
+              "n": 9062,
+              "equal_pct": 69.090708,
+              "abs_error": {
+                "n": 9062,
+                "p50": 0.0,
+                "p95": 0.02288013035431504,
+                "p99": 0.09705270163714816,
+                "minimum": 0.0,
+                "maximum": 1.1993442177772522
+              },
+              "pearson": 0.9984943937238483
+            },
+            "persistence": {
+              "n": 9144,
+              "equal_pct": 68.886702,
+              "abs_error": {
+                "n": 9144,
+                "p50": 0.0,
+                "p95": 7.0,
+                "p99": 26.0,
+                "minimum": 0.0,
+                "maximum": 1767.0
+              },
+              "pearson": 0.9974146850747899
+            },
+            "concentration": {
+              "n": 9144,
+              "equal_pct": 70.778653,
+              "abs_error": {
+                "n": 9144,
+                "p50": 0.0,
+                "p95": 0.0005965547636151315,
+                "p99": 0.0038297631591558304,
+                "minimum": 0.0,
+                "maximum": 0.34841881692409515
+              },
+              "pearson": 0.9904640236278338
+            },
+            "vol": {
+              "n": 9144,
+              "equal_pct": 78.685477,
+              "abs_error": {
+                "n": 9144,
+                "p50": 0.0,
+                "p95": 0.0042976111173629785,
+                "p99": 0.016920268535613986,
+                "minimum": 0.0,
+                "maximum": 0.21177953481674194
+              },
+              "pearson": 0.9992767111237146
+            }
+          }
+        },
+        "status": "COMPARED",
+        "note": "Local file coverage is not certified; bucket similarity is not exact identity."
+      },
+      "ROSN": {
+        "stage": "done",
+        "local_files": [
+          {
+            "file": "C:\\JERICHON-Git\\JERICHON\\data\\realtime\\ROSN\\2026-11-26\\trades.parquet",
+            "raw_rows": 38208,
+            "normalized_rows": 38208,
+            "outside_day_rows": 0,
+            "removed_rows": 0
+          }
+        ],
+        "alor_history": {
+          "total": 39438,
+          "outside_msk_day": 0,
+          "fields": [
+            "board",
+            "existing",
+            "id",
+            "oi",
+            "orderno",
+            "price",
+            "qty",
+            "side",
+            "symbol",
+            "time",
+            "timestamp"
+          ],
+          "pages_complete": true
+        },
+        "alor_source": "ALOR HTTP",
+        "comparison": {
+          "alor": {
+            "rows": 39438,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 854,
+            "quantity_sum": 4466464.0,
+            "buy_pct": 57.11243,
+            "first_t_ns": 1795665595930363000,
+            "last_t_ns": 1795726197500623000
+          },
+          "moex": {
+            "rows": 38208,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 4228905.0,
+            "buy_pct": 57.236704,
+            "first_t_ns": 1795665595000000000,
+            "last_t_ns": 1795722202000000000
+          },
+          "alor_unique": 39438,
+          "moex_unique": 38208,
+          "common_ids": 38208,
+          "moex_id_coverage_pct": 100.0,
+          "alor_id_coverage_pct": 96.881181,
+          "id_jaccard_pct": 96.881181,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.196294,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 38208,
+              "p50": 486.7895,
+              "p95": 948.273,
+              "p99": 988.42099,
+              "minimum": 0.072,
+              "maximum": 999.966
+            },
+            "time_abs_ms": {
+              "n": 38208,
+              "p50": 486.7895,
+              "p95": 948.273,
+              "p99": 988.42099,
+              "minimum": 0.072,
+              "maximum": 999.966
+            },
+            "moex_over_alor_qty": {
+              "n": 38208,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 75,
+              "moex_coverage_pct": 0.196294,
+              "alor_coverage_pct": 0.190172,
+              "jaccard_pct": 0.096686
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 4084,
+              "moex_coverage_pct": 10.688861,
+              "alor_coverage_pct": 10.355495,
+              "jaccard_pct": 5.551779
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 25,
+              "moex_coverage_pct": 0.065431,
+              "alor_coverage_pct": 0.063391,
+              "jaccard_pct": 0.032208
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 38208,
+              "moex_coverage_pct": 100.0,
+              "alor_coverage_pct": 96.881181,
+              "jaccard_pct": 96.881181
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 218,
+              "moex_coverage_pct": 0.570561,
+              "alor_coverage_pct": 0.552766,
+              "jaccard_pct": 0.281552
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 38208,
+            "moex_coverage_pct": 100.0,
+            "alor_coverage_pct": 96.881181,
+            "jaccard_pct": 96.881181
+          }
+        },
+        "common_time_ns": [
+          1795665595930363000,
+          1795722202000000000
+        ],
+        "common_time_comparison": {
+          "alor": {
+            "rows": 38207,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 789,
+            "quantity_sum": 4228903.0,
+            "buy_pct": 57.235585,
+            "first_t_ns": 1795665595930363000,
+            "last_t_ns": 1795722183186743000
+          },
+          "moex": {
+            "rows": 38174,
+            "duplicates": 0,
+            "conflicting_ids": 0,
+            "arrival_inversions": 0,
+            "quantity_sum": 4227288.0,
+            "buy_pct": 57.24053,
+            "first_t_ns": 1795665600000000000,
+            "last_t_ns": 1795722202000000000
+          },
+          "alor_unique": 38207,
+          "moex_unique": 38174,
+          "common_ids": 38173,
+          "moex_id_coverage_pct": 99.99738,
+          "alor_id_coverage_pct": 99.911011,
+          "id_jaccard_pct": 99.908396,
+          "matched_ids": {
+            "price_equal_pct": 100.0,
+            "quantity_equal_pct": 100.0,
+            "side_equal_pct": 100.0,
+            "time_equal_pct": 0.0,
+            "time_within_1ms_pct": 0.196474,
+            "time_within_1s_pct": 100.0,
+            "time_signed_ms": {
+              "n": 38173,
+              "p50": 486.026,
+              "p95": 948.273,
+              "p99": 988.424,
+              "minimum": 0.072,
+              "maximum": 999.966
+            },
+            "time_abs_ms": {
+              "n": 38173,
+              "p50": 486.026,
+              "p95": 948.273,
+              "p99": 988.424,
+              "minimum": 0.072,
+              "maximum": 999.966
+            },
+            "moex_over_alor_qty": {
+              "n": 38173,
+              "p50": 1.0,
+              "p95": 1.0,
+              "p99": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0
+            }
+          },
+          "all_five_exact_pct_of_moex": 0.0,
+          "common_id_rank_equal_pct": 100.0,
+          "composition_hypotheses": [
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 75,
+              "moex_coverage_pct": 0.196469,
+              "alor_coverage_pct": 0.196299,
+              "jaccard_pct": 0.098288
+            },
+            {
+              "bucket_ns": 1000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 0,
+              "moex_coverage_pct": 0.0,
+              "alor_coverage_pct": 0.0,
+              "jaccard_pct": 0.0
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 4084,
+              "moex_coverage_pct": 10.698381,
+              "alor_coverage_pct": 10.689141,
+              "jaccard_pct": 5.64892
+            },
+            {
+              "bucket_ns": 100000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 25,
+              "moex_coverage_pct": 0.06549,
+              "alor_coverage_pct": 0.065433,
+              "jaccard_pct": 0.032741
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": 1,
+              "matched": 38173,
+              "moex_coverage_pct": 99.99738,
+              "alor_coverage_pct": 99.911011,
+              "jaccard_pct": 99.908396
+            },
+            {
+              "bucket_ns": 1000000000,
+              "alor_qty_factor": 1.0,
+              "side_multiplier": -1,
+              "matched": 202,
+              "moex_coverage_pct": 0.529156,
+              "alor_coverage_pct": 0.528699,
+              "jaccard_pct": 0.265165
+            }
+          ],
+          "composition_ignoring_time_and_id": {
+            "matched": 38173,
+            "moex_coverage_pct": 99.99738,
+            "alor_coverage_pct": 99.911011,
+            "jaccard_pct": 99.908396
+          }
+        },
+        "raw_feature_comparison": {
+          "window": 1765,
+          "common_decision_buckets": 7358,
+          "alor_buckets": 7728,
+          "moex_buckets": 7358,
+          "features": {
+            "tfi": {
+              "n": 7024,
+              "equal_pct": 78.616173,
+              "abs_error": {
+                "n": 7024,
+                "p50": 0.0,
+                "p95": 0.0025300465524196614,
+                "p99": 0.012437307164072956,
+                "minimum": 0.0,
+                "maximum": 0.31334835290908813
+              },
+              "pearson": 0.9997432056164651
+            },
+            "count": {
+              "n": 7024,
+              "equal_pct": 87.300683,
+              "abs_error": {
+                "n": 7024,
+                "p50": 0.0,
+                "p95": 0.0011331476271152496,
+                "p99": 0.00679887043312192,
+                "minimum": 0.0,
+                "maximum": 0.10651558171957731
+              },
+              "pearson": 0.9998785443826131
+            },
+            "move": {
+              "n": 7024,
+              "equal_pct": 84.382118,
+              "abs_error": {
+                "n": 7024,
+                "p50": 0.0,
+                "p95": 3.036021327972412,
+                "p99": 6.088174366950988,
+                "minimum": 0.0,
+                "maximum": 24.513601303100586
+              },
+              "pearson": 0.9985802706104854
+            },
+            "activity": {
+              "n": 7024,
+              "equal_pct": 5.224943,
+              "abs_error": {
+                "n": 7024,
+                "p50": 7.665157318115234e-05,
+                "p95": 0.00168042182922363,
+                "p99": 0.009302654266357421,
+                "minimum": 0.0,
+                "maximum": 0.16122889518737793
+              },
+              "pearson": 0.9999641237249729
+            },
+            "impact": {
+              "n": 7024,
+              "equal_pct": 84.367882,
+              "abs_error": {
+                "n": 7024,
+                "p50": 0.0,
+                "p95": 3.0360565185546875,
+                "p99": 6.09005691051483,
+                "minimum": 0.0,
+                "maximum": 33.39659118652344
+              },
+              "pearson": 0.9975081004667866
+            },
+            "delta": {
+              "n": 6551,
+              "equal_pct": 77.240116,
+              "abs_error": {
+                "n": 6551,
+                "p50": 0.0,
+                "p95": 0.005280837416648865,
+                "p99": 0.023182213306427002,
+                "minimum": 0.0,
+                "maximum": 0.37752956338226795
+              },
+              "pearson": 0.9995802109168235
+            },
+            "persistence": {
+              "n": 7024,
+              "equal_pct": 77.633827,
+              "abs_error": {
+                "n": 7024,
+                "p50": 0.0,
+                "p95": 3.0,
+                "p99": 14.0,
+                "minimum": 0.0,
+                "maximum": 7037.0
+              },
+              "pearson": 0.998953585767024
+            },
+            "concentration": {
+              "n": 7024,
+              "equal_pct": 80.737472,
+              "abs_error": {
+                "n": 7024,
+                "p50": 0.0,
+                "p95": 7.589645683765388e-05,
+                "p99": 0.000511599890887736,
+                "minimum": 0.0,
+                "maximum": 0.19086680933833122
+              },
+              "pearson": 0.9970848318713227
+            },
+            "vol": {
+              "n": 7024,
+              "equal_pct": 85.335991,
+              "abs_error": {
+                "n": 7024,
+                "p50": 0.0,
+                "p95": 0.001613277196884149,
+                "p99": 0.005735783576965331,
+                "minimum": 0.0,
+                "maximum": 0.04776632785797119
+              },
+              "pearson": 0.9999067496710906
+            }
+          }
+        },
+        "status": "COMPARED",
+        "note": "Local file coverage is not certified; bucket similarity is not exact identity."
+      }
+    }
+  },
+  "status": "COMPARED_NOT_CERTIFIED",
+  "compared_days": 3
+}

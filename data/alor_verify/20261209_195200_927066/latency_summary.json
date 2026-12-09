@@ -1,0 +1,322 @@
+{
+  "status": "MEASURED_NOT_CERTIFIED",
+  "clock_note": "NTP estimates are diagnostic, not trusted execution time; no system clock changes.",
+  "before": {
+    "ntp": {
+      "time.windows.com": {
+        "samples": [
+          {
+            "local_minus_ntp_ms": 3325.761051,
+            "rtt_ms": 62.4765,
+            "network_half_rtt_ms": 31.23825,
+            "stratum": 4
+          },
+          {
+            "local_minus_ntp_ms": 3326.026551,
+            "rtt_ms": 64.4637,
+            "network_half_rtt_ms": 32.23185,
+            "stratum": 4
+          },
+          {
+            "local_minus_ntp_ms": 3328.772251,
+            "rtt_ms": 67.3863,
+            "network_half_rtt_ms": 33.69315,
+            "stratum": 4
+          }
+        ],
+        "best": {
+          "local_minus_ntp_ms": 3325.761051,
+          "rtt_ms": 62.4765,
+          "network_half_rtt_ms": 31.23825,
+          "stratum": 4
+        }
+      },
+      "time.google.com": {
+        "samples": [
+          {
+            "local_minus_ntp_ms": 3330.9058505,
+            "rtt_ms": 45.262599,
+            "network_half_rtt_ms": 22.6312995,
+            "stratum": 1
+          },
+          {
+            "local_minus_ntp_ms": 3332.5198545,
+            "rtt_ms": 44.852199,
+            "network_half_rtt_ms": 22.4260995,
+            "stratum": 1
+          },
+          {
+            "local_minus_ntp_ms": 3325.9366825,
+            "rtt_ms": 34.458199,
+            "network_half_rtt_ms": 17.2290995,
+            "stratum": 1
+          }
+        ],
+        "best": {
+          "local_minus_ntp_ms": 3325.9366825,
+          "rtt_ms": 34.458199,
+          "network_half_rtt_ms": 17.2290995,
+          "stratum": 1
+        }
+      }
+    },
+    "alor_server": [
+      {
+        "rtt_ms": 375.0,
+        "local_minus_server_lower_ms": 2021.0339,
+        "local_minus_server_upper_ms": 3390.8732
+      },
+      {
+        "rtt_ms": 31.0,
+        "local_minus_server_lower_ms": 2641.714,
+        "local_minus_server_upper_ms": 3675.2883
+      },
+      {
+        "rtt_ms": 31.0,
+        "local_minus_server_lower_ms": 2926.4801,
+        "local_minus_server_upper_ms": 3955.9605
+      },
+      {
+        "rtt_ms": 16.0,
+        "local_minus_server_lower_ms": 3206.7859,
+        "local_minus_server_upper_ms": 4230.9944
+      },
+      {
+        "rtt_ms": 31.0,
+        "local_minus_server_lower_ms": 2481.2884,
+        "local_minus_server_upper_ms": 3503.9131
+      }
+    ],
+    "note": "Offsets local minus reference. ALOR HTTP time is whole seconds; bounds assume truncation and timestamp sampled during request.",
+    "alor_server_offset_interval_ms": [
+      3206.7859,
+      3390.8732
+    ]
+  },
+  "wall_minus_monotonic_change_ms": -0.157,
+  "after": {
+    "ntp": {
+      "time.windows.com": {
+        "samples": [
+          {
+            "local_minus_ntp_ms": 3329.190351,
+            "rtt_ms": 67.0277,
+            "network_half_rtt_ms": 33.51385,
+            "stratum": 4
+          },
+          {
+            "local_minus_ntp_ms": 3323.142151,
+            "rtt_ms": 75.1751,
+            "network_half_rtt_ms": 37.58755,
+            "stratum": 4
+          },
+          {
+            "local_minus_ntp_ms": 3326.421251,
+            "rtt_ms": 66.0491,
+            "network_half_rtt_ms": 33.02455,
+            "stratum": 4
+          }
+        ],
+        "best": {
+          "local_minus_ntp_ms": 3326.421251,
+          "rtt_ms": 66.0491,
+          "network_half_rtt_ms": 33.02455,
+          "stratum": 4
+        }
+      },
+      "time.google.com": {
+        "samples": [
+          {
+            "local_minus_ntp_ms": 3327.2049425,
+            "rtt_ms": 33.331999,
+            "network_half_rtt_ms": 16.6659995,
+            "stratum": 1
+          },
+          {
+            "local_minus_ntp_ms": 3325.8476495,
+            "rtt_ms": 35.912399,
+            "network_half_rtt_ms": 17.9561995,
+            "stratum": 1
+          },
+          {
+            "local_minus_ntp_ms": 3326.2158615,
+            "rtt_ms": 32.843299,
+            "network_half_rtt_ms": 16.4216495,
+            "stratum": 1
+          }
+        ],
+        "best": {
+          "local_minus_ntp_ms": 3326.2158615,
+          "rtt_ms": 32.843299,
+          "network_half_rtt_ms": 16.4216495,
+          "stratum": 1
+        }
+      }
+    },
+    "alor_server": [
+      {
+        "rtt_ms": 31.0,
+        "local_minus_server_lower_ms": 2432.9513,
+        "local_minus_server_upper_ms": 3459.6679
+      },
+      {
+        "rtt_ms": 47.0,
+        "local_minus_server_lower_ms": 2710.5043,
+        "local_minus_server_upper_ms": 3750.7589
+      },
+      {
+        "rtt_ms": 31.0,
+        "local_minus_server_lower_ms": 3001.8992,
+        "local_minus_server_upper_ms": 4029.9504
+      },
+      {
+        "rtt_ms": 32.0,
+        "local_minus_server_lower_ms": 3280.7709,
+        "local_minus_server_upper_ms": 4317.4336
+      },
+      {
+        "rtt_ms": 31.0,
+        "local_minus_server_lower_ms": 2568.8556,
+        "local_minus_server_upper_ms": 3606.4229
+      }
+    ],
+    "note": "Offsets local minus reference. ALOR HTTP time is whole seconds; bounds assume truncation and timestamp sampled during request.",
+    "alor_server_offset_interval_ms": [
+      3280.7709,
+      3459.6679
+    ]
+  },
+  "ntp_offset_estimate_ms": 3326.0762720000002,
+  "tickers": {
+    "GAZP": {
+      "ws_fields": [
+        "board",
+        "existing",
+        "id",
+        "oi",
+        "orderno",
+        "price",
+        "qty",
+        "side",
+        "symbol",
+        "time",
+        "timestamp"
+      ],
+      "ws_errors": [],
+      "ws_ack": true,
+      "snapshot_rows": 0,
+      "ws_invalid": 0,
+      "ws_handshake_ms": 241.8493000000126,
+      "ws_ping_rtt_ms": 27.490599999964616,
+      "ack_ns": 1796835124059468800,
+      "ws_end_ns": 1796835214043154900,
+      "rows": 19,
+      "age_time_ms": {
+        "n": 19,
+        "p50": 3346.1194,
+        "p95": 3352.93061,
+        "p99": 3363.640682,
+        "minimum": 3335.3173,
+        "maximum": 3366.3182
+      },
+      "negative_age_rows": 0,
+      "ntp_corrected_age_time_ms": {
+        "n": 19,
+        "p50": 20.043127999999797,
+        "p95": 26.854337999999704,
+        "p99": 37.56440999999988,
+        "minimum": 9.241027999999915,
+        "maximum": 40.241927999999916
+      },
+      "age_timestamp_ms": {
+        "n": 19,
+        "p50": 3346.8964,
+        "p95": 3353.59551,
+        "p99": 3364.326462,
+        "minimum": 3335.3253,
+        "maximum": 3367.0092
+      },
+      "timestamp_minus_time_ms": {
+        "n": 19,
+        "p50": -0.691,
+        "p95": -0.004,
+        "p99": -0.004,
+        "minimum": -0.954,
+        "maximum": -0.004
+      },
+      "ntp_corrected_age_timestamp_ms": {
+        "n": 19,
+        "p50": 20.82012799999984,
+        "p95": 27.51923799999992,
+        "p99": 38.25018999999977,
+        "minimum": 9.249027999999726,
+        "maximum": 40.93292799999972
+      }
+    },
+    "ROSN": {
+      "ws_fields": [
+        "board",
+        "existing",
+        "id",
+        "oi",
+        "orderno",
+        "price",
+        "qty",
+        "side",
+        "symbol",
+        "time",
+        "timestamp"
+      ],
+      "ws_errors": [],
+      "ws_ack": true,
+      "snapshot_rows": 0,
+      "ws_invalid": 0,
+      "ws_handshake_ms": 241.8493000000126,
+      "ws_ping_rtt_ms": 27.490599999964616,
+      "ack_ns": 1796835124089719100,
+      "ws_end_ns": 1796835214043154900,
+      "rows": 21,
+      "age_time_ms": {
+        "n": 21,
+        "p50": 3344.817,
+        "p95": 3350.8386,
+        "p99": 3350.8386,
+        "minimum": 3337.8496,
+        "maximum": 3350.8386
+      },
+      "negative_age_rows": 0,
+      "ntp_corrected_age_time_ms": {
+        "n": 21,
+        "p50": 18.740727999999763,
+        "p95": 24.762327999999798,
+        "p99": 24.762327999999798,
+        "minimum": 11.773327999999765,
+        "maximum": 24.762327999999798
+      },
+      "age_timestamp_ms": {
+        "n": 21,
+        "p50": 3345.327,
+        "p95": 3351.3486,
+        "p99": 3351.3486,
+        "minimum": 3338.1496,
+        "maximum": 3351.3486
+      },
+      "timestamp_minus_time_ms": {
+        "n": 21,
+        "p50": -0.51,
+        "p95": -0.012,
+        "p99": -0.012,
+        "minimum": -0.845,
+        "maximum": -0.012
+      },
+      "ntp_corrected_age_timestamp_ms": {
+        "n": 21,
+        "p50": 19.25072799999998,
+        "p95": 25.27232799999956,
+        "p99": 25.27232799999956,
+        "minimum": 12.073327999999947,
+        "maximum": 25.27232799999956
+      }
+    }
+  }
+}

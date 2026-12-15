@@ -1,0 +1,9 @@
+{
+  "run_id": "d5e794dfb57b9ddd",
+  "ticker": "SMLT",
+  "forecast_sha256": "7727581798895f08d5d74c3b7e4faf8761dd569d09eaf7d6abe847164b319fb6",
+  "core_sha256": "2c736a147b0e684064d63712ffabfa5a8485ee980bdd3e2b18817b7135190b67",
+  "h": 165,
+  "window": 1265,
+  "policy": "utility"
+}

@@ -16,7 +16,7 @@ from .features import NS, reference
 from live.mark6_alor_probe import Alor, alor_row, read_cfg, WS, API, frame, history, parquet, write_json
 from live.mark6_alor_verify import ntp_query, read_cache
 
-GRACE_NS=200_000_000  # wait beyond exchange second boundary for out-of-order arrivals
+GRACE_NS=500_000_000  # PAPER: additional reorder margin after exchange second boundary
 DEPTH=4000  # one connection per ticker; do not exceed documented 5000 pending message limit
 MAX_BUFFER=100_000
 
@@ -149,7 +149,7 @@ def model_rows(rows):
 class SecondBuffer:
     """Bounded resequencing by (floor(second), TRADENO). Never rewrite released rows."""
     def __init__(self,day,grace_ns=GRACE_NS):
-        self.day=day; self.grace_ns=grace_ns; self.pending={}; self.seen={}; self.closed_before=None; self.last=None; self.anchor=None; self.last_exchange_ns=None; self.duplicates=0
+        self.day=day; self.grace_ns=grace_ns; self.pending={}; self.seen={}; self.closed_before=None; self.last=None; self.anchor=None; self.last_exchange_ns=None; self.duplicates=0; self.late_trade=None; self.last_release_ns=None
     def add(self,r):
         if r['day']!=self.day: raise AlorIntegrityError('ALOR MSK day changed; restart PAPER for new day')
         ident=int(r['tradeno']); key=(int(r['t']),float(r['price']),int(r['quantity']),int(r['s']))
@@ -158,7 +158,8 @@ class SecondBuffer:
             self.duplicates+=1; return
         sec=key[0]//NS*NS
         if self.closed_before is not None and sec<self.closed_before:
-            raise AlorIntegrityError('Late ALOR trade in a released second; restart required')
+            self.late_trade=dict(tradeno=ident,exchange_ns=key[0],received_ns=r.get('received_ns'),received_wall_ns=r.get('received_wall_ns'),price=key[1],quantity=key[2],side=key[3],released_before_ns=self.closed_before,release_cutoff_ns=self.last_release_ns,wire_age_ms=None if r.get('received_ns') is None else (r['received_ns']-key[0])/1e6,grace_ms=self.grace_ns/1e6)
+            raise AlorIntegrityError(f'Late ALOR trade: ID {ident}, second {sec}, released before {self.closed_before}; restart required (see late_trade journal)')
         if len(self.pending)>=MAX_BUFFER: raise AlorIntegrityError('ALOR resequencing buffer overflow')
         self.seen[ident]=key; self.pending[ident]=r
     def release(self,now):
@@ -170,7 +171,7 @@ class SecondBuffer:
             raise AlorIntegrityError('ALOR released order moved backwards')
         for r in selected: del self.pending[r['tradeno']]
         row=z.iloc[-1]; self.anchor=(int(row.t),int(row.tradeno),float(row.price),float(row.quantity),int(row.s));self.last=self.anchor[:2]
-        self.last_exchange_ns=int(row.exchange_ns); self.closed_before=int(z.t.iloc[-1])+NS
+        self.last_exchange_ns=int(row.exchange_ns); self.closed_before=int(z.t.iloc[-1])+NS; self.last_release_ns=int(now)
         return z
 
 
@@ -182,8 +183,8 @@ class AlorTape:
         self.ticker=ticker;self.day=day;self.clock=clock;self.window=window;self.stop_event=stop_event
         self.stop_local=Event(); self.cv=Condition(); self.queue=deque(); self.error=None;self.ack=False;self.first_live=False;self.thread=None
         self.buffer=SecondBuffer(day);self.initialized=False;self.last=None;self.anchor=None;self.last_exchange_ns=None
-        self.ws_live=0;self.snapshot_rows=0;self.last_wire_age_ms=None;self.latest_live_ns=None;self.subscribed_ns=None;self.first_live_mono=None
-        self.warm_rows=0;self.warm_span_seconds=0.; self.warm_first=None;self.warm_last=None
+        self.ws_live=0;self.snapshot_rows=0;self.last_wire_age_ms=None;self.latest_live_ns=None;self.latest_live_received_ns=None;self.subscribed_ns=None;self.first_live_mono=None
+        self.processed_exchange_ns=None;self.last_batch_queue_ms=None;self.warm_rows=0;self.warm_span_seconds=0.; self.warm_first=None;self.warm_last=None
         refresh=read_cfg(Path(root)).get('ALOR_REFRESH_TOKEN')
         if not refresh:raise AlorIntegrityError('Missing ALOR_REFRESH_TOKEN in API.env')
         self.alor=Alor(refresh)
@@ -244,7 +245,7 @@ class AlorTape:
                     if len(self.queue)>=MAX_BUFFER:raise AlorIntegrityError('ALOR receiver queue overflow')
                     self.queue.append(row)
                     if live:
-                        self.ws_live+=1; self.first_live=True;self.first_live_mono=self.first_live_mono or time.monotonic();self.latest_live_ns=max(self.latest_live_ns or 0,row['t']);self.last_wire_age_ms=(received-row['t'])/1e6
+                        self.ws_live+=1; self.first_live=True;self.first_live_mono=self.first_live_mono or time.monotonic();self.latest_live_ns=max(self.latest_live_ns or 0,row['t']);self.latest_live_received_ns=received;self.last_wire_age_ms=(received-row['t'])/1e6
                     else:self.snapshot_rows+=1
                     self.cv.notify_all()
             # context closes websocket on stop
@@ -254,6 +255,9 @@ class AlorTape:
         with self.cv:
             if not self.queue and not self.error and not self._stopping(): self.cv.wait(.1)
             if self.error:raise AlorIntegrityError(self.error)
+            # Freeze the release watermark BEFORE draining the queue under the same lock.
+            # New arrivals during add()/sort() cannot move the watermark forward.
+            cutoff=self.clock.now()-getattr(self.clock,'uncertainty_ns',0)
             rows=list(self.queue);self.queue.clear(); ack=self.ack; live=self.first_live
         if self._stopping():return frame([])
         for r in rows:self.buffer.add(r)
@@ -261,15 +265,28 @@ class AlorTape:
         if not self.initialized:
             if not ack or not live or time.monotonic()-self.first_live_mono<1.:return frame([])
             self.initialized=True
-        z=self.buffer.release(self.clock.now()-getattr(self.clock,'uncertainty_ns',0))
+        z=self.buffer.release(cutoff)
         self.anchor=self.buffer.anchor;self.last=self.buffer.last;self.last_exchange_ns=self.buffer.last_exchange_ns
         if len(z):
+            self.processed_exchange_ns=int(z.exchange_ns.max())
+            if 'is_live' in z and 'received_ns' in z:
+                live_rows=z[z.is_live]
+                if len(live_rows):self.last_batch_queue_ms=(self.clock.now()-int(live_rows.received_ns.min()))/1e6
             self.warm_rows+=len(z);self.warm_first=int(z.t.iloc[0]) if self.warm_first is None else self.warm_first;self.warm_last=int(z.t.iloc[-1]);self.warm_span_seconds=(self.warm_last-self.warm_first)/NS
         return z
     def warm_ready(self):
         return self.initialized and self.warm_rows>=2*self.window+1 and self.warm_span_seconds>=300 and self.latest_live_ns is not None and 0<=self.clock.now()+getattr(self.clock,'uncertainty_ns',0)-self.latest_live_ns<=5*NS
     def telemetry(self):
-        return dict(data_source='ALOR_WS',**clock_metadata(self.clock),wire_age_ms=self.last_wire_age_ms,alor_ws_live=self.ws_live,alor_snapshot_rows=self.snapshot_rows,alor_duplicates=self.buffer.duplicates,alor_warm_rows=self.warm_rows,alor_warm_span_seconds=self.warm_span_seconds,alor_timestamp_mode='floor_second',alor_group_grace_ms=GRACE_NS/1e6)
+        now=self.clock.now()
+        with self.cv:
+            latest=self.latest_live_ns;received=self.latest_live_received_ns;queued=len(self.queue)
+            wire=self.last_wire_age_ms;live=self.ws_live;snapshot=self.snapshot_rows
+        processed=self.processed_exchange_ns
+        return dict(data_source='ALOR_WS',**clock_metadata(self.clock),wire_age_ms=wire,alor_ws_live=live,alor_snapshot_rows=snapshot,alor_duplicates=self.buffer.duplicates,alor_warm_rows=self.warm_rows,alor_warm_span_seconds=self.warm_span_seconds,alor_timestamp_mode='floor_second',alor_group_grace_ms=self.buffer.grace_ns/1e6,
+                    alor_last_trade_age_seconds=None if latest is None else (now-latest)/NS,
+                    alor_last_receive_age_seconds=None if received is None else (now-received)/NS,
+                    alor_backlog_seconds=None if latest is None or processed is None else max(0,latest-processed)/NS,
+                    alor_queued_trades=queued,alor_pending_trades=len(self.buffer.pending),alor_batch_queue_ms=self.last_batch_queue_ms)
     def healthy(self):
         with self.cv:return self.error is None and not self._stopping() and self.thread is not None and self.thread.is_alive()
     def close(self):

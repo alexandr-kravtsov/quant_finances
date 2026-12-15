@@ -1,0 +1,9 @@
+{
+  "run_id": "ecab5ff1adbf8ecc",
+  "ticker": "VTBR",
+  "forecast_sha256": "e23486ac22cbbb7f2c75153e6517fdfd87046617bce39bc5898a8adb763cad89",
+  "core_sha256": "2c736a147b0e684064d63712ffabfa5a8485ee980bdd3e2b18817b7135190b67",
+  "h": 375,
+  "window": 185,
+  "policy": "reverse"
+}

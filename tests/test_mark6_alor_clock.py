@@ -107,7 +107,7 @@ def test_buffer_uses_earliest_time_and_freshness_uses_both_bounds(monkeypatch,tm
     monkeypatch.setattr(a,'Alor',lambda token:SimpleNamespace(session=SimpleNamespace(close=lambda:None)))
     monkeypatch.setattr(a,'read_cfg',lambda _: {'ALOR_REFRESH_TOKEN':'dummy'})
     tape=a.AlorTape(tmp_path,'GAZP','2026-12-09',Clock(),25,Event())
-    tape.thread=object();tape.initialized=True
+    tape.thread=object();tape.initialized=True; tape.buffer.grace_ns=200_000_000
     tape.queue.append(dict(day=tape.day,t=base+900_000_000,tradeno=101,price=100.,quantity=1,s=1))
     assert tape.read(tape.day).empty # earliest UTC has not crossed +200ms grace
     clock[0]+=50_000_000

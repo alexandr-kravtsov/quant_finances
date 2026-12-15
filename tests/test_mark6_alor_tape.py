@@ -27,7 +27,7 @@ def test_floor_seconds_id_order_and_precision():
 
 
 def test_resequence_seal_and_late_error():
-    b=a.SecondBuffer(DAY);r1=row(1,800_000_000);r2=row(2,100_000_000)
+    b=a.SecondBuffer(DAY,grace_ns=200_000_000);r1=row(1,800_000_000);r2=row(2,100_000_000)
     b.add(r2);b.add(r1);b.add(r2)
     assert b.duplicates==1 and b.release(BASE+NS+100_000_000).empty
     z=b.release(BASE+NS+200_000_000)

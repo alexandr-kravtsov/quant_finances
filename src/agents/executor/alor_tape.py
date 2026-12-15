@@ -22,6 +22,8 @@ MAX_BUFFER=100_000
 
 class AlorIntegrityError(RuntimeError): pass
 
+class LateTradeError(AlorIntegrityError): pass
+
 # PAPER only: authenticated server time is an approximate fallback, not an
 # exchange-certified clock. A whole-second response is treated as truncated UTC.
 HTTP_CLOCK_MAX_RTT_MS=200.
@@ -141,7 +143,8 @@ def model_rows(rows):
     z=frame(rows)
     if z.empty: return z
     z=z.copy()
-    if 'broker_timestamp' in z:z['broker_timestamp']=pd.array([r.get('broker_timestamp') for r in rows],dtype='Int64')
+    for col in ('broker_timestamp','received_ns','received_wall_ns'):
+        if col in z:z[col]=pd.array([r.get(col) for r in rows],dtype='Int64')
     z['exchange_ns']=z.t.astype('int64'); z['t']=z.exchange_ns//NS*NS
     return z.sort_values(['t','tradeno'],kind='stable').reset_index(drop=True)
 
@@ -159,7 +162,7 @@ class SecondBuffer:
         sec=key[0]//NS*NS
         if self.closed_before is not None and sec<self.closed_before:
             self.late_trade=dict(tradeno=ident,exchange_ns=key[0],received_ns=r.get('received_ns'),received_wall_ns=r.get('received_wall_ns'),price=key[1],quantity=key[2],side=key[3],released_before_ns=self.closed_before,release_cutoff_ns=self.last_release_ns,wire_age_ms=None if r.get('received_ns') is None else (r['received_ns']-key[0])/1e6,grace_ms=self.grace_ns/1e6)
-            raise AlorIntegrityError(f'Late ALOR trade: ID {ident}, second {sec}, released before {self.closed_before}; restart required (see late_trade journal)')
+            raise LateTradeError(f'Late ALOR trade: ID {ident}, second {sec}, released before {self.closed_before}; restart required (see late_trade journal)')
         if len(self.pending)>=MAX_BUFFER: raise AlorIntegrityError('ALOR resequencing buffer overflow')
         self.seen[ident]=key; self.pending[ident]=r
     def release(self,now):
@@ -188,8 +191,11 @@ class AlorTape:
         refresh=read_cfg(Path(root)).get('ALOR_REFRESH_TOKEN')
         if not refresh:raise AlorIntegrityError('Missing ALOR_REFRESH_TOKEN in API.env')
         self.alor=Alor(refresh)
+        self.alor.stop_event=self.stop_event
+        self.recovery_rows=None;self.recovery_cutover=None;self.recoveries=0
     def lot_size(self):
-        r=self.alor.session.get(f'{API}/md/v2/Securities/MOEX/{self.ticker}',params={'instrumentGroup':'TQBR','format':'Simple'},headers={'Authorization':'Bearer '+self.alor.access()},timeout=(8,15),allow_redirects=False)
+        url=f'{API}/md/v2/Securities/MOEX/{self.ticker}';params={'instrumentGroup':'TQBR','format':'Simple'}
+        r=self.alor.get(url,params,timeout=(8,15)) if hasattr(self.alor,'get') else self.alor.session.get(url,params=params,headers={'Authorization':'Bearer '+self.alor.access()},timeout=(8,15),allow_redirects=False)
         if r.status_code!=200:raise AlorIntegrityError(f'ALOR instrument reference HTTP {r.status_code}')
         d=r.json()
         if not isinstance(d,dict) or d.get('symbol')!=self.ticker or d.get('exchange')!='MOEX' or d.get('board')!='TQBR':raise AlorIntegrityError('ALOR instrument reference mismatch (expected MOEX/TQBR)')
@@ -260,7 +266,12 @@ class AlorTape:
             cutoff=self.clock.now()-getattr(self.clock,'uncertainty_ns',0)
             rows=list(self.queue);self.queue.clear(); ack=self.ack; live=self.first_live
         if self._stopping():return frame([])
-        for r in rows:self.buffer.add(r)
+        try:
+            for r in rows:self.buffer.add(r)
+        except LateTradeError:
+            # Preserve the WHOLE drained batch, including rows after the offender.
+            self.recovery_rows=rows
+            raise
         # Do not release anything until initial snapshot is followed by actual live data and ACK.
         if not self.initialized:
             if not ack or not live or time.monotonic()-self.first_live_mono<1.:return frame([])
@@ -274,15 +285,53 @@ class AlorTape:
                 if len(live_rows):self.last_batch_queue_ms=(self.clock.now()-int(live_rows.received_ns.min()))/1e6
             self.warm_rows+=len(z);self.warm_first=int(z.t.iloc[0]) if self.warm_first is None else self.warm_first;self.warm_last=int(z.t.iloc[-1]);self.warm_span_seconds=(self.warm_last-self.warm_first)/NS
         return z
+    def recover_late(self):
+        """Rebuild the observed tape only after a true late event. Never replay fills.
+        Requires continuous healthy connection. Cannot prove completeness of a gap.
+        Worker may call only with a flat PAPER book; bounded attempts per run.
+        """
+        if self.recovery_rows is None or self.recoveries>=3:
+            raise AlorIntegrityError('ALOR late recovery unavailable/exhausted')
+        with self.cv:
+            if self.error or self._stopping() or not self.ack or self.thread is None or not self.thread.is_alive():
+                raise AlorIntegrityError('ALOR recovery requires continuous healthy acknowledged stream')
+            cutoff=self.clock.now()-getattr(self.clock,'uncertainty_ns',0)
+            arrivals=list(self.queue);self.queue.clear()
+        # The prior canonical keys are exact native timestamps, not floored values.
+        # Receipt fields of already journaled rows are not invented on replay.
+        records={i:dict(day=self.day,tradeno=i,t=k[0],price=k[1],quantity=k[2],s=k[3],existing=True,is_live=False,received_ns=None,received_wall_ns=None,broker_timestamp=None) for i,k in self.buffer.seen.items()}
+        for r in list(self.buffer.pending.values())+self.recovery_rows+arrivals:
+            i=int(r['tradeno']);old=records.get(i)
+            if r['day']!=self.day:raise AlorIntegrityError('ALOR day changed during recovery')
+            if old is not None and tuple(old[k] for k in ('t','price','quantity','s'))!=tuple(r[k] for k in ('t','price','quantity','s')):
+                raise AlorIntegrityError('Conflicting ALOR trade ID during recovery')
+            records[i]=r
+        # Avoid applying MAX_BUFFER to the entire day's already received history;
+        # use bounded pending buffer only for as-yet-unsealed rows.
+        b=SecondBuffer(self.day,self.buffer.grace_ns)
+        before=(cutoff-b.grace_ns)//NS*NS
+        sealed=[]
+        for r in records.values():
+            if r['t']<before:
+                i=int(r['tradeno']);b.seen[i]=(int(r['t']),float(r['price']),int(r['quantity']),int(r['s']));sealed.append(r)
+            else:b.add(r)
+        z=model_rows(sealed)
+        if len(z):
+            r=z.iloc[-1];b.anchor=(int(r.t),int(r.tradeno),float(r.price),float(r.quantity),int(r.s));b.last=b.anchor[:2];b.closed_before=int(r.t)+NS;b.last_exchange_ns=int(r.exchange_ns);b.last_release_ns=cutoff
+        self.buffer=b;self.recovery_rows=None;self.recoveries+=1;self.recovery_cutover=self.clock.now()
+        self.last=b.last;self.anchor=b.anchor;self.last_exchange_ns=b.last_exchange_ns;self.processed_exchange_ns=int(z.exchange_ns.max()) if len(z) else None
+        self.warm_rows=len(z);self.warm_first=int(z.t.iloc[0]) if len(z) else None;self.warm_last=int(z.t.iloc[-1]) if len(z) else None
+        self.warm_span_seconds=(self.warm_last-self.warm_first)/NS if len(z) else 0.
+        return z
     def warm_ready(self):
-        return self.initialized and self.warm_rows>=2*self.window+1 and self.warm_span_seconds>=300 and self.latest_live_ns is not None and 0<=self.clock.now()+getattr(self.clock,'uncertainty_ns',0)-self.latest_live_ns<=5*NS
+        return (self.recovery_cutover is None or (self.latest_live_ns is not None and self.latest_live_ns>self.recovery_cutover)) and self.initialized and self.warm_rows>=2*self.window+1 and self.warm_span_seconds>=300 and self.latest_live_ns is not None and 0<=self.clock.now()+getattr(self.clock,'uncertainty_ns',0)-self.latest_live_ns<=5*NS
     def telemetry(self):
         now=self.clock.now()
         with self.cv:
             latest=self.latest_live_ns;received=self.latest_live_received_ns;queued=len(self.queue)
             wire=self.last_wire_age_ms;live=self.ws_live;snapshot=self.snapshot_rows
         processed=self.processed_exchange_ns
-        return dict(data_source='ALOR_WS',**clock_metadata(self.clock),wire_age_ms=wire,alor_ws_live=live,alor_snapshot_rows=snapshot,alor_duplicates=self.buffer.duplicates,alor_warm_rows=self.warm_rows,alor_warm_span_seconds=self.warm_span_seconds,alor_timestamp_mode='floor_second',alor_group_grace_ms=self.buffer.grace_ns/1e6,
+        return dict(data_source='ALOR_WS',**clock_metadata(self.clock),wire_age_ms=wire,alor_ws_live=live,alor_snapshot_rows=snapshot,alor_duplicates=self.buffer.duplicates,alor_recoveries=self.recoveries,alor_warm_rows=self.warm_rows,alor_warm_span_seconds=self.warm_span_seconds,alor_timestamp_mode='floor_second',alor_group_grace_ms=self.buffer.grace_ns/1e6,
                     alor_last_trade_age_seconds=None if latest is None else (now-latest)/NS,
                     alor_last_receive_age_seconds=None if received is None else (now-received)/NS,
                     alor_backlog_seconds=None if latest is None or processed is None else max(0,latest-processed)/NS,
@@ -331,8 +380,10 @@ def completed_history(root,ticker,today,alor,stop_event,progress=None):
         if z is None:
             z,meta=history(alor,ticker,day)
             if len(z):
-                target=cache/f'{day}_{ticker}_alor.parquet';parquet(target,z,ticker)
-                if target.is_file():write_json(target.with_suffix('.json'),meta)
+                target=cache/f'{day}_{ticker}_alor.parquet';temp=target.with_name(target.stem+'.'+uuid.uuid4().hex+'.parquet');parquet(temp,z,ticker)
+                if temp.is_file():
+                    temp.replace(target);write_json(target.with_suffix('.json'),meta)
+                elif temp.with_suffix('.csv').is_file():temp.with_suffix('.csv').unlink()
         if z.empty:continue
         model=model_rows(z.to_dict('records'))
         ref=reference(model)

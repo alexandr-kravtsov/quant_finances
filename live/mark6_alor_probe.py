@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 import requests
+from src.agents.executor.alor_http import GATE
 from dotenv import dotenv_values
 
 MSK = ZoneInfo('Europe/Moscow')
@@ -23,7 +24,7 @@ def safe_error(exc):
     # Avoid logging request URLs, headers, server bodies or arbitrary exceptions containing secrets.
     if isinstance(exc,requests.HTTPError) and exc.response is not None: return f'HTTP {exc.response.status_code}'
     msg=str(exc)
-    prefixes=('ALOR token exchange HTTP','No AccessToken','ALOR history ','Unexpected ALOR history','ALOR total changed','ALOR page exceeds','Repeated ALOR ID','Empty ALOR page','Missing ALGOPACK_TOKEN','Local parquet has no rows','ALOR subscription HTTP','TRADENO pagination','TRADENO anchor','TRADENO overlap','MOEX TLS verification failed','Missing AlgoPack trades','Empty trade page','Invalid/duplicate/out-of-order','AlgoPack ignored reverse','Trade watermark','Tape cursor','Cursor overlap','Missing/invalid AlgoPack')
+    prefixes=('New MSK day;', 'ALOR read retry exhausted:', 'ALOR cooldown exceeds retry budget', 'ALOR request cancelled', 'ALOR token exchange HTTP','No AccessToken','ALOR history ','Unexpected ALOR history','ALOR total changed','ALOR page exceeds','Repeated ALOR ID','Empty ALOR page','Missing ALGOPACK_TOKEN','Missing ALGOPACK_API_KEY','Local parquet has no rows','ALOR subscription HTTP','TRADENO pagination','TRADENO anchor','TRADENO overlap','MOEX TLS verification failed','Missing AlgoPack trades','Empty trade page','Invalid/duplicate/out-of-order','AlgoPack ignored reverse','Trade watermark','Tape cursor','Cursor overlap','Missing/invalid AlgoPack')
     return msg if any(msg.startswith(p) for p in prefixes) else type(exc).__name__
 def empty(): return pd.DataFrame({k:pd.Series(dtype='object' if k=='day' else 'float64' if k=='price' else 'int64') for k in COLS})
 def pct(n,d): return round(100*n/d,6) if d else None
@@ -107,22 +108,44 @@ def features_compare(a,m,w):
     return dict(window=w,common_decision_buckets=len(z),alor_buckets=len(a),moex_buckets=len(m),features=out)
 
 class Alor:
-    def __init__(self,refresh): self.refresh=refresh; self.session=requests.Session(); self.token=None; self.expires=0
+    # One access token per credential in this process. Each instance retains its own HTTP session.
+    _auth_lock=threading.Lock()
+    _tokens={}
+    def __init__(self,refresh):
+        self.refresh=refresh; self.session=requests.Session(); self.token=None; self.expires=0
+        self.stop_event=None; self.on_retry=None
+    def _read(self,request):
+        return GATE.call(request,self.stop_event,self.on_retry)
     def access(self):
-        if self.token and time.monotonic()<self.expires: return self.token
-        start=time.perf_counter()
-        # POST JSON body: do not expose refresh token in URL or logs.
-        r=self.session.post(AUTH,json={'token':self.refresh},timeout=(8,20),allow_redirects=False)
-        if r.status_code!=200: raise RuntimeError(f'ALOR token exchange HTTP {r.status_code}')
-        payload=r.json(); self.token=payload.get('AccessToken') if isinstance(payload,dict) else payload if isinstance(payload,str) else None
-        if not isinstance(self.token,str) or not self.token: raise RuntimeError('No AccessToken in ALOR response')
-        self.expires=time.monotonic()+25*60; emit('ALOR AUTH OK',round((time.perf_counter()-start)*1000,1),'ms'); return self.token
+        import hashlib
+        key=hashlib.sha256(self.refresh.encode()).hexdigest()
+        with self._auth_lock:
+            cached=self._tokens.get(key)
+            if cached and time.monotonic()<cached[1]:
+                self.token,self.expires=cached;return self.token
+            start=time.perf_counter()
+            r=self._read(lambda:self.session.post(AUTH,json={'token':self.refresh},timeout=(8,20),allow_redirects=False))
+            if r.status_code!=200:raise RuntimeError(f'ALOR token exchange HTTP {r.status_code}')
+            payload=r.json(); self.token=payload.get('AccessToken') if isinstance(payload,dict) else payload if isinstance(payload,str) else None
+            if not isinstance(self.token,str) or not self.token:raise RuntimeError('No AccessToken in ALOR response')
+            self.expires=time.monotonic()+25*60;self._tokens[key]=(self.token,self.expires)
+            emit('ALOR AUTH OK',round((time.perf_counter()-start)*1000,1),'ms');return self.token
+    def invalidate(self,token):
+        import hashlib
+        key=hashlib.sha256(self.refresh.encode()).hexdigest()
+        with self._auth_lock:
+            if self._tokens.get(key,(None,))[0]==token:self._tokens.pop(key,None)
+            self.expires=0
+    def get(self,url,params=None,timeout=(8,35)):
+        for attempt in range(2):
+            token=self.access()
+            r=self._read(lambda:self.session.get(url,params=params,headers={'Authorization':'Bearer '+token},timeout=timeout,allow_redirects=False))
+            if r.status_code!=401 or attempt==1:return r
+            self.invalidate(token)
     def page(self,ticker,params):
         url=f'{API}/md/v2/Securities/MOEX/{ticker}/alltrades/history'
-        r=self.session.get(url,params=params,headers={'Authorization':'Bearer '+self.access()},timeout=(8,35),allow_redirects=False)
-        if r.status_code==401:
-            self.expires=0; r=self.session.get(url,params=params,headers={'Authorization':'Bearer '+self.access()},timeout=(8,35),allow_redirects=False)
-        if r.status_code!=200: raise RuntimeError(f'ALOR history {ticker}: HTTP {r.status_code}')
+        r=self.get(url,params)
+        if r.status_code!=200:raise RuntimeError(f'ALOR history {ticker}: HTTP {r.status_code}')
         return r.json()
 
 def history(alor,ticker,day,limit=20000):
@@ -148,8 +171,9 @@ def history(alor,ticker,day,limit=20000):
 
 def moex_provider(cfg):
     from src.data.providers.algopack_provider import AlgoPackProvider
-    if not cfg.get('ALGOPACK_API_TOKEN'): raise RuntimeError('Missing ALGOPACK_API_TOKEN')
-    return AlgoPackProvider(token=cfg['ALGOPACK_API_TOKEN'],mock=False,verify_ssl=True,timeout=12,max_retries=1)
+    token=cfg.get('ALGOPACK_API_KEY') or cfg.get('ALGOPACK_TOKEN')
+    if not token: raise RuntimeError('Missing ALGOPACK_API_KEY')
+    return AlgoPackProvider(token=token,mock=False,verify_ssl=True,timeout=12,max_retries=1)
 
 def moex_history(root,cfg,ticker,day):
     from src.agents.executor.market_data import Tape,_trade_input

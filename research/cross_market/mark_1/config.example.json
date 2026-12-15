@@ -1,0 +1,74 @@
+{
+  "signals": "inputs/GAZP/signals/targets.csv",
+  "stock_quotes": "inputs/GAZP/GAZP_quotes.csv",
+  "future_quotes": "inputs/GAZP/GAZPF_quotes.csv",
+  "funding": null,
+  "test_start": "YYYY-MM-DD",
+  "horizon_s": 140,
+  "stock_config": {
+    "signal_ticker": "GAZP",
+    "execution_ticker": "GAZP",
+    "data_provider": "ALOR",
+    "execution_broker": "BCS",
+    "model_bundle": "models/mark_6/GAZP/GAZP_strategy.json",
+    "execution_mode": "BBO",
+    "instrument_spec": {
+      "ticker": "GAZP",
+      "multiplier": 10,
+      "tick": 0.01,
+      "tick_value": 0.1,
+      "kind": "stock",
+      "short_allowed": false,
+      "margin_per_contract": null
+    },
+    "cost_model": {
+      "broker_bps": 0,
+      "exchange_bps": 0,
+      "broker_tiers": [],
+      "slippage_ticks": 0,
+      "monthly_fixed_rub": 0,
+      "exchange_basis": "fill_price",
+      "source": "UNVERIFIED_SCENARIO"
+    },
+    "nominal_budget": 100000,
+    "cash_collateral": null,
+    "latency_ms": 50,
+    "max_age_s": 5,
+    "quote_age_s": 5,
+    "size_units_verified": false,
+    "funding_verified": false
+  },
+  "future_config": {
+    "signal_ticker": "GAZP",
+    "execution_ticker": "GAZPF",
+    "data_provider": "ALOR",
+    "execution_broker": "BCS",
+    "model_bundle": "models/mark_6/GAZP/GAZP_strategy.json",
+    "execution_mode": "BBO",
+    "instrument_spec": {
+      "ticker": "GAZPF",
+      "multiplier": 100,
+      "tick": 0.01,
+      "tick_value": 1.0,
+      "kind": "perpetual",
+      "short_allowed": false,
+      "margin_per_contract": null
+    },
+    "cost_model": {
+      "broker_bps": 0,
+      "exchange_bps": 3,
+      "broker_tiers": [],
+      "slippage_ticks": 0,
+      "monthly_fixed_rub": 0,
+      "exchange_basis": "fill_price",
+      "source": "UNVERIFIED_SCENARIO"
+    },
+    "nominal_budget": 100000,
+    "cash_collateral": null,
+    "latency_ms": 50,
+    "max_age_s": 5,
+    "quote_age_s": 5,
+    "size_units_verified": false,
+    "funding_verified": false
+  }
+}

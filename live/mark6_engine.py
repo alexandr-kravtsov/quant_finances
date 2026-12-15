@@ -41,6 +41,10 @@ def paper_fresh_bounded(now,signal_ns,price_ns,limit,uncertainty_ns=0):
     return (paper_fresh(now+uncertainty_ns,signal_ns,price_ns,limit)
             and now-uncertainty_ns>=max(signal_ns,price_ns))
 
+def cutoff_price_valid(now,price_ns,cutoff_ns,uncertainty_ns=0):
+    """A PAPER close uses an actually observed post-cutoff fresh last-trade proxy."""
+    return price_ns is not None and price_ns>=cutoff_ns and paper_fresh_bounded(now,price_ns,price_ns,5.,uncertainty_ns)
+
 def side_of(value):return int(value>1e-12)-int(value< -1e-12)
 
 
@@ -64,7 +68,7 @@ class Worker:
             context['complete_groups']=True
             if len(z):
                 cols=['tradeno','exchange_ns','received_ns','received_wall_ns','existing','is_live','broker_timestamp']
-                context['precise_columns']=cols;context['precise_rows']=list(z[cols].itertuples(index=False,name=None))
+                context['precise_columns']=cols;context['precise_rows']=list(z.reindex(columns=cols).itertuples(index=False,name=None))
         self.history.tape(z,received_ns,**context)
     def start(self):
         self.thread=Thread(target=self.run,name=f'mark6-{self.ticker}',daemon=True); self.thread.start()
@@ -111,11 +115,11 @@ class Worker:
         return None
 
     def run(self):
-        provider=None; book=None
+        provider=None; book=None; recovery_epochs=0
         try:
             b=Bundle(self.path); m=b.meta
             if self.source=='alor':
-                from src.agents.executor.alor_tape import AlorTape,PaperClock,clock_metadata
+                from src.agents.executor.alor_tape import AlorTape,PaperClock,clock_metadata,LateTradeError
                 self.publish(execution_status="CLOCK_CHECK")
                 self.clock=self.clock_provider() if self.clock_provider is not None else PaperClock(self.root)
                 self.publish(**clock_metadata(self.clock))
@@ -127,6 +131,11 @@ class Worker:
             if self.source=='alor':
                 from src.agents.executor.alor_tape import completed_history
                 tape=AlorTape(self.root,self.ticker,today,self.clock,b.w,self.stop_event);provider=tape
+                def retry(reason,attempt,delay):
+                    count=self.snapshot().get('retry_count',0)+1
+                    self.publish(execution_status='HISTORY_RETRY',retry_count=count,error=None)
+                    self.journal(dict(kind='http_retry',reason=reason,attempt=attempt,delay_seconds=delay,observed_ns=self.now_ns()))
+                if tape.alor is not None:tape.alor.on_retry=retry
                 lot=tape.lot_size()
                 hist,dates=completed_history(self.root,self.ticker,today,tape.alor,self.stop_event,lambda day,n:self.publish(execution_status='WARMING',history_loading_date=day,history_loaded_days=n))
             else:
@@ -145,8 +154,7 @@ class Worker:
             while not self.stop_event.is_set():
                 start=time.monotonic(); dt=self.msk_now(); today=dt.date().isoformat(); cutoff=dt.hour>=23
                 if today!=prev_day:
-                    if self.source=='alor':raise RuntimeError('New MSK day; start a new ALOR PAPER session')
-                    if book.lots and book.price is not None:book.fill(0,book.price,dt,'day_rollover_proxy')
+                    if self.source=='alor' or book.lots:raise RuntimeError('New MSK day; restart PAPER; any unclosed position remains unresolved')
                     # No decisions from today's startup/backfill.
                     self.flush_fills(book)
                     self.journal(dict(kind="day_end",day=prev_day,**session_stats(book,baseline,fill_start,fee_start)))
@@ -159,7 +167,24 @@ class Worker:
                     book.price=float(raw.price.iloc[-1]) if len(raw) else None
                     with self.lock:self.cutover=self.now_ns()
                 else:
-                    raw=self.tape_retry(tape,today)
+                    try:raw=self.tape_retry(tape,today)
+                    except Exception as exc:
+                        if self.source!='alor' or not isinstance(exc,LateTradeError):raise
+                        # Never erase or retroactively fill an open PAPER position.
+                        if book.lots:raise
+                        self.publish(state='RECOVERING',execution_status='RECOVERING',error=None)
+                        self.journal(dict(kind='late_trade',**tape.buffer.late_trade))
+                        recovery_epochs+=1
+                        self.journal(dict(kind='recovery_start',epoch=recovery_epochs,observed_ns=self.now_ns(),reference_fills=strategy.reference.fills,reference_episodes=strategy.reference.episodes,reference_equity=strategy.reference.equity,reference_segment_invalidated=True,position_lots=book.lots))
+                        replay=tape.recover_late()
+                        strategy=Strategy(b,hist,self.capital)
+                        self.log_tape(replay,self.now_ns(),armed=False,cutover_ns=0,recovery_epoch=recovery_epochs,recovery_replay=True)
+                        self.push(strategy,replay,False);self.chart.clear();self.chart_update(replay)
+                        if len(replay):book.price=float(replay.price.iloc[-1])
+                        self.last_forecast=None;warmed=False;warm_decisions=strategy.decisions;signal_age=None;entry_wait=entry_to_check=None;status='RECOVERING'
+                        with self.lock:self.cutover=self.now_ns()
+                        self.journal(dict(kind='recovery_end',epoch=recovery_epochs,observed_ns=self.now_ns(),cutover_ns=self.cutover,raw_rows=len(replay),coverage='OBSERVED_STREAM_ONLY'))
+                        continue
                     if raw is None:
                         if self.stop_event.is_set():break
                         # Keep the existing PAPER position visible; do not close
@@ -168,6 +193,7 @@ class Worker:
                         continue
                     received_ns=self.now_ns(); self.chart_update(raw)
                     with self.lock:armed=warmed and not self.paused and not cutoff; boundary=self.cutover
+                    self.log_tape(raw,received_ns,armed=armed,cutover_ns=boundary,recovery_epoch=recovery_epochs)
                     compute_start=time.perf_counter_ns()
                     events=self.push(strategy,raw,armed,boundary)
                     if len(raw):batch_compute_ms=(time.perf_counter_ns()-compute_start)/1e6
@@ -205,20 +231,25 @@ class Worker:
                         self.flush_fills(book,signal_ts_ns=int(f.ts),signal_age_seconds=signal_age,model_target=float(target),paper_max_age_seconds=self.paper_max_age,strict_fresh=strict_fresh,price_age_seconds=None if price_ns is None else (now-price_ns)/NS)
                         for event_idx,(ff,ee,pp,tt) in enumerate(events):
                             self.journal(dict(kind='decision',ts=str(stamp(ff.ts)),entry_ts=str(stamp(ee)),reference_price=pp,p_down=ff.down,p_flat=ff.flat,p_up=ff.up,mu_bps=ff.mu,target=tt,paper_eligible=bool(valid and book.price is not None and event_idx==len(events)-1),observed_ns=now,signal_age_seconds=(now-ff.ts)/NS,entry_wait_seconds=(int(ee)-int(ff.ts))/NS,entry_to_check_seconds=(now-int(ee))/NS,execution_status=status if event_idx==len(events)-1 else "SUPERSEDED",paper_max_age_seconds=self.paper_max_age,strict_fresh=paper_fresh_bounded(now,int(ff.ts),price_ns,float(m["max_entry_wait_seconds"]),uncertainty),price_age_seconds=None if price_ns is None else (now-price_ns)/NS,would_change_position=wanted_change if event_idx==len(events)-1 else None,paper_price=book.price,paper_position_lots=book.lots,paper_equity=book.equity()))
-                    self.log_tape(raw,received_ns,armed=armed,cutover_ns=boundary)
-                if cutoff and book.lots and book.price is not None:book.fill(0,book.price,dt,'23:00_last_price_proxy')
+                if cutoff and book.lots:
+                    price_ns=tape.last_exchange_ns if self.source=='alor' else int(tape.last[0]) if tape.last is not None else None
+                    cutoff_ns=pd.Timestamp(dt.replace(hour=23,minute=0,second=0,microsecond=0)).value
+                    if book.price is not None and (self.source!='alor' or tape.healthy()) and cutoff_price_valid(self.now_ns(),price_ns,cutoff_ns,getattr(self.clock,'uncertainty_ns',0)):
+                        book.fill(0,book.price,dt,'23:00_fresh_observed_trade_PROXY')
+                    else:status='CUTOFF_UNRESOLVED'
+
                 self.flush_fills(book)
                 f=self.last_forecast; lag=(self.now_ns()-int(raw.t.iloc[-1]))/NS if len(raw) else self.view.get('lag')
                 if tape.last is not None:lag=(self.now_ns()-(tape.last_exchange_ns if self.source=='alor' else tape.last[0]))/NS
-                counts=dict(reference_fills=getattr(strategy.reference,'fills',0),reference_episodes=getattr(strategy.reference,'episodes',0),events_count=events_count,superseded_count=superseded_count,stale_action_count=stale_action_count,no_change_count=no_change_count,live_decisions=max(0,strategy.decisions-warm_decisions),paper_max_age=self.paper_max_age,retry_count=self.view.get('retry_count',0))
+                counts=dict(recovery_epochs=recovery_epochs,reference_segment_valid=recovery_epochs==0,position_unresolved=bool(cutoff and book.lots),reference_fills=getattr(strategy.reference,'fills',0),reference_episodes=getattr(strategy.reference,'episodes',0),events_count=events_count,superseded_count=superseded_count,stale_action_count=stale_action_count,no_change_count=no_change_count,live_decisions=max(0,strategy.decisions-warm_decisions),paper_max_age=self.paper_max_age,retry_count=self.view.get('retry_count',0))
                 if self.source=='alor':counts.update(tape.telemetry(),batch_compute_ms=batch_compute_ms,entry_wait_seconds=entry_wait,entry_to_check_seconds=entry_to_check)
                 if self.source!='alor' or len(raw) or cutoff or time.monotonic()-last_idle_publish>=1.:
-                    self.journal(dict(kind='poll',day=today,**counts,observed_ns=self.now_ns(),lag_seconds=lag,signal_age_seconds=signal_age,raw_count=strategy.count,decisions=strategy.decisions,position_lots=book.lots,price=book.price,equity=book.equity(),status='CUTOFF' if cutoff else 'PAUSED' if self.paused else status,**session_stats(book,baseline,fill_start,fee_start)))
+                    self.journal(dict(kind='poll',day=today,**counts,observed_ns=self.now_ns(),lag_seconds=lag,signal_age_seconds=signal_age,raw_count=strategy.count,decisions=strategy.decisions,position_lots=book.lots,price=book.price,equity=book.equity(),status=('CUTOFF_UNRESOLVED' if book.lots else 'CUTOFF') if cutoff else 'PAUSED' if self.paused else status,**session_stats(book,baseline,fill_start,fee_start)))
                     last_idle_publish=time.monotonic()
-                self.publish(**session_stats(book,baseline,fill_start,fee_start),**counts,session_day=today,execution_status='CUTOFF' if cutoff else 'PAUSED' if self.paused else status,signal_age=signal_age,stale_count=stale_count,eligible_count=eligible_count,state='CUTOFF' if cutoff else 'READY_PAPER' if warmed else 'WARMING',price=book.price,equity=book.equity(),lots=book.lots,shares=book.lots*lot,entry=book.entry,fees=book.fees,target=strategy.reference.intended if strategy.reference else 0.,reference_equity=strategy.reference.equity if strategy.reference else self.capital,decisions=strategy.decisions,raw_count=strategy.count,forecast=None if f is None else dict(ts=str(stamp(f.ts)),down=f.down,flat=f.flat,up=f.up,mu=f.mu),chart=list(self.chart),fills=book.fills[-200:].copy(),fill_count=len(book.fills),lag=lag,updated=dt.isoformat(),error=None)
+                self.publish(**session_stats(book,baseline,fill_start,fee_start),**counts,session_day=today,execution_status=('CUTOFF_UNRESOLVED' if book.lots else 'CUTOFF') if cutoff else 'PAUSED' if self.paused else status,signal_age=signal_age,stale_count=stale_count,eligible_count=eligible_count,state='CUTOFF' if cutoff else 'READY_PAPER' if warmed else 'WARMING',price=book.price,equity=book.equity(),lots=book.lots,shares=book.lots*lot,entry=book.entry,fees=book.fees,target=strategy.reference.intended if strategy.reference else 0.,reference_equity=strategy.reference.equity if strategy.reference else self.capital,decisions=strategy.decisions,raw_count=strategy.count,forecast=None if f is None else dict(ts=str(stamp(f.ts)),down=f.down,flat=f.flat,up=f.up,mu=f.mu),chart=list(self.chart),fills=book.fills[-200:].copy(),fill_count=len(book.fills),lag=lag,updated=dt.isoformat(),error=None)
                 self.stop_event.wait(max(.01 if self.source=='alor' else .05,self.poll-(time.monotonic()-start)))
-            self.journal(dict(kind='session_stop',day=prev_day,position_lots=book.lots,**session_stats(book,baseline,fill_start,fee_start)))
-            self.publish(state='STOPPED')
+            self.journal(dict(kind='session_stop',day=prev_day,position_lots=book.lots,position_unresolved=bool(book.lots),**session_stats(book,baseline,fill_start,fee_start)))
+            self.publish(state='STOPPED',position_unresolved=bool(book.lots))
         except Exception as exc:
             print(f"[Mark6 {self.ticker}] HALTED: {type(exc).__name__}",file=sys.stderr,flush=True)
             traceback.print_tb(exc.__traceback__)
@@ -236,10 +267,10 @@ class Worker:
                 try:values.update(provider.telemetry())
                 except Exception:pass
             if book is not None:
-                values.update(lots=book.lots,shares=book.lots*book.lot_size,price=book.price,entry=book.entry,equity=book.equity(),fills=book.fills[-200:].copy(),fill_count=len(book.fills))
+                values.update(position_unresolved=bool(book.lots),lots=book.lots,shares=book.lots*book.lot_size,price=book.price,entry=book.entry,equity=book.equity(),fills=book.fills[-200:].copy(),fill_count=len(book.fills))
                 if 'baseline' in locals():values.update(session_stats(book,baseline,fill_start,fee_start))
             self.publish(**values)
-            try:self.journal(dict(kind='halt',observed_ns=self.now_ns(),error=message,position_lots=values.get('lots',0)))
+            try:self.journal(dict(kind='halt',observed_ns=self.now_ns(),error=message,position_lots=values.get('lots',0),position_unresolved=bool(values.get('lots',0))))
             except Exception:pass  # retain original error if the disk itself failed
 
         finally:

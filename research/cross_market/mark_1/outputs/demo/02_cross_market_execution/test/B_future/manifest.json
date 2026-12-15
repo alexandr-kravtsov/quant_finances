@@ -1,0 +1,69 @@
+{
+  "config": {
+    "signal_ticker": "GAZP",
+    "execution_ticker": "GAZPF",
+    "data_provider": "SYNTHETIC",
+    "execution_broker": "NONE",
+    "model_bundle": "SYNTHETIC",
+    "execution_mode": "BBO",
+    "instrument_spec": {
+      "ticker": "GAZPF",
+      "multiplier": 100,
+      "tick": 0.01,
+      "tick_value": 1.0,
+      "kind": "perpetual",
+      "short_allowed": true,
+      "margin_per_contract": 2000
+    },
+    "cost_model": {
+      "broker_bps": 0,
+      "exchange_bps": 3,
+      "broker_tiers": [
+        [
+          100,
+          1.2
+        ],
+        [
+          10000000,
+          0.85
+        ]
+      ],
+      "slippage_ticks": 0,
+      "monthly_fixed_rub": 0.0,
+      "exchange_basis": "fill_price",
+      "source": "SYNTHETIC COST SCENARIO"
+    },
+    "nominal_budget": 100000,
+    "cash_collateral": 100000,
+    "latency_ms": 50.0,
+    "max_age_s": 5.0,
+    "quote_age_s": 5.0,
+    "size_units_verified": true,
+    "funding_verified": true
+  },
+  "status": "FINISHED",
+  "halt_reason": null,
+  "position": 0,
+  "fill_count": 22,
+  "attempt_count": 22,
+  "episode_count": 9,
+  "fill_rate": 1.0,
+  "costs": {
+    "broker_fee": 129.20000000000002,
+    "exchange_fee": 462.02000000000004,
+    "spread_cost": 151.99999999998965,
+    "slippage_cost": 0.0,
+    "monthly_fixed_fee": 0.0,
+    "funding": -2.0
+  },
+  "final_marked_equity": 99299.77999999998,
+  "limitations": [
+    "BBO snapshot execution model, not actual fills",
+    "No queue position or depth beyond displayed top, no market impact model except explicit slippage",
+    "Daily fee tier applied to full realized daily contracts; verify broker-specific marginal/asset rules",
+    "Fixed budget; no compounding of target size; monthly fees not included in episode PnL",
+    "Historical account margin schedule and actual funding must be verified",
+    "Equity marked at last available midpoint, unresolved positions are not liquidated"
+  ],
+  "inputs": []
+}

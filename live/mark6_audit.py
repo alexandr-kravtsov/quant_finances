@@ -82,6 +82,9 @@ def core_counts(root,start,decisions,last):
 
 def audit(root,path,recompute=False):
     start,decisions,batches,fills,retries,last=load_journal(path)
+    resets=[r for r in read_events(path) if r.get('kind')=='recovery_start']
+    if resets:
+        return dict(ticker=start['ticker'],status='REFERENCE_SEGMENT_RESET_NOT_COMPARABLE',recovery_epochs=len(resets),paper_fills=len(fills),recorded_events=len(decisions),note='Reference epochs require separate replay; do not aggregate into Golden Replay. PAPER fills were not rewritten.')
     status=Counter(d.get('execution_status','UNKNOWN') for d in decisions)
     out=dict(ticker=start['ticker'],run_id=start['model']['run_id'],paper_max_age_seconds=start.get('paper_max_age_seconds',5),
              raw_rows=sum(len(b['rows']) for b in batches),recorded_events=len(decisions),status=dict(status),

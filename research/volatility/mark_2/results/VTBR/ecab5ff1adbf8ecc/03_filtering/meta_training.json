@@ -1,0 +1,8 @@
+{
+  "status": "not_enough_proposals_or_classes",
+  "n": 22,
+  "class_counts": {
+    "1": 15,
+    "0": 7
+  }
+}

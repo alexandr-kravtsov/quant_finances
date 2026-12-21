@@ -1,0 +1,17 @@
+{
+  "run_id": "full_20261221T045438Z_ad22599e",
+  "symbol": "GAZP",
+  "raw_hash": "b0e37daaf101d7ed058da8b2c2bd6b8c22f226d1a9a55f6846d6ad82508ab841",
+  "through": "2026-12-10",
+  "scope": "diagnostic B; no auto-promotion",
+  "timing": "next strictly later tick within 5s",
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "cutoff": "23:00",
+  "cutoff_missing": "unresolved economic mark, no fill; independent session reset",
+  "locked_on_A": {},
+  "synthetic": false
+}

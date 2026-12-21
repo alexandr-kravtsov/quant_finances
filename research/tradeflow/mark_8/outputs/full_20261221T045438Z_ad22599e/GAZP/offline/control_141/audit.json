@@ -1,0 +1,17 @@
+{
+  "scope": "historical trial 141; no counterfactual or tick MTM without tape",
+  "days": 21,
+  "first_short": 21,
+  "cutoff_tick_5s_days": 5,
+  "legacy_early_day_end_days": 13,
+  "early_net": 116917.73551653104,
+  "other_net": -27763.026223525405,
+  "early_median_sec": 11476.0,
+  "per_fold_early": {
+    "0": 70530.63739710872,
+    "1": 54631.792220590985,
+    "2": -8244.694101168658
+  },
+  "total_fills": 323,
+  "episodes": 115
+}

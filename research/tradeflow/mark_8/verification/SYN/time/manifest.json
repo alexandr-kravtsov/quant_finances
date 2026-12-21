@@ -1,0 +1,17 @@
+{
+  "run_id": "smoke_20261220T170735Z_74564c52",
+  "symbol": "SYN",
+  "raw_hash": "72cd6c63cf4fcbb73d0ea7fff741380866941a242e601d02edd4bb21524b0cb0",
+  "through": "2026-12-10",
+  "scope": "diagnostic B; no auto-promotion",
+  "timing": "next strictly later tick within 5s",
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "cutoff": "23:00",
+  "cutoff_missing": "unresolved economic mark, no fill; independent session reset",
+  "locked_on_A": {},
+  "synthetic": true
+}

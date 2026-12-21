@@ -1,0 +1,12 @@
+numpy
+pandas>=2.1
+scipy
+scikit-learn
+catboost
+matplotlib
+pyarrow
+joblib
+pytest
+ipykernel
+tzdata
+numba

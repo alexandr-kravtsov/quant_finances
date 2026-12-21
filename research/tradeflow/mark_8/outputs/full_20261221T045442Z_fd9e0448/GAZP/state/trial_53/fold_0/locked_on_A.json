@@ -1,0 +1,189 @@
+{
+  "source": "validation_a",
+  "dates": [
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-10"
+  ],
+  "winners": {
+    "grid_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "close_only",
+        "params": {
+          "threshold": 1.9461425419468603
+        },
+        "entry": 1.9461425419468603,
+        "h": 595,
+        "stop_bps": 0.0,
+        "take_bps": 0.0
+      }
+    },
+    "stratified_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "close_only",
+        "params": {
+          "threshold": 1.9461425419468603
+        },
+        "entry": 1.9461425419468603,
+        "h": 595,
+        "stop_bps": 0.0,
+        "take_bps": 0.0
+      }
+    },
+    "tpe_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "close_only",
+        "params": {
+          "threshold": 1.9461425419468603
+        },
+        "entry": 1.9461425419468603,
+        "h": 595,
+        "stop_bps": 0.0,
+        "take_bps": 0.0
+      }
+    }
+  },
+  "fixed_variants": {
+    "unchanged": {
+      "mode": "close_only",
+      "params": {
+        "threshold": 1.9461425419468603
+      },
+      "entry": 1.9461425419468603,
+      "h": 595,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "flat": {
+      "mode": "flat"
+    },
+    "state": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.4326781774335755,
+      "h": 595
+    },
+    "early_close": {
+      "entry": 1.9461425419468603,
+      "close": 1.4596069064601451,
+      "reverse": 2.4326781774335755,
+      "h": 595
+    },
+    "late_close": {
+      "entry": 1.9461425419468603,
+      "close": 2.4326781774335755,
+      "reverse": 2.9192138129202903,
+      "h": 595
+    },
+    "reverse": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 1.9461425419468603,
+      "h": 595
+    },
+    "slow_reverse": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.9192138129202903,
+      "h": 595
+    },
+    "weak_close": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.4326781774335755,
+      "h": 595,
+      "weak": "close"
+    },
+    "reduce_once": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.4326781774335755,
+      "h": 595,
+      "weak": "reduce"
+    },
+    "confirm2": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.4326781774335755,
+      "h": 595,
+      "confirm": 2
+    },
+    "confirm3": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.4326781774335755,
+      "h": 595,
+      "confirm": 3
+    },
+    "agree": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.4326781774335755,
+      "h": 595,
+      "agreement": true
+    },
+    "edge": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.4326781774335755,
+      "h": 595,
+      "agreement": true,
+      "margin": 0.0
+    },
+    "pause": {
+      "entry": 1.9461425419468603,
+      "close": 1.9461425419468603,
+      "reverse": 2.4326781774335755,
+      "h": 595,
+      "cooldown": 60
+    },
+    "grid_A": {
+      "mode": "close_only",
+      "params": {
+        "threshold": 1.9461425419468603
+      },
+      "entry": 1.9461425419468603,
+      "h": 595,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "stratified_A": {
+      "mode": "close_only",
+      "params": {
+        "threshold": 1.9461425419468603
+      },
+      "entry": 1.9461425419468603,
+      "h": 595,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "tpe_A": {
+      "mode": "close_only",
+      "params": {
+        "threshold": 1.9461425419468603
+      },
+      "entry": 1.9461425419468603,
+      "h": 595,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "consensus": {
+      "mode": "close_only",
+      "params": {
+        "threshold": 1.9461425419468603
+      },
+      "entry": 1.9461425419468603,
+      "h": 595,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    }
+  },
+  "peer": 85,
+  "forecast_sha256": "dbc72c1491336fdd50512aa3a39984afa8b441c6a38bdbd4f432aaec56f476da",
+  "seed": 13
+}

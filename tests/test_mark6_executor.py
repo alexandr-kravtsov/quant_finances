@@ -57,7 +57,8 @@ class FakeBundle:
     def predict(self,f,regime):return np.array([.1,.2,.7]),10.,np.r_[f.to_numpy(),regime][None,:],0,-1
 
 def test_stream_batching_and_warmup():
-    t,p,q,s=sample(3000);z=pd.DataFrame(dict(day='2026-11-25',t=t,tradeno=np.arange(len(t)),price=p,quantity=q,s=s));hist=[reference(z)]*5
+    from src.tradeflow import session_clock as clock
+    t,p,q,s=sample(3000);t[-1]=clock.cutoff_ns('2026-11-25');z=pd.DataFrame(dict(day='2026-11-25',t=t,tradeno=np.arange(len(t)),price=p,quantity=q,s=s));hist=[reference(z)]*5
     def stream(chunk):
         st=Strategy(FakeBundle(),hist,1e6,capture=True)
         for i in range(0,len(z),chunk):st.push(z.iloc[i:i+chunk],True,-1)
@@ -130,6 +131,12 @@ def test_local_export_load_if_present():
     paths=discover(ROOT/'models/mark_6')
     if not paths:pytest.skip('Local frozen model exports not in this checkout')
     for t,p in paths.items():
+        import json
+        from src.tradeflow import session_clock as clock
+        if json.loads(p.read_text(encoding="utf8")).get("session_contract") != clock.contract():
+            with pytest.raises(clock.MissingClose):
+                Bundle(p)
+            continue
         b=Bundle(p);a=sample(4000);f=window_features(*a,b.w,np.array([3999])).iloc[0]
         pp,mu,mat,k,db=b.predict(f,np.ones(len(CLUSTER_COLS),dtype='float32'))
         assert mat.shape==(1,len(b.names)) and np.isclose(pp.sum(),1) and np.isfinite(mu)

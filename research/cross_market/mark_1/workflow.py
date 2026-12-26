@@ -34,6 +34,13 @@ def load_config(path):
     a,b=make(raw['stock_config']),make(raw['future_config'])
     if a.signal_ticker!=b.signal_ticker or a.model_bundle!=b.model_bundle or a.nominal_budget!=b.nominal_budget or a.execution_ticker!=a.signal_ticker or b.execution_ticker!=b.signal_ticker+'F':raise ValueError('A/B not comparable')
     if any(x.cost_model.source in ('','UNVERIFIED_SCENARIO') for x in (a,b)):raise ValueError('Supply tariff source and account scenario')
+    target_file=base/raw['signals']
+    if target_file.name=='targets.csv' or 'mark_6' in str(a.model_bundle):
+        from src.tradeflow import session_clock as clock
+        proof=json.loads(target_file.with_name('manifest.json').read_text(encoding='utf-8'))
+        clock.require(proof,target_file)
+        if proof['targets_sha256']!=clock.digest(target_file) or proof['ticker']!=a.signal_ticker:
+            raise ValueError('Несовпадение источника сигналов')
     keys=['signals','stock_quotes','future_quotes'];fund=read(raw['funding']) if raw.get('funding') else None
     if b.funding_verified and fund is None:raise ValueError('Verified funding requires file, including explicit zero events')
     inputs=[path]+[base/raw[k] for k in keys]+([base/raw['funding']] if raw.get('funding') else [])

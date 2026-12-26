@@ -20,13 +20,15 @@ def raw_fixture(n_days=12,n_ticks=420):
     for i,day in enumerate(pd.date_range('2026-01-01',periods=n_days,freq='D')):
         day=day.strftime('%Y-%m-%d'); t=pd.Timestamp(day+' 10:00',tz='Europe/Moscow').tz_convert('UTC').value+np.arange(n_ticks,dtype=np.int64)*d.NS
         t[51]=t[50]; signs=rng.choice([-1,1],n_ticks).astype(np.int8); p=100*np.exp(np.cumsum(rng.normal(0,.0008,n_ticks)+signs*.00015)); q=rng.integers(1,20,n_ticks).astype(float)
+        t[-1]=d.clock.cutoff_ns(day)
         raw[day]=(t,p,q,signs)
     return raw
 
 
 def toy(side=1,exit_price=101.,signal_price=101.):
     ts=pd.date_range('2026-01-01 10:00',periods=3,freq='5s',tz='Europe/Moscow').tz_convert('UTC')
-    return pd.DataFrame(dict(day='2026-01-01',ts=ts,entry_ts=ts+pd.Timedelta(seconds=1),session_end=ts[-1]+pd.Timedelta(seconds=3),price=[100.,signal_price,exit_price],entry_price=[100.,exit_price,exit_price],last_price=exit_price,p_up=float(side>0),p_down=float(side<0),p_flat=0.,mu_bps=side*20.,h=15))
+    frame=pd.DataFrame(dict(day='2026-01-01',ts=ts,entry_ts=ts+pd.Timedelta(seconds=1),session_end=ts[-1]+pd.Timedelta(seconds=3),price=[100.,signal_price,exit_price],entry_price=[100.,exit_price,exit_price],last_price=exit_price,p_up=float(side>0),p_down=float(side<0),p_flat=0.,mu_bps=side*20.,h=15))
+    return d.clock.attach(frame,[d.clock.cutoff_ns('2026-01-01')]*2,[exit_price]*2)
 
 @pytest.mark.parametrize('side,end,expected',[(1,101,.01),(1,99,-.01),(-1,101,-.01),(-1,99,.01)])
 def test_signed_pnl_and_ledger(side,end,expected):
@@ -79,7 +81,7 @@ def test_conditional_family_prediction_and_fit_boundaries():
 
 
 def test_cutoff_and_cost_grid():
-    day='2026-01-01'; ts=pd.date_range(day+' 22:59:50',periods=5,freq='5s',tz='Europe/Moscow').tz_convert('UTC'); t=ts.to_numpy(dtype='datetime64[ns]').astype(np.int64); p=np.arange(100.,105.); f=pd.DataFrame(dict(day=day,ts=ts[:-1],entry_ts=ts[1:],entry_price=p[1:],price=p[:-1],session_end=ts[-1],last_price=p[-1],p_up=1.,p_down=0.,p_flat=0.,mu_bps=20.,h=15)); cf,diag=e.cutoff_forecasts(f,{day:(t,p,np.ones(5),np.ones(5))}); assert len(cf)==1 and diag.delay_sec.iloc[0]==0 and not diag.last_before_proxy.iloc[0]
+    day='2026-01-01'; ts=pd.date_range(day+' 22:59:50',periods=5,freq='5s',tz='Europe/Moscow').tz_convert('UTC'); t=ts.to_numpy(dtype='datetime64[ns]').astype(np.int64); p=np.arange(100.,105.); f=pd.DataFrame(dict(day=day,ts=ts[:-1],entry_ts=ts[1:],entry_price=p[1:],price=p[:-1],session_end=ts[-1],last_price=p[-1],p_up=1.,p_down=0.,p_flat=0.,mu_bps=20.,h=15)); cf,diag=e.cutoff_forecasts(f,{day:(t,p,np.ones(5),np.ones(5))}); assert len(cf)==2 and diag.delay_sec.iloc[0]==0 and not diag.last_before_proxy.iloc[0]
     a,ff,ee,_=e.ledger(CORE,cf,'reverse',{},1.,6.,5.,[day]); assert ff.ts.iloc[-1].tz_convert('Europe/Moscow').hour==23
     grid=s.cost_summary(pd.DataFrame({'cost':[0,2,4,6],'total_return':[.01,-.01,.02,-.02]})); assert grid['nonmonotone'] and grid['highest_positive_grid_bps']==4 and grid['positive_from_zero_through_bps']==0
 
@@ -112,7 +114,7 @@ def test_research_integrations(tmp_path,monkeypatch):
     cl=d.fit_clusters(D,D.period.eq('train'),threads=1); D['kmeans'],D['dbscan']=d.cluster_predict(D,cl)
     w,h=35,15; z=d.scale_data(D,raw,w,h); X,names=d.feature_matrix(D,z,cl); tr=d.purged_mask(D,z,splits['train'],splits['validation_a'][0]); params=dict(iterations=5,depth=3)
     pair=d.fit_pair(X,z.r.to_numpy(float),tr,threads=1,clf_params=params,reg_params=params); pp,mu=d.predict_pair(pair,X); f=d.forecast(D,pp,mu,w,h,'synthetic'); f['period']=D.period
-    out=mark/'outputs/mark_6_4/SYN'; ck=out/'checkpoints/synthetic'; rpath=ck/'raw'; rpath.mkdir(parents=True); folder=ck/f'w{w}_h{h}'; folder.mkdir(); pair[0].save_model(str(folder/'classifier.cbm')); pair[1].save_model(str(folder/'regressor.cbm'))
+    out=d.clock.out6(root,'SYN'); ck=out/'checkpoints/synthetic'; rpath=ck/'raw'; rpath.mkdir(parents=True); folder=ck/f'w{w}_h{h}'; folder.mkdir(); pair[0].save_model(str(folder/'classifier.cbm')); pair[1].save_model(str(folder/'regressor.cbm'))
     D.to_parquet(ck/'base.parquet'); f.to_parquet(out/'local_forecasts.parquet'); pd.DataFrame(cov).to_csv(out/'coverage.csv',index=False)
     for day,a in raw.items(): np.savez(rpath/f'SYN_{day}.npz',**dict(zip(['t','p','q','s'],a)))
     config=dict(core=hashlib.sha256((mark/'execution_core_mark_6_4.py').read_bytes()).hexdigest(),step=5,label_bps=8.,max_entry_wait=5.,max_exit_wait=5.,cost=6.)
@@ -121,14 +123,14 @@ def test_research_integrations(tmp_path,monkeypatch):
     for period,ds in splits.items():
         r0,_=e.score_policy(CORE,e.prepare_with_signals(CORE,f[f.period.eq(period)]),pol,6.,ds); metrics.append(dict(trial=0,period=period,cost=6.,max_entry_wait=5.,**r0))
     pd.DataFrame(metrics).to_csv(out/'metrics.csv',index=False)
-    s.write_json(out/'manifest.json',dict(run_id='synthetic',ticker='SYN',selected_trial=0,max_entry_wait=5.,policy_trials=12,scales=[dict(trial=0,window=w,h=h,mode='reverse',params=pol['params'],scale=.1)]))
+    s.write_json(out/'manifest.json',dict(session_contract=d.clock.contract(),run_id='synthetic',ticker='SYN',selected_trial=0,max_entry_wait=5.,policy_trials=12,scales=[dict(trial=0,window=w,h=h,mode='reverse',params=pol['params'],scale=.1)]))
     st=optuna.create_study(study_name='single_ticker_scale',storage=f'sqlite:///{(ck/"optuna.sqlite3").as_posix()}',direction='maximize')
     attrs=dict(mode='reverse',params=pol['params'],scale=.1,a={k:metrics[1][k] for k in ['total_return','fills','episodes']},b={k:metrics[2][k] for k in ['total_return','fills','episodes']})
     for _ in range(2): st.add_trial(optuna.trial.create_trial(params=dict(window=w,horizon=h),distributions=dict(window=optuna.distributions.IntDistribution(25,2000,step=5),horizon=optuna.distributions.IntDistribution(15,1200,step=5)),value=metrics[2]['objective'],user_attrs=attrs))
     m,S=s.recover_history(root,'SYN',tmp_path/'history',costs=e.COSTS,shortlist_n=1); assert len(S)==1 and len(m)==24
     assert json.loads((tmp_path/'history/historical_manifest.json').read_text())['complete_trials']==2
-    meta=dict(mark='6.4',ticker='SYN',run_id='synthetic',class_ids=[0,1,2],window_trades=w,horizon_seconds=h,policy='reverse',policy_params=pol['params'],signal_scale=.1,max_entry_wait_seconds=5.,research_roundtrip_bps=6.)
-    md=root/'models/mark_6/SYN'; md.mkdir(parents=True); s.write_json(md/'SYN_strategy.json',meta)
+    meta=dict(session_contract=d.clock.contract(),mark='6.4',ticker='SYN',run_id='synthetic',class_ids=[0,1,2],window_trades=w,horizon_seconds=h,policy='reverse',policy_params=pol['params'],signal_scale=.1,max_entry_wait_seconds=5.,research_roundtrip_bps=6.)
+    md=out/'export_compact/synthetic'; md.mkdir(parents=True); s.write_json(md/'SYN_strategy.json',meta)
     assert x.baseline_replay(root,'SYN',D,raw,tmp_path/'history').exact_metrics_match.all()
     table,summary,model=x.discovery(root,'SYN',D,raw,days,tmp_path/'regimes',ks=(3,),threads=1,hmm_rows=500,hmm_iters=2); assert (tmp_path/'regimes/regimes.parquet').exists() and len(table)==len(D)
     folds=d.folds_for(days,4,2,2,2)

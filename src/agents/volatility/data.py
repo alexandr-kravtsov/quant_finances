@@ -31,15 +31,18 @@ def sha(path):
 def ns(s):
     return pd.to_datetime(s,utc=True).to_numpy(dtype='datetime64[ns]').astype('int64')
 
+from src.tradeflow import session_clock as clock
 def load_bundle(root,ticker):
     from research.tradeflow.mark_6 import execution_core_mark_6_4 as core
-    root=Path(root); ticker=ticker.upper(); folder=root/'research/tradeflow/mark_6/outputs/mark_6_4'/ticker
+    root=Path(root); ticker=ticker.upper(); folder=clock.out6(root,ticker)
     manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+    clock.require(manifest,folder)
     assert manifest['ticker']==ticker
     selected=next((x for x in manifest['scales'] if x['trial']==manifest['selected_trial']),None)
     if selected is None: raise ValueError(f'{ticker}: FLAT selected; no active frozen baseline')
-    modeldir=root/'models/mark_6'/ticker
+    modeldir=clock.model6(root,ticker).parent
     meta=json.loads((modeldir/f'{ticker}_strategy.json').read_text(encoding='utf-8'))
+    clock.require(meta,modeldir)
     for k,v in [('run_id',manifest['run_id']),('ticker',ticker),('window_trades',selected['window']),('horizon_seconds',selected['h']),('policy',selected['mode']),('policy_params',selected['params'])]:
         if meta[k]!=v: raise ValueError(f'{ticker}: manifest/model mismatch {k}: {meta[k]} vs {v}')
     np.testing.assert_allclose(meta['signal_scale'],selected['scale'],rtol=0,atol=1e-12)
@@ -52,6 +55,7 @@ def load_bundle(root,ticker):
     if not p.is_file(): raise FileNotFoundError(f'{p}: локальный frozen forecast отсутствует. Восстановите файл исходного run_id={manifest["run_id"]}; не запускайте новый Optuna и не заменяйте прогнозы другой моделью.')
     f=pd.read_parquet(p)
     required={'ticker','day','ts','price','entry_ts','entry_price','session_end','last_price','period','p_down','p_flat','p_up','mu_bps','h','window','run_id'}
+    required.update(clock.COLUMNS)
     if not required<=set(f): raise ValueError(f'Missing forecast fields: {required-set(f)}')
     assert f.run_id.eq(manifest['run_id']).all() and f.ticker.eq(ticker).all()
     f=f[f.window.eq(selected['window'])&f.h.eq(selected['h'])].copy()
@@ -87,9 +91,7 @@ def part(b,period):
     f=b['forecasts']; return f[f.period.isin(['validation_a','validation_b']) if period=='validation' else f.period.eq(period)].copy()
 
 def eligible(f,wait):
-    q=f.sort_values(['day','ts']).copy(); delay=(q.entry_ts-q.ts).dt.total_seconds()
-    valid=(delay>0)&(delay<=wait)&q.entry_ts.lt(q.session_end)&np.isfinite(q.entry_price)&q.entry_price.gt(0)&np.isfinite(q.last_price)&q.last_price.gt(0)
-    return q.loc[valid].sort_values(['day','entry_ts','ts']).drop_duplicates(['day','entry_ts'],keep='last').reset_index(drop=True)
+    return clock.executable(f,wait)
 
 def raw_day(b,day):
     p=b['ck']/'raw'/f'{b["ticker"]}_{day}.npz'

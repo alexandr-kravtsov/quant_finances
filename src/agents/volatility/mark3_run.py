@@ -77,6 +77,7 @@ def synthetic():
     )
 
 
+from src.tradeflow import session_clock as clock
 def inputs(mode, opt):
     if mode == "smoke":
         return synthetic()
@@ -114,6 +115,7 @@ def inputs(mode, opt):
         )
     path = Path(opt["input"])
     doc = read(path)
+    clock.require(doc,path)
     root = path.parent
     ticker = doc["instrument"]
     tape = {}
@@ -478,7 +480,7 @@ def gates(z, tape, c, opt, out, model):
 
 
 def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
-    opt = read(config)
+    opt = read(config) | dict(session_contract=clock.contract())
     rid = rid or mode + "_" + uuid.uuid4().hex[:12]
     require(Path(rid).name == rid and rid.startswith(mode + "_"), "run id")
     dest = DIR / "results" / rid

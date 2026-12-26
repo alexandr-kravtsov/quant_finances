@@ -17,11 +17,10 @@ def export_input(dest, cfg, symbol, output, vol_config):
         raise ValueError("FLAT selected, no champion to export")
     trial = plan["chosen"][0]
     split = load(dest / "fit/split.json")
+    data.clock.require(split, dest)
     raw = raw_for(symbol, cfg)
     if data.raw_fingerprint(raw) != split["raw_sha256"]:
         raise ValueError("Trade Flow tape has changed")
-    if cfg["cutoff_msk"] != "23:00":
-        raise ValueError("Mark 3 uses a 23:00 cutoff")
     output.mkdir(parents=True, exist_ok=False)
     (output / "raw").mkdir()
     snapshots = data.build_base(raw, symbol)[["day", "ts", "price"]].copy()
@@ -29,10 +28,8 @@ def export_input(dest, cfg, symbol, output, vol_config):
     snapshots = snapshots.rename(columns={"day": "session_date", "price": "price_observed"})
     snapshots["event_id"] = symbol + ":" + snapshots.decision_ts_ns.astype(str) + ":0"
     # Session boundary applied identically to train and validation in the adapter.
-    cutoff = (
-        pd.to_datetime(snapshots.session_date + " 23:00").dt.tz_localize("Europe/Moscow").astype("int64")
-    )
-    snapshots = snapshots[snapshots.decision_ts_ns < cutoff].copy()
+    limits = {d: data.clock.plan(d, *raw[d][:2]).at for d in snapshots.session_date.unique()}
+    snapshots = snapshots[snapshots.decision_ts_ns < snapshots.session_date.map(limits)].copy()
     for col in ("available_ts_ns", "exchange_ts_ns", "received_ts_ns"):
         snapshots[col] = snapshots.decision_ts_ns
     snapshots["ready"] = False
@@ -45,8 +42,7 @@ def export_input(dest, cfg, symbol, output, vol_config):
         if day not in raw:
             continue
         t, p = raw[day][:2]
-        ts = pd.Timestamp(day + " 23:00", tz="Europe/Moscow").value
-        end = int(t.searchsorted(ts)) + 1
+        end = len(t)  # Keep the final trade for reproducible penultimate indexing.
         tape[day] = "raw/" + day + ".npz"
         np.savez_compressed(output / tape[day], t=t[:end], p=p[:end])
     records = []
@@ -119,6 +115,7 @@ def export_input(dest, cfg, symbol, output, vol_config):
         )
     doc = {
         "instrument": symbol,
+        "session_contract": data.clock.contract(),
         "development_end": cfg["development_end"],
         "folds": records,
         "tape": tape,
@@ -270,6 +267,7 @@ def main():
         raise ValueError("Expected a complete full or smoke TF run")
     parent = HOME / "outputs" / args.run_id
     cfg = load(parent / "run.json")
+    data.clock.require(cfg,parent)
     if args.symbol not in cfg["tickers"] or load(parent / "selection.json")[args.symbol] != "ready":
         raise ValueError("No matching TF run")
     dest = parent / args.symbol

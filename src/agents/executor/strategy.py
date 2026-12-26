@@ -1,4 +1,5 @@
 """Group-complete timestamp feed. Features use all trades, decisions first timestamp per 5s bucket."""
+from src.tradeflow import session_clock as clock
 from collections import deque
 import numpy as np
 import pandas as pd
@@ -6,17 +7,21 @@ from .features import NS, Window, Regime, arrays, thresholds, reference, merge
 from .policy import Forecast, Policy, Reference
 
 class Strategy:
-    def __init__(self,bundle,history,capital,capture=False):
+    def __init__(self,bundle,history,capital,capture=False,*,offline_plans=None):
+        self.offline_plans=offline_plans
         if len(history)<5: raise ValueError('Need five usable completed sessions')
         self.bundle=bundle; self.history=deque(history[-5:],maxlen=5); self.capital=capital; self.day=None
         self.pending=None; self.bucket=None; self.forecast=None; self.last_price=None; self.last_t=None; self.count=0; self.decisions=0; self.ref_rows=[]; self.reference=None; self.trace=[]; self.capture=capture; self.predictions=[]
     def new_day(self,day):
         if self.day is not None:
-            if self.pending is not None: self._consume(self.pending, False, None)
-            if self.reference and self.last_price is not None: self.reference.close(self.last_price)
+            self._flush_pending()
+            self._require_flat()
             if self.ref_rows: self.history.append(pd.DataFrame(self.ref_rows,columns=['tfi','activity','move'],dtype='float32'))
         m=self.bundle.meta; equity=self.reference.equity if self.reference else self.capital
         self.reference=Reference(Policy(m['policy'],m['signal_scale'],m['horizon_seconds'],m['policy_params'],m['research_roundtrip_bps']),equity)
+        self.exit_plan=self.offline_plans[day] if self.offline_plans is not None else None
+        self.cutoff=self.exit_plan.at if self.exit_plan else clock.cutoff_ns(day,"23:00")
+        self.close_tick=None
         self.day=day; self.base=Window(25); self.dynamic=Window(self.bundle.w); self.regime=Regime(thresholds(self.history)); self.pending=None; self.bucket=None; self.forecast=None; self.ref_rows=[]
     def _consume(self,z,armed,cutover,allow_entry=True):
         # z has completed timestamp groups only; vectorized rolling over all rows.
@@ -25,10 +30,19 @@ class Strategy:
         ends=np.r_[np.flatnonzero(t[1:]!=t[:-1]),len(t)-1]; starts=np.r_[0,ends[:-1]+1]; out=[]
         for a,b in zip(starts,ends):
             tt=int(t[a]); price=float(p[a]); self.last_t=tt; self.last_price=float(p[b]); self.count+=b-a+1
+            if tt>=self.cutoff and self.close_tick is None:
+                if self.exit_plan:
+                    if tt!=self.exit_plan.ts or not np.any(p[a:b+1]==self.exit_plan.price):
+                        raise clock.MissingClose(f"{self.day} — лента не соответствует плану")
+                    self.close_tick=tt
+                    self.reference.close(self.exit_plan.price)
+                elif tt-self.cutoff<=clock.WAIT:
+                    self.close_tick=tt
+                    self.reference.close(price)
             # Previous decision eligible at first strictly later timestamp, <= wait.
             if self.forecast is not None:
                 f=self.forecast; self.forecast=None
-                if allow_entry and 0<tt-f.ts<=self.bundle.meta['max_entry_wait_seconds']*NS and armed and f.ts>cutover:
+                if allow_entry and tt<self.cutoff and 0<tt-f.ts<=self.bundle.meta['max_entry_wait_seconds']*NS and armed and f.ts>cutover:
                     target=self.reference.decision(f,tt,price); out.append((f,tt,price,target))
                     if self.capture:self.trace.append(dict(ts=f.ts,entry_ts=tt,entry_price=price,target=target,qty=self.reference.qty,equity=self.reference.equity,fees=self.reference.fees))
             bucket=tt//(5*NS)
@@ -48,6 +62,7 @@ class Strategy:
             if self.day!=day: self.new_day(day)
             if self.pending is not None: g=merge([self.pending,g])
             last=g.t.iloc[-1]; complete=g[g.t<last]; self.pending=g[g.t==last].copy()
+            self._last_armed,self._last_cutover=armed,cutover
             out.extend(self._consume(complete,armed,cutover))
         return out
     def push_complete(self,z,armed=False,cutover=0):
@@ -64,8 +79,15 @@ class Strategy:
             out.extend(self._consume(g,armed,cutover))
         return out
 
-    def finish_replay(self):
-        # Last timestamp is not an eligible entry in reference prepare().
+    def _require_flat(self):
+        if self.reference and self.reference.qty:
+            raise clock.MissingClose(f'{self.day} — позиция {self.reference.qty} осталась открытой, нет цены выхода')
+
+    def _flush_pending(self):
         if self.pending is not None:
-            self._consume(self.pending,True,-1,allow_entry=False); self.pending=None
-        if self.reference and self.last_price is not None: self.reference.close(self.last_price)
+            self._consume(self.pending,self._last_armed,self._last_cutover)
+            self.pending=None
+
+    def finish_replay(self):
+        self._flush_pending()
+        self._require_flat()

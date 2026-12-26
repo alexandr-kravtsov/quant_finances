@@ -1,4 +1,5 @@
-"""Mark 6.6: Mark 3.2 execution rules with explicit day-level accounting."""
+"""Mark 6.4 (formerly 6.6): Mark 3.2 execution rules with explicit day-level accounting."""
+from src.tradeflow import session_clock as clock
 import numpy as np
 import pandas as pd
 from numba import njit
@@ -8,10 +9,11 @@ MIN_FILLS_REPORT=10
 # При нескольких сигналах до одной следующей сделки берём последний известный сигнал.
 def prepare(z,max_wait=MAX_ENTRY_WAIT):
     z=z.sort_values(['day','ts']).copy()
+    h=float(z.h.iloc[0]); assert z.h.eq(h).all() and h>0
+    q=clock.executable(z,max_wait)
+    z=z[z.ts.lt(z.eod_at)]
     signal=z.p_up-z.p_down
-    wait=(z.entry_ts-z.ts).dt.total_seconds()
-    valid=(wait>0)&(wait<=max_wait)&z.entry_ts.lt(z.session_end)&np.isfinite(z.entry_price)&z.entry_price.gt(0)&np.isfinite(z.last_price)&z.last_price.gt(0)
-    q=z.loc[valid].sort_values(['day','entry_ts','ts']).drop_duplicates(['day','entry_ts'],keep='last').reset_index(drop=True)
+    wait=(q.entry_ts-q.ts).dt.total_seconds()
     if len(q):
         ts_ns=q.ts.to_numpy(dtype='datetime64[ns]').astype('int64'); et_ns=q.entry_ts.to_numpy(dtype='datetime64[ns]').astype('int64')
         origin=ts_ns[0]; ts=(ts_ns-origin)/1e9; et=(et_ns-origin)/1e9
@@ -24,8 +26,7 @@ def prepare(z,max_wait=MAX_ENTRY_WAIT):
         mu=q.mu_bps.to_numpy(dtype=np.float64)
     else:
         ts=et=px=last=sig=mu=np.empty(0,dtype=np.float64); starts=np.array([0],dtype=np.int64)
-    h=float(z.h.iloc[0]); assert z.h.eq(h).all() and h>0
-    d=dict(eligible_dates=q.day.astype(str).unique().tolist(),raw_events=len(z),eligible_events=len(q),days_raw=z.day.nunique(),valid_rate=len(q)/max(1,len(z)),wait_median=float(wait[valid].median()),signal_q50=float(signal.abs().quantile(.5)),signal_q90=float(signal.abs().quantile(.9)),signal_q99=float(signal.abs().quantile(.99)),mu_q90=float(z.mu_bps.abs().quantile(.9)),mu_q99=float(z.mu_bps.abs().quantile(.99)),old_signal_ge_005=float((signal.abs()>=.05).mean()),old_signal_ge_025=float((signal.abs()>=.25).mean()),old_mu_ge_4=float((z.mu_bps.abs()>=4).mean()))
+    d=dict(eligible_dates=q.day.astype(str).unique().tolist(),raw_events=len(z),eligible_events=len(q),days_raw=z.day.nunique(),valid_rate=len(q)/max(1,len(z)),wait_median=float(wait.median()),signal_q50=float(signal.abs().quantile(.5)),signal_q90=float(signal.abs().quantile(.9)),signal_q99=float(signal.abs().quantile(.99)),mu_q90=float(z.mu_bps.abs().quantile(.9)),mu_q99=float(z.mu_bps.abs().quantile(.99)),old_signal_ge_005=float((signal.abs()>=.05).mean()),old_signal_ge_025=float((signal.abs()>=.25).mean()),old_mu_ge_4=float((z.mu_bps.abs()>=4).mean()))
     return (ts,et,px,last,sig,mu,starts,h),d
 
 @njit(cache=False)
@@ -177,6 +178,7 @@ def self_test():
     assert np.isnan(daily_metrics([0.,0.],dates[:2])['sortino']); assert daily_metrics([.01,0.],dates[:2])['objective']==5.
     t=pd.date_range('2026-01-01',periods=3,freq='5s',tz='UTC')
     z=pd.DataFrame(dict(day='2026-01-01',ts=t,entry_ts=[t[1]+pd.Timedelta(seconds=1),t[1]+pd.Timedelta(seconds=1),t[2]+pd.Timedelta(seconds=10)],session_end=t[-1]+pd.Timedelta(seconds=60),entry_price=100.,last_price=100.,p_up=[.3,.7,.5],p_down=[.7,.3,.5],mu_bps=1.,h=60))
+    clock.attach(z,[clock.cutoff_ns('2026-01-01')]*2,[100.]*2)
     a,d=prepare(z,max_wait=10.); assert len(a[0])==2 and abs(a[4][0]-.4)<1e-10
     a,d=prepare(z,max_wait=5.); assert len(a[0])==1
     m,day=run_prepared((a,d),'reverse',{},1.,8.,['2026-01-01','2026-01-02'],keep_daily=True); assert len(day)==2 and day.iloc[1].fills==0 and day.iloc[1]['return']==0

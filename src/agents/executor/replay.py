@@ -25,9 +25,10 @@ def check(name,got,want,ts=None,rtol=1e-6,atol=1e-7):
     if not ok.all():
         i=tuple(np.argwhere(~ok)[0]); raise AssertionError(f'{name}: first mismatch index={i}, ts={ts[i[0]] if ts is not None else None}, got={a[i]}, expected={b[i]}')
 
+from src.tradeflow import session_clock as clock
 def run(root,ticker,chunk=4096):
-    root=Path(root); b=Bundle(root/'models/mark_6'/ticker/f'{ticker}_strategy.json'); m=b.meta
-    out=root/'research/tradeflow/mark_6/outputs/mark_6_4'/ticker; ck=out/'checkpoints'/m['run_id']; raw=ck/'raw'
+    root=Path(root); b=Bundle(clock.model6(root,ticker),offline=True); m=b.meta
+    out=clock.out6(root,ticker); ck=out/'checkpoints'/m['run_id']; raw=ck/'raw'
     D=pd.read_parquet(ck/'base.parquet'); F=pd.read_parquet(out/'local_forecasts.parquet'); F=F[(F.window==b.w)&(F.h==b.h)&(F.run_id==m['run_id'])].copy()
     if 'model' in F:F=F[F.model.eq('catboost')]
     if 'flow' in F:F=F[F.flow.eq(True)]
@@ -41,7 +42,7 @@ def run(root,ticker,chunk=4096):
             # parity only, repeat no observations: use available history as-is.
             # Strategy constructor's live guard is bypassed with explicitly empty refs.
             hist=[pd.DataFrame(columns=['tfi','activity','move'],dtype='float32')]*(5-len(history))+history[-5:]
-            strat=Strategy(b,hist,1e6,capture=True)
+            strat=Strategy(b,hist,1e6,capture=True,offline_plans={day:clock.plan(day,z.t.to_numpy(),z.price.to_numpy())})
             for i in range(0,len(z),chunk):strat.push(z.iloc[i:i+chunk],True,-1)
             strat.finish_replay(); pred=pd.DataFrame(strat.predictions)
             if pred.empty:raise AssertionError(f'{day}: no predictions')
@@ -55,9 +56,7 @@ def run(root,ticker,chunk=4096):
             check(day+' feature matrix',np.stack(pred.matrix),matrix,ts)
             prep,diag=core.prepare(wanted,max_wait=m['max_entry_wait_seconds']); r,*_=core.simulate(prep,m['policy'],scale=m['signal_scale'],cost=m['research_roundtrip_bps'],**m['policy_params']); rr=strat.reference
             check(day+' eligible_count',len(strat.trace),diag['eligible_events'],rtol=0,atol=0)
-            # Core.prepare drops final timestamp; compare exact entry times/price.
-            valid=(wanted.entry_ts>wanted.ts)&((wanted.entry_ts-wanted.ts).dt.total_seconds()<=m['max_entry_wait_seconds'])&(wanted.entry_ts<wanted.session_end)&np.isfinite(wanted.entry_price)&wanted.entry_price.gt(0)&np.isfinite(wanted.last_price)&wanted.last_price.gt(0)
-            qf=wanted[valid].sort_values(['entry_ts','ts']).drop_duplicates('entry_ts',keep='last'); tr=pd.DataFrame(strat.trace)
+            qf=clock.executable(wanted,m['max_entry_wait_seconds']); tr=pd.DataFrame(strat.trace)
             if len(qf):
                 np.testing.assert_array_equal(tr.entry_ts,qf.entry_ts.to_numpy(dtype='datetime64[ns]').astype('int64'));check(day+' entry price',tr.entry_price,qf.entry_price,rtol=0,atol=0)
             for name,a0,b0 in [('return',rr.equity/1e6-1,r['total_return']),('fees',rr.fees,r['fees']),('gross',rr.gross,r['gross']),('fills',rr.fills,r['fills']),('episodes',rr.episodes,r['episodes'])]:check(day+' '+name,[a0],[b0],rtol=1e-8,atol=1e-7)

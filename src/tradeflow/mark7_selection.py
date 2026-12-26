@@ -194,13 +194,14 @@ def walk_forward_search(root,ticker,d,raw,days,folds,dest,seed_scales=(),trials=
     if len(folds)<2: raise ValueError('Need at least two full validation blocks; collect more history')
     dest=Path(dest); dest.mkdir(parents=True,exist_ok=True); core=data.load_core(root)
     # Study identity includes actual ordered raw input hashes and all research settings, not trial budget.
+    data.clock.preflight(raw,[day for fold in folds for label in ('validation_a','validation_b') for day in fold[label]])
     hh=hashlib.sha256()
     for day in sorted(raw):
         hh.update(day.encode())
         for a in raw[day]: hh.update(np.ascontiguousarray(a).view(np.uint8))
     # Code hash avoids silent resume after execution/feature edits.
-    for f in [Path(__file__),Path(data.__file__),Path(ex.__file__),Path(core.__file__)]: hh.update(f.read_bytes())
-    cfg=dict(ticker=ticker,raw_hash=hh.hexdigest(),folds=folds,policy_trials=policy_trials,threads=threads,seed=seed,min_fills=min_fills,min_days=min_days,cost=cost,clf_params=clf_params or data.CLF_PARAMS,reg_params=reg_params or data.REG_PARAMS,window=[25,2000,5],horizon=[15,1200,5])
+    for f in [Path(__file__),Path(data.__file__),Path(ex.__file__),Path(core.__file__),Path(data.clock.__file__)]: hh.update(f.read_bytes())
+    cfg=dict(session_contract=data.clock.contract(),ticker=ticker,raw_hash=hh.hexdigest(),folds=folds,policy_trials=policy_trials,threads=threads,seed=seed,min_fills=min_fills,min_days=min_days,cost=cost,clf_params=clf_params or data.CLF_PARAMS,reg_params=reg_params or data.REG_PARAMS,window=[25,2000,5],horizon=[15,1200,5])
     key=hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()[:16]; run=dest/key; run.mkdir(exist_ok=True); write_json(run/'config.json',cfg)
     st=optuna.create_study(study_name='robust_scale',storage=f'sqlite:///{(run/"study.sqlite3").as_posix()}',load_if_exists=True,direction='maximize',sampler=optuna.samplers.TPESampler(seed=seed,n_startup_trials=8))
     if not st.trials:
@@ -248,7 +249,7 @@ def walk_forward_search(root,ticker,d,raw,days,folds,dest,seed_scales=(),trials=
     if done<trials: st.optimize(run_trial,n_trials=trials-done,callbacks=[save])
     save(st); complete=[t for t in st.trials if t.state==optuna.trial.TrialState.COMPLETE and 'reused_trial' not in t.user_attrs]
     best=max(complete,key=lambda t:t.value) if complete else None
-    write_json(run/'selection.json',dict(ticker=ticker,run_id=key,development_only=True,development_raw_hash=data.raw_fingerprint(raw),development_last_day=max(raw),selected=None if best is None or best.value<=0 else dict(trial=best.number,window=best.params['window'],horizon=best.params['horizon'],variant=best.user_attrs['best_variant'],objective=best.value),best_active=None if best is None else dict(trial=best.number,params=best.params,score=best.value),folds=folds,live_trading_approved=False))
+    write_json(run/'selection.json',dict(session_contract=data.clock.contract(),ticker=ticker,run_id=key,development_only=True,development_raw_hash=data.raw_fingerprint(raw),development_last_day=max(raw),selected=None if best is None or best.value<=0 else dict(trial=best.number,window=best.params['window'],horizon=best.params['horizon'],variant=best.user_attrs['best_variant'],objective=best.value),best_active=None if best is None else dict(trial=best.number,params=best.params,score=best.value),folds=folds,live_trading_approved=False))
     if best is not None:
         w,h=best.params['window'],best.params['horizon']; z=data.scale_data(d,raw,w,h); variant=best.user_attrs['best_variant']; selected_rows=[r for r in best.user_attrs['fold_rows'] if r['variant']==variant]
         cutoff_rows=[]
@@ -258,7 +259,7 @@ def walk_forward_search(root,ticker,d,raw,days,folds,dest,seed_scales=(),trials=
             cf,cd=ex.cutoff_forecasts(f,raw); cd.to_csv(run/f'best_fold{fi}_cutoff_diagnostics.csv',index=False)
             if not cf.empty:
                 cr,_=ex.score_policy(core,ex.prepare_with_signals(core,cf),pol,cost,fold['validation_b']); cutoff_rows.append(dict(fold=fi,**cr))
-        pd.DataFrame(cutoff_rows).to_csv(run/'cutoff_23_sensitivity.csv',index=False)
+        pd.DataFrame(cutoff_rows).to_csv(run/'exit_reconciliation.csv',index=False)
         if best.value>0:
             data.export_research_bundle(run/'candidate_bundle',ticker,dict(pair=pair,clusters=cl,feature_names=names,w=w,h=h),w,h,pol,variant,key,fold['train'][-1],dict(fold=fi,policy_selected_on=fold['validation_a'],scale_selected_on='all development B blocks',independent=False),cost)
     T=pd.read_csv(run/'trials.csv'); q=T[T.state.eq('COMPLETE') & T.reused_trial.isna()]; fig,axes=plt.subplots(1,2,figsize=(12,5)); axes[0].scatter(q.trial,q.objective,s=18); axes[0].plot(q.trial,q.objective.cummax(),color='orange'); axes[0].set(xlabel='Trial',ylabel='Robust Sortino'); axes[0].axhline(0,color='gray',lw=.8); sc=axes[1].scatter(q.window,q.horizon,c=q.objective,cmap='RdYlGn'); axes[1].set(xlabel='Window, trades',ylabel='Horizon, sec'); fig.colorbar(sc,ax=axes[1]); fig.tight_layout(); fig.savefig(run/'optimization.png',dpi=150); plt.close(fig)

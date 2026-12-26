@@ -1,5 +1,6 @@
 """JERICHON Trade Flow Mark 8. Local research only. Never sends orders."""
 
+from src.tradeflow import session_clock as clock
 import argparse
 import hashlib
 import json
@@ -13,6 +14,7 @@ from .mark8_reports import historical
 
 def config(mode, symbols, config_file, tune):
     c = load(config_file or HOME / "config.json")
+    c.update(exit_mode=clock.mode(),session_contract=clock.contract(),cutoff_msk=clock.setting(),require_resolved_A=True)
     if mode == "smoke":
         c.update(
             tickers=["SYN"],
@@ -55,6 +57,7 @@ def signature(c):
     sources.extend(
         [ROOT / "src/agents/executor/features.py", HOME.parent / "mark_6/execution_core_mark_6_4.py"]
     )
+    sources.append(Path(clock.__file__))
     h = hashlib.sha256(json.dumps(c, sort_keys=True).encode())
     for file in sources:
         h.update(file.read_bytes())

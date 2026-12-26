@@ -123,6 +123,8 @@ def choose(metrics, cfg, mode, complete):
     return res
 
 
+from src.tradeflow import session_clock as clock
+
 def run(
     mode="smoke",
     config=DEFAULT_CONFIG,
@@ -197,6 +199,7 @@ def run(
     if "volume_lots" not in d:
         warnings.append("No volume caps in source")
     manifest = dict(
+        session_contract=clock.contract() if mode == "baseline" else "external_or_synthetic",
         run_id=rid,
         mode=mode,
         grid=grid,

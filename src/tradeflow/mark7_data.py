@@ -88,6 +88,8 @@ def labels(t,p,dt,h):
     r=np.where(good,1e4*(p[safe_j]/p[safe_e]-1.),np.nan)
     return r,np.where(good,t[safe_j],NAT)
 
+from src.tradeflow import session_clock as clock
+
 def make_session(t,p,q,s):
     if len(t)<25: return pd.DataFrame()
     buckets=t//(STEP*NS); first=np.r_[True,buckets[1:]!=buckets[:-1]]; dt=t[first]
@@ -95,6 +97,7 @@ def make_session(t,p,q,s):
     z=window_features(t,p,q,s,25,ix).add_suffix('_25'); _,ep,et=entry_data(t,p,dt)
     z['ts']=pd.to_datetime(dt,unit='ns',utc=True); z['price']=p[ix]; z['entry_price']=ep; z['entry_ts']=pd.to_datetime(et,unit='ns',utc=True)
     z['session_end']=pd.to_datetime(int(t[-1]),unit='ns',utc=True); z['last_price']=p[-1]
+    clock.attach(z,t,p)
     return z
 
 def build_base(raw,ticker):
@@ -143,8 +146,9 @@ def load_raw(root,ticker,last_day=None):
 
 def load_old(root,ticker):
     """Use EXACT Mark 6.4 local checkpoint, not a reconstruction with changed splits."""
-    out=Path(root)/'research/tradeflow/mark_6/outputs/mark_6_4'/ticker
+    out=clock.out6(root,ticker)
     m=json.loads((out/'manifest.json').read_text(encoding='utf-8')); ck=out/'checkpoints'/m['run_id']
+    clock.require(m,out)
     cfg=json.loads((ck/'config.json').read_text(encoding='utf-8'))
     expected=hashlib.sha256((Path(root)/'research/tradeflow/mark_6/execution_core_mark_6_4.py').read_bytes()).hexdigest()
     if cfg.get('core')!=expected: raise RuntimeError('Historical execution core hash differs')
@@ -230,7 +234,7 @@ def predict_pair(pair,X):
     return pp,mu
 
 def forecast(d,pp,mu,w,h,run_id):
-    f=d[['ticker','day','ts','price','entry_ts','entry_price','session_end','last_price']].copy()
+    f=d[['ticker','day','ts','price','entry_ts','entry_price','session_end','last_price',*clock.COLUMNS]].copy()
     f[['p_down','p_flat','p_up']]=pp; f['mu_bps']=mu; f['h']=h; f['window']=w; f['run_id']=run_id
     return f
 
@@ -268,7 +272,7 @@ def export_research_bundle(dest,ticker,obj,w,h,policy,variant,run_id,trained_thr
     import pickle,platform,catboost,sklearn
     dest=Path(dest); dest.mkdir(parents=True,exist_ok=True)
     payload=pickle.dumps(obj,protocol=pickle.HIGHEST_PROTOCOL); model_path=dest/f'{ticker}_model.pkl'
-    meta=dict(schema_version=2,mark='7',ticker=ticker,variant=variant,run_id=run_id,window_trades=int(w),horizon_seconds=int(h),policy=policy['mode'],policy_params=policy['params'],signal_scale=float(policy['scale']),stop_bps=float(policy.get('stop_bps',0)),take_bps=float(policy.get('take_bps',0)),feature_order=obj['feature_names'],class_ids=[0,1,2],label_bps=LABEL_BPS,decision_step_seconds=STEP,max_entry_wait_seconds=MAX_ENTRY_WAIT,max_exit_wait_seconds=MAX_EXIT_WAIT,timezone='Europe/Moscow',research_roundtrip_bps=cost,required_live_cutoff='23:00',historical_cutoff='last_trade_of_calendar_day',trained_through=trained_through,selection_history=selection_history,model_file=model_path.name,model_sha256=hashlib.sha256(payload).hexdigest(),versions=dict(python=platform.python_version(),catboost=catboost.__version__,sklearn=sklearn.__version__,numpy=np.__version__,pandas=pd.__version__),live_trading_approved=False,notes='Research only. Mark 6 executor supports schema 1 only. Implement streaming parity for new features/experts, real execution and cutoff before live use.')
+    meta=dict(schema_version=2,mark='7',ticker=ticker,variant=variant,run_id=run_id,window_trades=int(w),horizon_seconds=int(h),policy=policy['mode'],policy_params=policy['params'],signal_scale=float(policy['scale']),stop_bps=float(policy.get('stop_bps',0)),take_bps=float(policy.get('take_bps',0)),feature_order=obj['feature_names'],class_ids=[0,1,2],label_bps=LABEL_BPS,decision_step_seconds=STEP,max_entry_wait_seconds=MAX_ENTRY_WAIT,max_exit_wait_seconds=MAX_EXIT_WAIT,timezone='Europe/Moscow',research_roundtrip_bps=cost,required_live_cutoff='23:00',historical_cutoff=clock.setting(),session_contract=clock.contract(),trained_through=trained_through,selection_history=selection_history,model_file=model_path.name,model_sha256=hashlib.sha256(payload).hexdigest(),versions=dict(python=platform.python_version(),catboost=catboost.__version__,sklearn=sklearn.__version__,numpy=np.__version__,pandas=pd.__version__),live_trading_approved=False,notes='Research only. Mark 6 executor supports schema 1 only. Implement streaming parity for new features/experts, real execution and cutoff before live use.')
     encoded=json.dumps(meta,ensure_ascii=False,indent=2,allow_nan=False).encode('utf-8')
     for path,b in [(model_path,payload),(dest/f'{ticker}_strategy.json',encoded)]:
         tmp=path.with_suffix(path.suffix+'.tmp'); tmp.write_bytes(b); tmp.replace(path)

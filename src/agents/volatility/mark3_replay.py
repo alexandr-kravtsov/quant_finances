@@ -25,6 +25,7 @@ def proposal(tf, w, intended, policy, cost):
 
 def prepare(df, tape, dates, policy):
     policy = policy.copy()
+    policy["_exit_times"] = {}
     if policy["mode"] == "utility":
         step = policy["params"]["step"]
         policy["_grid"] = np.arange(round(2 / step) + 1) * step - 1
@@ -37,18 +38,18 @@ def prepare(df, tape, dates, policy):
             days.append((date, [], None))
             continue
         t, p = tape[date]
-        cutoff = pd.Timestamp(date + " 23:00", tz="Europe/Moscow").value
-        end = t.searchsorted(cutoff)
-        close = (
-            (int(t[end]), p[end]) if end < len(t) and t[end] - cutoff <= 5 * N else None
-        )
+        from src.tradeflow import session_clock as clock
+        exit_plan = clock.plan(date,t,p)
+        cutoff = exit_plan.at
+        policy.setdefault("_exit_times",{})[date] = cutoff
+        close = (exit_plan.ts,exit_plan.price)
         events = []
         for r in day.to_dict("records"):
             d = r["decision_ts_ns"]
-            if d >= cutoff - 5 * N:
+            if d >= cutoff:
                 continue
             j = t.searchsorted(d, "right")
-            fill = (int(t[j]), p[j]) if j < len(t) and t[j] - d <= 5 * N else None
+            fill = (int(t[j]), p[j]) if j < len(t) and t[j] < cutoff and t[j] - d <= 5 * N else None
             events.append((r, fill))
         days.append((date, events, close))
     return days, policy
@@ -235,7 +236,7 @@ def run(ctx, cfg, cost, state=False, detail=False):
                 close,
                 "cutoff",
                 date + "_cutoff",
-                pd.Timestamp(date + " 23:00", tz="Europe/Moscow").value,
+                policy["_exit_times"][date],
             )
             intended = 0
         daily.append(

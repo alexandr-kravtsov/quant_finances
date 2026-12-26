@@ -86,6 +86,7 @@ def test_bootstrap_pareto():
 def test_real_core_parity_if_available():
     core=pytest.importorskip('research.tradeflow.mark_6.execution_core_mark_6_4')
     t=pd.date_range('2026-01-01 10:00',periods=8,freq='5s',tz='UTC'); p=np.array([100,102,101,99,103,100,104,102.]); s=np.array([.4,.8,-.4,-.9,.05,.6,-.7,.3]); f=pd.DataFrame(dict(day='2026-01-01',ts=t,entry_ts=t+pd.Timedelta(seconds=1),session_end=t[-1]+pd.Timedelta(seconds=8),entry_price=p,last_price=101.,p_up=(s+1)/2,p_down=(1-s)/2,p_flat=0.,mu_bps=s*40,h=15.,period='test'))
+    core.clock.attach(f,[core.clock.cutoff_ns('2026-01-01')]*2,[101.]*2)
     for mode in core.MODENO:
         params={'step':.25,'band':.1,'risk':.5,'edge':2.} if mode=='utility' else {}
         b=dict(core=core,ticker='TOY',cfg=dict(mode=mode,params=params,scale=1.),wait=5.,forecasts=f,dates={'test':['2026-01-01','2026-01-02']})

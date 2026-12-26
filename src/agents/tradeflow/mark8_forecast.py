@@ -134,10 +134,12 @@ def contract(v, pp, mu, meta, role):
     return v
 
 
-def read_bundle(folder):
+def read_bundle(folder, *, archive_diagnostic=False):
     """Use only the locally generated, trusted run directory."""
     folder = Path(folder)
     m = load(folder / "manifest.json")
+    if not archive_diagnostic:
+        data.clock.require(m,folder)
     if (
         m["schema_version"] != 1
         or m["feature_version"] != "mark7_flow_ewma60"
@@ -159,9 +161,9 @@ def read_bundle(folder):
     return m, b
 
 
-def score_bundle(folder, raw):
+def score_bundle(folder, raw, *, archive_diagnostic=False):
     """Batch reference for a supplied historical prefix with previous sessions. No labels needed."""
-    m, b = read_bundle(folder)
+    m, b = read_bundle(folder, archive_diagnostic=archive_diagnostic)
     d = data.build_base(raw, m["instrument"])
     pieces = []
     for day, g in d.groupby("day", sort=False):
@@ -333,6 +335,7 @@ def export_fold(
                 "H_seconds": h,
                 "policy": pol,
                 "method": method,
+                "session_contract": data.clock.contract(),
                 "ref_run": origin,
                 "feature_version": "mark7_flow_ewma60",
                 "classification": "down,flat,up",
@@ -424,13 +427,18 @@ def train(symbol, c, dest):
     folds, archive = plan(symbol, c)
     validate_splits(folds, c["development_end"])
     raw = raw_for(symbol, c)
+    data.clock.preflight(raw, [d for f in folds for key in ("validation_a","validation_b") for d in f[key]])
     fingerprint = data.raw_fingerprint(raw)
+    if archive and archive[1]["development_raw_hash"] != fingerprint:
+        raise ValueError("История Mark 7 отличается от расчёта Mark 8")
     smoke = symbol == "SYN"
     d = data.build_base(raw, symbol)
     for sp in folds:
         if len(set(d.day) & set(sp["train"])) < (4 if smoke else c["minimum_train_sessions"]):
             raise ValueError(f"{symbol}: insufficient Train coverage")
-    package = load(ROOT / f"models/mark_6/{symbol}/{symbol}_strategy.json") if not smoke else None
+    package = load(data.clock.model6(ROOT,symbol)) if not smoke and archive is None else None
+    if package and archive is None:
+        data.clock.require(package, symbol)
     pars = {"seed": c["seed"], "clf_params": data.CLF_PARAMS, "reg_params": data.REG_PARAMS}
     if smoke:
         pars.update(
@@ -456,6 +464,7 @@ def train(symbol, c, dest):
     save(
         folder / "split.json",
         {
+            "session_contract": data.clock.contract(),
             "folds": folds,
             "raw_sha256": fingerprint,
             "development_end": c["development_end"],
@@ -569,7 +578,7 @@ def train(symbol, c, dest):
     # Never promote a third scale just because another was not replayed.
     if archive and chosen != original.loc[original.eligible, "trial"].head(2).tolist():
         raise ValueError("Shortlist disagrees with all-scale development ranking")
-    study = list(dict.fromkeys(chosen[:1] + ([53, 141] if symbol == "GAZP" else [ref])))
+    study = list(dict.fromkeys(chosen[:1] + [ref] + c["target_trials"].get(symbol, [])))
     save(
         folder / "plan.json",
         {
@@ -587,6 +596,7 @@ def freeze(dest, model_root, c):
     """Last fold Train fit, A policy, no post-selection refit or warm-start from future."""
     plan = load(dest / "fit/plan.json")
     splits = load(dest / "fit/split.json")
+    data.clock.require(splits, dest)
     last = len(splits["folds"]) - 1
     model_root.mkdir(exist_ok=False, parents=True)
     records = []
@@ -617,6 +627,7 @@ def freeze(dest, model_root, c):
         "development_only": True,
         "not_before_exclusive": c["development_end"],
         "model_selection": "development B",
+        "session_contract": data.clock.contract(),
         "policy_fit": "last fold A or original reference",
         "cutoff_msk": c["cutoff_msk"],
         "no_auto_promotion": True,

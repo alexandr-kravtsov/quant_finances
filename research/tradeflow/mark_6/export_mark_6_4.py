@@ -1,6 +1,7 @@
 """Compact Mark 6.4 export: exactly two output files, no CatBoost retraining.
 Run export_bundle(globals()) after the final notebook cell. Research only.
 """
+from src.tradeflow import session_clock as clock
 from pathlib import Path
 import hashlib, json, pickle, platform
 import numpy as np
@@ -14,6 +15,7 @@ from threadpoolctl import threadpool_limits
 
 def export_bundle(ns):
     g=ns; out=Path(g['OUT']); m=json.loads((out/'manifest.json').read_text())
+    clock.require(m,out)
     assert m['run_id']==g['key'] and m['ticker']==g['TICKER']
     selected=next((x for x in m['scales'] if x['trial']==m['selected_trial']),None)
     if selected is None: raise RuntimeError('FLAT selected: no active strategy to export')
@@ -37,7 +39,7 @@ def export_bundle(ns):
     model_file=dest/f"{m['ticker']}_model.pkl"
     strategy_file=dest/f"{m['ticker']}_strategy.json"
     package=dict(classifier=clf,regressor=reg,median=med,scaler=sc,kmeans=km,dbscan=db,dbscan_nearest_core=nn,feature_order=names,k_values=list(g['K_VALUES']),db_values=list(g['DB_VALUES']),cluster_cols=list(cols))
-    meta=dict(schema_version=1,mark='6.4',legacy_mark='6.6',run_id=m['run_id'],ticker=m['ticker'],window_trades=w,horizon_seconds=h,policy=selected['mode'],policy_params=selected['params'],signal_scale=selected['scale'],feature_order=names,class_order=['down','flat','up'],class_ids=[int(x) for x in clf.classes_],label_bps=g['LABEL_BPS'],decision_step_seconds=g['STEP'],max_entry_wait_seconds=g['MAX_ENTRY_WAIT'],max_exit_wait_seconds=g['MAX_EXIT_WAIT'],research_roundtrip_bps=g['TUNE_COST'],timezone='Europe/Moscow',required_live_cutoff='23:00',historical_cutoff='last_trade_of_calendar_day',live_trading_approved=False,preprocessing=dict(base_window=25,history_days=5,ewma_halflife_seconds=60,cluster_cols=list(cols),k_values=[int(x) for x in g['K_VALUES']],db_values=[int(x) for x in g['DB_VALUES']],seed=g['SEED']),model_file=model_file.name,versions=dict(python=platform.python_version(),catboost=catboost.__version__,sklearn=sklearn.__version__,numpy=np.__version__,pandas=pd.__version__),notes='Research export only. Live agent must reproduce causal raw features, warm up with prior sessions, validate BBO/latency/fees and enforce 23:00 Moscow cutoff. No order placement.')
+    meta=dict(schema_version=1,mark='6.4',legacy_mark='6.6',run_id=m['run_id'],ticker=m['ticker'],window_trades=w,horizon_seconds=h,policy=selected['mode'],policy_params=selected['params'],signal_scale=selected['scale'],feature_order=names,class_order=['down','flat','up'],class_ids=[int(x) for x in clf.classes_],label_bps=g['LABEL_BPS'],decision_step_seconds=g['STEP'],max_entry_wait_seconds=g['MAX_ENTRY_WAIT'],max_exit_wait_seconds=g['MAX_EXIT_WAIT'],research_roundtrip_bps=g['TUNE_COST'],timezone='Europe/Moscow',required_live_cutoff='23:00',historical_cutoff=clock.setting(),session_contract=clock.contract(),live_trading_approved=False,preprocessing=dict(base_window=25,history_days=5,ewma_halflife_seconds=60,cluster_cols=list(cols),k_values=[int(x) for x in g['K_VALUES']],db_values=[int(x) for x in g['DB_VALUES']],seed=g['SEED']),model_file=model_file.name,versions=dict(python=platform.python_version(),catboost=catboost.__version__,sklearn=sklearn.__version__,numpy=np.__version__,pandas=pd.__version__),notes='Только для исторического сравнения. Предпоследняя сделка определяется задним числом. Для подачи заявок использовать нельзя.')
     # Serialize both files before publishing either. Existing legacy exports are untouched.
     payload=pickle.dumps(package,protocol=pickle.HIGHEST_PROTOCOL)
     restored=pickle.loads(payload)

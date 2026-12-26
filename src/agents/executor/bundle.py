@@ -1,4 +1,5 @@
 """Load only trusted local compact exports. Never fit a model in the terminal."""
+from src.tradeflow import session_clock as clock
 from pathlib import Path
 import hashlib, json, pickle
 import numpy as np
@@ -9,9 +10,13 @@ def discover(root):
     root=Path(root); return {p.parent.name:p for p in sorted(root.glob('*/*_strategy.json')) if p.name==p.parent.name+'_strategy.json' and (p.parent/(p.parent.name+'_model.pkl')).is_file()}
 
 class Bundle:
-    def __init__(self,path):
+    def __init__(self,path,*,offline=False):
         path=Path(path); m=json.loads(path.read_text(encoding='utf-8')); self.meta=m
-        if m['schema_version']!=1 or m['ticker']!=path.parent.name or m['decision_step_seconds']!=5 or m['timezone']!='Europe/Moscow': raise ValueError('Unsupported bundle contract')
+        clock.require(m,path)
+        if m.get('historical_cutoff') != clock.setting() or (not offline and m.get('required_live_cutoff') != clock.setting()):
+            raise ValueError('Время выхода в исследовании и исполнении не совпадает')
+        identity_ok = path.name==m['ticker']+'_strategy.json' if offline else m['ticker']==path.parent.name
+        if m['schema_version']!=1 or not identity_ok or m['decision_step_seconds']!=5 or m['timezone']!='Europe/Moscow': raise ValueError('Unsupported bundle contract')
         p=m['preprocessing']; self.w=int(m['window_trades']); self.h=float(m['horizon_seconds'])
         if p['base_window']!=25 or p['history_days']!=5 or p['ewma_halflife_seconds']!=60 or p['cluster_cols']!=CLUSTER_COLS: raise ValueError('Unsupported preprocessing')
         self.names=ORDER+CLUSTER_COLS+[f'kmeans_{k}' for k in p['k_values']]+[f'dbscan_{k}' for k in p['db_values']]

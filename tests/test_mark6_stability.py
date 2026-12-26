@@ -75,6 +75,7 @@ def test_cutoff_no_stale_or_future_close():
 
 def test_floor_parity_all_outputs():
     rows=[row(i,(i//4)*NS+i%4*120_000_000,p=100+i%17*.01,qty=1+i%5,s=1 if i%2 else -1) for i in range(1,800)]
+    rows.append(row(801,11*3600*NS))  # 23:00 MSK
     z=canonical(pd.DataFrame(rows),'floor_second');from src.agents.executor.features import reference
     hist=[reference(z)]*5;b=fake_bundle();p=evaluate(b,hist,z,False,chunk=31);q=evaluate(b,hist,z,True,chunk=37);v=comparison(p,q)
     assert v['common_decisions']>0

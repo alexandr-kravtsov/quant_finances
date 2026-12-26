@@ -226,7 +226,10 @@ def tick_excursions(b,F,E):
     for day,ep in E.groupby('day'):
         t,p,_,_=raw_day(b,day); f=F[F.day.eq(day)].sort_values('replay_row')
         times=pd.to_datetime(f.ts,utc=True).to_numpy(dtype='datetime64[ns]').astype('int64')
-        ix=np.searchsorted(t,times,side='left'); ix=np.where(f.action.eq('day_end'),len(t)-1,ix)
+        ix=np.searchsorted(t,times,side='left')
+        from src.tradeflow import session_clock as clock
+        ix=np.where(f.action.eq('day_end'),clock.plan(day,t,p).index,ix)
+        np.testing.assert_array_equal(t[ix],times)
         np.testing.assert_allclose(p[ix],f.price,rtol=1e-7,atol=1e-7)
         f=f.assign(tick_i=ix)
         for k,r in ep.iterrows():

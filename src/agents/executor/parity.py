@@ -21,9 +21,11 @@ def canonical(x,mode):
     return merge([z])
 
 
+from src.tradeflow import session_clock as clock
 def evaluate(b,history,z,sealed=False,chunk=4096):
     if len(z)==0 or z.day.nunique()!=1:raise ValueError('One nonempty calendar day required')
-    s=Strategy(b,history,1e6,capture=True)
+    day=z.day.iloc[0]
+    s=Strategy(b,history,1e6,capture=True,offline_plans={day:clock.plan(day,z.t.to_numpy(),z.price.to_numpy())})
     if sealed:
         last=z.t.iloc[-1];done=z[z.t<last]
         # Batches may contain many groups; never split a timestamp group.
@@ -33,8 +35,8 @@ def evaluate(b,history,z,sealed=False,chunk=4096):
             if end<len(done):end=int(np.searchsorted(done.t.to_numpy(),done.t.iloc[end-1],side='right'))
             s.push_complete(done.iloc[start:end],True,-1);start=end
         if s.day is None:s.new_day(z.day.iloc[0])
-        # Offline-only historical final timestamp rule, same as finish_replay.
-        s._consume(z[z.t==last],True,-1,allow_entry=False)
+        # The clock alone determines eligibility, including the final timestamp.
+        s._consume(z[z.t==last],True,-1)
     else:
         for start in range(0,len(z),chunk):s.push(z.iloc[start:start+chunk],True,-1)
     s.finish_replay()
@@ -73,7 +75,7 @@ def local(root,ticker,day):
 
 def run(root,ticker,day,alor_path,out):
     root=Path(root);out=Path(out);out.mkdir(parents=True,exist_ok=True)
-    b=Bundle(root/'models/mark_6'/ticker/f'{ticker}_strategy.json')
+    b=Bundle(clock.model6(root,ticker),offline=True)
     hist=[];dates=[]
     for p in sorted((root/'data/realtime'/ticker).glob('*/trades.parquet'),reverse=True):
         d=p.parent.name

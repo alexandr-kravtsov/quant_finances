@@ -124,7 +124,8 @@ def test_full_contract(tmp_path):
         trained_through=max(c["train"]),
     )
     j = tmp_path / "input.json"
-    save(j, dict(instrument=ticker, tape=files, folds=[c], development_end=max(tape)))
+    from src.tradeflow import session_clock as clock
+    save(j, dict(session_contract=clock.contract(),instrument=ticker, tape=files, folds=[c], development_end=max(tape)))
     cfg = read(DIR / "config.json") | dict(
         input=str(j), iterations=5, quantiles=[0, 0.5]
     )

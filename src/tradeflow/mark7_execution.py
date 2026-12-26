@@ -2,6 +2,7 @@
 Optional research SL/TP: barrier observed at decision timestamp, then next trade.
 No intrabar stop guarantee, no live trading. All prices are tape proxies.
 """
+from src.tradeflow import session_clock as clock
 import numpy as np
 import pandas as pd
 from numba import njit
@@ -197,9 +198,7 @@ def replay_engine(ts,et,px,last,sig,mu,starts,h,mode,scale,threshold,step,band,e
 
 def prepare_with_signals(core,f,wait=5.):
     arr,diag=core.prepare(f,max_wait=wait)
-    q=f.sort_values(['day','ts']).copy(); delay=(q.entry_ts-q.ts).dt.total_seconds()
-    valid=(delay>0)&(delay<=wait)&q.entry_ts.lt(q.session_end)&np.isfinite(q.entry_price)&q.entry_price.gt(0)&np.isfinite(q.last_price)&q.last_price.gt(0)
-    q=q.loc[valid].sort_values(['day','entry_ts','ts']).drop_duplicates(['day','entry_ts'],keep='last').reset_index(drop=True)
+    q=clock.executable(f,wait)
     assert len(q)==len(arr[0]); assert np.isfinite(q.price).all() and q.price.gt(0).all()
     for a,b in zip(arr[6][:-1],arr[6][1:]):
         if b-a>1: assert (q.ts.iloc[a+1:b].to_numpy()>=q.entry_ts.iloc[a:b-1].to_numpy()).all()
@@ -232,6 +231,9 @@ def ledger(core,f,mode,params,scale,cost,wait,dates,stop_bps=0.,take_bps=0.):
     if len(xx): np.testing.assert_allclose(xx.equity.iloc[-1],1e6*(1+r['total_return']),atol=.01)
     if len(ff):
         assert (ff.groupby('day').qty_after.last()==0).all()
+        daily=q.drop_duplicates('day').set_index('day')
+        for field in clock.COLUMNS:
+            ff[field]=ff.day.map(daily[field])
         ff['exposure_after']=ff.qty_after*ff.price/ff.equity; ff['at_or_after_23']=ff.ts.dt.tz_convert('Europe/Moscow').dt.hour>=23
     if len(ee):
         ee['duration_sec']=(ee.exit_ts-ee.entry_ts).dt.total_seconds(); ee['return_pct']=100*ee.net/ee.initial_equity; ee['side']=ee.side.map({1:'long',-1:'short'})
@@ -272,16 +274,13 @@ def score_policy(core,prep,policy,cost,dates,keep_daily=False):
     return evaluate(core,prep,policy['mode'],policy['params'],policy['scale'],cost,dates,policy.get('stop_bps',0.),policy.get('take_bps',0.),keep_daily)
 
 def cutoff_forecasts(f,raw):
-    """Separate 23:00 MSK sensitivity; no order at/after cutoff except liquidation.
-    Exit proxy: first observed trade at/after 23:00 if it exists; else last pre-cutoff trade
-    (optimistic proxy, flag as such). Does not claim actual market fill at 23:00.
-    """
+    """Independent verification of the same closing tape, never a pre-cutoff fallback."""
     blocks=[]; diagnostics=[]
+    clock.preflight(raw, f.day.unique())
     for day,g in f.groupby('day',sort=False):
-        t,p,*_=raw[day]; c=(pd.Timestamp(day,tz='Europe/Moscow')+pd.Timedelta(hours=23)).tz_convert('UTC').value
-        j=np.searchsorted(t,c,'left'); fallback=j==len(t); i=len(t)-1 if fallback else j
-        if i<0: continue
-        z=g.copy(); end=pd.to_datetime(int(t[i]),unit='ns',utc=True); cut=pd.to_datetime(c,unit='ns',utc=True)
-        z=z[z.ts.lt(cut)&z.entry_ts.lt(cut)&z.entry_ts.lt(end)].copy(); z['session_end']=end; z['last_price']=float(p[i])
-        blocks.append(z); diagnostics.append(dict(day=day,close_ts=end,delay_sec=(int(t[i])-c)/NS,last_before_proxy=fallback))
+        t,p,*_=raw[day]
+        z=clock.attach(g.copy(),t,p,day)
+        end=z.eod_ts.iloc[0]
+        diagnostics.append(dict(day=day,close_ts=end,delay_sec=(end-z.eod_at.iloc[0]).total_seconds(),last_before_proxy=False,exit_rule=z.eod_rule.iloc[0],exit_index=int(z.eod_index.iloc[0])))
+        blocks.append(z[z.ts.lt(z.eod_at)&z.entry_ts.lt(z.eod_at)].copy())
     return pd.concat(blocks,ignore_index=True) if blocks else f.iloc[:0].copy(),pd.DataFrame(diagnostics)

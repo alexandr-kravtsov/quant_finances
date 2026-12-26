@@ -1,5 +1,7 @@
 """Strict v1 tape reader and two reproducible development fixtures."""
 
+import json
+from src.tradeflow import session_clock as clock
 import hashlib
 from pathlib import Path
 from itertools import groupby
@@ -77,12 +79,31 @@ def baseline(root, cfg):
     hashes = {}
     dates = {}
     for s in cfg["instruments"]:
-        p = Path(f"research/tradeflow/mark_6/outputs/mark_6_4/{s}/audit/test_fills.csv")
-        if s == "VTBR" and not (root / p).exists():
-            p = Path(cfg["baseline_vtbr"])
+        p = clock.out6(Path("."),s)/"audit/test_fills.csv"
         if not (root / p).exists():
             raise FileNotFoundError(f"Missing baseline fills: {p}")
+        # No fallback to old Volatility ledgers. Every ticker must supply its own proof.
+        proof_file = p.with_name("test_proof.json")
+        manifest = p.parent.parent / "manifest.json"
+        meta = json.loads((root / manifest).read_text(encoding="utf-8"))
+        clock.require(meta, manifest)
+        proof = json.loads((root / proof_file).read_text(encoding="utf-8"))
+        clock.require(proof, proof_file)
+        if (proof["ticker"] != s or proof["period"] != "test" or proof["cost"] != 6
+                or proof["run_id"] != meta["run_id"] or meta["selected_trial"] is None
+                or proof["selected_trial"] != meta["selected_trial"]
+                or proof["sha256"] != digest(root / p)):
+            raise ValueError(f"{s} — неверный источник исполнений")
+        for f in (manifest, proof_file):
+            hashes[f.as_posix()] = digest(root / f)
         d = pd.read_csv(root / p)
+        if d.empty:
+            raise ValueError(f"{s} — пустой журнал")
+        if meta.get("ticker") != s:
+            raise ValueError("Неверный тикер в manifest")
+        d["ts"] = pd.to_datetime(d.ts, utc=True, format="mixed")
+        if not d.ts.is_monotonic_increasing:
+            raise ValueError(f"{s} — нарушен порядок исполнений")
         hashes[p.as_posix()] = digest(root / p)
         dates[s] = set(d.day)
         for day, part in d.groupby("day"):
@@ -105,6 +126,13 @@ def baseline(root, cfg):
                     else "OPEN_SHORT"
                 )
                 ts = int(pd.Timestamp(row.ts).value)
+                cutoff, actual, price, rule = proof["exits"][str(day)]
+                at = pd.Timestamp(cutoff).value
+                if row.reason == "day_end":
+                    if not (at <= ts == pd.Timestamp(actual).value and q == 0 and np.isclose(price,row.price,rtol=1e-10)):
+                        raise clock.MissingClose(f"{s} {day} — недопустимое закрытие")
+                elif ts >= at:
+                    raise clock.MissingClose(f"{s} {day} — сделка после отсечки")
                 records.append(
                     dict(
                         event_id=f"{s}-{ts}-0",

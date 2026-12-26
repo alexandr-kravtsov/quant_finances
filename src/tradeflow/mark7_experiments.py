@@ -15,8 +15,9 @@ from .mark7_selection import write_json, ledger_files, robust_fold_score, select
 VARIANTS=['A_original','B_no_regime','C_improved_global','D_hard_no_fallback','E_hard_fallback','F_soft_mixture']
 
 def read_strategy(root,ticker):
-    p=Path(root)/'models/mark_6'/ticker/f'{ticker}_strategy.json'
+    p=data.clock.model6(root,ticker)
     m=json.loads(p.read_text(encoding='utf-8')); assert m['ticker']==ticker and m['mark']=='6.4' and m['class_ids']==[0,1,2]
+    data.clock.require(m,p)
     policy=dict(mode=m['policy'],params=m['policy_params'],scale=float(m['signal_scale']),stop_bps=0.,take_bps=0.)
     return m,policy,p
 
@@ -31,13 +32,13 @@ def load_trusted_bundle(meta,path):
     return obj
 
 def original_periods(root,ticker,d):
-    cov=pd.read_csv(Path(root)/'research/tradeflow/mark_6/outputs/mark_6_4'/ticker/'coverage.csv'); period=np.full(len(d),'new_development',object)
+    cov=pd.read_csv(data.clock.out6(root,ticker)/'coverage.csv'); period=np.full(len(d),'new_development',object)
     for r in cov.itertuples(): period[d.day.between(r.start,r.end).to_numpy()]='research_history' if r.period=='test' else r.period
     return period,cov
 
 def baseline_replay(root,ticker,d,raw,dest):
     """Original frozen export, ONLY original observed dates, never called independent Test."""
-    dest=Path(dest); m,policy,path=read_strategy(root,ticker); out=Path(root)/'research/tradeflow/mark_6/outputs/mark_6_4'/ticker; core=data.load_core(root)
+    dest=Path(dest); m,policy,path=read_strategy(root,ticker); out=data.clock.out6(root,ticker); core=data.load_core(root)
     periods,cov=original_periods(root,ticker,d); take=periods!='new_development'; dd=d.loc[take].copy(); dd['period']=periods[take]
     if not len(dd): raise RuntimeError('No original period available')
     w,h=m['window_trades'],m['horizon_seconds']; p=out/'local_forecasts.parquet'; compare=None
@@ -182,7 +183,7 @@ def conditional_experiment(root,ticker,d,raw,folds,dest,threads=4,seed=13,ks=(3,
                     r,dr=ex.score_policy(core,pr,pol,cost,fold[period],keep_daily=True); pm=data.prediction_metrics(z.r.to_numpy()[mask],probs,means,b['prior'])
                     rows.append(dict(fold=fi,variant=variant,phase=phase,period=period,w=w,h=h,start=fold[period][0],end=fold[period][-1],policy=json.dumps(pol),**pm,**r))
                     if dr is not None: daily.append(dr.assign(fold=fi,variant=variant,phase=phase,period=period))
-                # Separate 23:00 MSK sensitivity; not used in primary selection.
+                # Repeat exit resolution from the underlying tape for reconciliation.
                 cf,cd=ex.cutoff_forecasts(bf,raw)
                 if not cf.empty:
                     cr,_=ex.score_policy(core,ex.prepare_with_signals(core,cf),pol,cost,fold['validation_b']); cutoff_rows.append(dict(fold=fi,variant=variant,phase=phase,**cr))
@@ -202,14 +203,14 @@ def conditional_experiment(root,ticker,d,raw,folds,dest,threads=4,seed=13,ks=(3,
                     mask=hs==k; truth=z.r.to_numpy()[B][mask]; probs,means=bp[variant]; pm=data.prediction_metrics(truth,probs[mask],means[mask],b['prior']); states.append(dict(fold=fi,variant=variant,state=int(k),events=int(mask.sum()),**pm))
         # Save one fitted bundle per fold for reproducibility, no repeated training to inspect.
         bundlepath=dest/f'fold{fi}_family.pkl'; bundlepath.write_bytes(pickle.dumps(b,protocol=pickle.HIGHEST_PROTOCOL))
-    M=pd.DataFrame(rows); M.to_csv(dest/'conditional_metrics.csv',index=False); pd.concat(daily,ignore_index=True).to_csv(dest/'conditional_daily.csv',index=False); pd.DataFrame(states).to_csv(dest/'per_regime_prediction.csv',index=False); pd.DataFrame(economic_states).to_csv(dest/'per_regime_episodes.csv',index=False); write_json(dest/'expert_coverage.json',counts); pd.DataFrame(cutoff_rows).to_csv(dest/'cutoff_23_sensitivity.csv',index=False)
+    M=pd.DataFrame(rows); M.to_csv(dest/'conditional_metrics.csv',index=False); pd.concat(daily,ignore_index=True).to_csv(dest/'conditional_daily.csv',index=False); pd.DataFrame(states).to_csv(dest/'per_regime_prediction.csv',index=False); pd.DataFrame(economic_states).to_csv(dest/'per_regime_episodes.csv',index=False); write_json(dest/'expert_coverage.json',counts); pd.DataFrame(cutoff_rows).to_csv(dest/'exit_reconciliation.csv',index=False)
     S=[]
     for (v,phase),g in M[M.period.eq('validation_b')].groupby(['variant','phase']):
         rr=g.to_dict('records'); score=robust_fold_score(rr,min_fills,min_days); S.append(dict(variant=v,phase=phase,robust_score=score,median_return=g.total_return.median(),worst_return=g.total_return.min(),positive_folds=int((g.total_return>0).sum()),folds=len(g),mean_logloss=g.logloss.mean(),mean_mae=g.mae.mean()))
     S=pd.DataFrame(S).sort_values('robust_score',ascending=False); S.to_csv(dest/'comparison.csv',index=False); valid=S[S.robust_score.notna()&S.robust_score.gt(0)]; winner=None if valid.empty else valid.iloc[0].to_dict()
     # Stage-one primary: only compare FROZEN policy variants; retune diagnostic if enabled.
     primary=valid[valid.phase.eq('frozen')]; winner=None if primary.empty else primary.iloc[0].to_dict()
-    write_json(dest/'selection.json',dict(ticker=ticker,mark='7',w=w,h=h,policy=policy,winner=winner,development_only=True,development_raw_hash=data.raw_fingerprint(raw),development_last_day=max(raw),folds=folds,live_trading_approved=False))
+    write_json(dest/'selection.json',dict(session_contract=data.clock.contract(),ticker=ticker,mark='7',w=w,h=h,policy=policy,winner=winner,development_only=True,development_raw_hash=data.raw_fingerprint(raw),development_last_day=max(raw),folds=folds,live_trading_approved=False))
     if winner is not None:
         v=winner['variant']; needed=[v] if v in VARIANTS[:3] else ['C_improved_global']; compact=dict(clusters=b['clusters'],regime_model=b['regime_model'],pairs={k:b['pairs'][k] for k in needed},experts=b['experts'] if v in VARIANTS[3:] else {},feature_names=b['feature_names'],w=w,h=h)
         data.export_research_bundle(dest/'candidate_bundle',ticker,compact,w,h,policy,v,'conditional_last_fold',folds[-1]['train'][-1],dict(fold=len(folds)-1,model_selection='all development B blocks',independent=False),cost)
@@ -220,9 +221,12 @@ def final_holdout(root,ticker,development_end,holdout_start,holdout_end,last_see
     """One locked holdout per ticker, explicit fresh-history attestation. Not run by default.
     No search or selection based on holdout. Any execution assumption change is a new research project.
     """
+    if data.clock.mode() in data.clock.MODES:
+        raise RuntimeError('Выход по предпоследней сделке известен задним числом. Независимый финальный тест отключён.')
     if not attested: raise RuntimeError('Explicitly attest no holdout date has been inspected or used for any selection')
     if not (last_seen_date<holdout_start and development_end<holdout_start<=holdout_end): raise ValueError('Holdout must start after ALL viewed dates and development end')
     selection_path=Path(selection_path); selection=json.loads(selection_path.read_text(encoding='utf-8')); assert selection['ticker']==ticker and selection['development_only']
+    data.clock.require(selection,selection_path)
     if kind=='regime':
         winner=selection['winner']
         if winner is None: raise RuntimeError('FLAT preferred; no active candidate to confirm')
@@ -234,7 +238,7 @@ def final_holdout(root,ticker,development_end,holdout_start,holdout_end,last_see
     else: raise ValueError('kind must be robust or regime')
     dest=Path(root)/'research/tradeflow/mark_7/outputs'/ticker/'final_holdout'; dest.mkdir(parents=True,exist_ok=True)
     if (dest/'completed.json').exists(): raise RuntimeError('Final holdout already scored; do not choose a new winner on it')
-    lock=dict(ticker=ticker,selection_sha256=hashlib.sha256(selection_path.read_bytes()).hexdigest(),kind=kind,variant=variant,w=w,h=h,development_end=development_end,holdout_start=holdout_start,holdout_end=holdout_end,last_seen_date=last_seen_date,seed=seed,threads=threads,policy_days=policy_days,policy_trials=policy_trials,min_fills=min_fills,min_days=min_days,ks=list(ks),hmm_rows=hmm_rows,hmm_iters=hmm_iters,min_expert=min_expert,min_class=min_class,cost=cost,cutoff_23=cutoff_23,attested=True,live_trading_approved=False)
+    lock=dict(session_contract=data.clock.contract(),ticker=ticker,selection_sha256=hashlib.sha256(selection_path.read_bytes()).hexdigest(),kind=kind,variant=variant,w=w,h=h,development_end=development_end,holdout_start=holdout_start,holdout_end=holdout_end,last_seen_date=last_seen_date,seed=seed,threads=threads,policy_days=policy_days,policy_trials=policy_trials,min_fills=min_fills,min_days=min_days,ks=list(ks),hmm_rows=hmm_rows,hmm_iters=hmm_iters,min_expert=min_expert,min_class=min_class,cost=cost,cutoff_23=cutoff_23,attested=True,live_trading_approved=False)
     # Lock exact candidate and execution assumptions BEFORE loading holdout data.
     lp=dest/'lock.json'
     if lp.exists():
@@ -259,7 +263,7 @@ def final_holdout(root,ticker,development_end,holdout_start,holdout_end,last_see
     else: payload_obj=bundle
     payload=pickle.dumps(payload_obj,protocol=pickle.HIGHEST_PROTOCOL); model_path=export/f'{ticker}_model.pkl'; model_path.write_bytes(payload)
     import catboost,sklearn
-    write_json(export/f'{ticker}_strategy.json',dict(schema_version=2,mark='7',ticker=ticker,kind=kind,variant=variant,window_trades=w,horizon_seconds=h,policy=policy['mode'],policy_params=policy['params'],signal_scale=policy['scale'],stop_bps=policy['stop_bps'],take_bps=policy['take_bps'],feature_order=payload_obj['feature_names'],class_ids=[0,1,2],label_bps=data.LABEL_BPS,decision_step_seconds=data.STEP,max_entry_wait_seconds=data.MAX_ENTRY_WAIT,max_exit_wait_seconds=data.MAX_EXIT_WAIT,timezone='Europe/Moscow',research_roundtrip_bps=cost,required_live_cutoff='23:00',historical_cutoff='23:00 proxy' if cutoff_23 else 'last_trade_of_calendar_day',model_file=model_path.name,model_sha256=hashlib.sha256(payload).hexdigest(),versions=dict(python=platform.python_version(),catboost=catboost.__version__,sklearn=sklearn.__version__,numpy=np.__version__,pandas=pd.__version__),live_trading_approved=False,notes='Research only; schema 2 not supported by Mark 6 live executor. Streaming parity, true execution/fees/cutoff required.'))
+    write_json(export/f'{ticker}_strategy.json',dict(schema_version=2,mark='7',ticker=ticker,kind=kind,variant=variant,window_trades=w,horizon_seconds=h,policy=policy['mode'],policy_params=policy['params'],signal_scale=policy['scale'],stop_bps=policy['stop_bps'],take_bps=policy['take_bps'],feature_order=payload_obj['feature_names'],class_ids=[0,1,2],label_bps=data.LABEL_BPS,decision_step_seconds=data.STEP,max_entry_wait_seconds=data.MAX_ENTRY_WAIT,max_exit_wait_seconds=data.MAX_EXIT_WAIT,timezone='Europe/Moscow',research_roundtrip_bps=cost,required_live_cutoff='23:00',historical_cutoff=data.clock.setting(),session_contract=data.clock.contract(),model_file=model_path.name,model_sha256=hashlib.sha256(payload).hexdigest(),versions=dict(python=platform.python_version(),catboost=catboost.__version__,sklearn=sklearn.__version__,numpy=np.__version__,pandas=pd.__version__),live_trading_approved=False,notes='Research only; schema 2 not supported by Mark 6 live executor. Streaming parity, true execution/fees/cutoff required.'))
     # Now open new history; fit objects above do not change.
     allraw=data.load_raw(root,ticker,last_day=holdout_end); dd=data.build_base(allraw,ticker); hold=[x for x in sorted(allraw) if holdout_start<=x<=holdout_end]
     if len(hold)<5: raise RuntimeError('Less than five observed holdout days: collect more before scoring')

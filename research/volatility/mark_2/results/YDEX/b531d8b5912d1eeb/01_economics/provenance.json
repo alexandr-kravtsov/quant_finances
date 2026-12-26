@@ -1,9 +1,0 @@
-{
-  "run_id": "b531d8b5912d1eeb",
-  "ticker": "YDEX",
-  "forecast_sha256": "25cdc3c000205c11d806be41049fdcc3e3b23f821dc2415e1265c07da4affe55",
-  "core_sha256": "2c736a147b0e684064d63712ffabfa5a8485ee980bdd3e2b18817b7135190b67",
-  "h": 1115,
-  "window": 1625,
-  "policy": "reverse"
-}

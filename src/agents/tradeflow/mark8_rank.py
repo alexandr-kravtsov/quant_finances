@@ -120,11 +120,14 @@ def rank(f, c, ref):
     return t
 
 
+from src.tradeflow import session_clock as clock
+
 def source(symbol, c):
-    parent = WF / symbol / "01_walkforward"
+    parent = clock.scope(WF) / symbol / "01_walkforward"
     if symbol in c["wf_runs"]:
         return parent / c["wf_runs"][symbol]
-    runs = [p.parent for p in parent.glob("*/folds.csv")]
+    runs = [p.parent for p in parent.glob("*/folds.csv") if (p.parent / "selection.json").exists()
+            and load(p.parent / "selection.json").get("session_contract") == clock.contract()]
     if len(runs) > 1:
         raise ValueError("Specify wf_runs for " + symbol)
     return runs[0] if runs else None
@@ -135,6 +138,9 @@ def published(symbol, c):
     if p is None or not (p / "folds.csv").exists():
         return None
     info = load(p / "selection.json")
+    clock.require(info, p)
+    if not info.get("best_active"):
+        raise ValueError(f"{symbol} — Mark 7 не нашёл допустимых активных вариантов")
     if (
         info["ticker"] != symbol
         or not info["development_only"]
@@ -158,34 +164,17 @@ def published(symbol, c):
             for k, tag in [("train", "train"), ("validation_a", "a"), ("validation_b", "b")]:
                 if (getattr(r, tag + "_start"), getattr(r, tag + "_end")) != (sp[k][0], sp[k][-1]):
                     raise ValueError("Inconsistent WF dates")
-    if symbol == "GAZP":
-        # The primary candidate must use the unprotected version.
-        z = f[f.trial == 53].sort_values("fold")
-        if list(z.variant) != ["base"] * 3 or not (z.window.eq(1245) & z.horizon.eq(595)).all():
-            raise ValueError("Unexpected trial 53")
-        for r, (mode, th, scale) in zip(
-            z.itertuples(),
-            [
-                ("close_only", 1.94614254, 0.18018491),
-                ("close_only", 1.80315692, 0.16434583),
-                ("reverse", 1.80315692, 0.13983434),
-            ],
-        ):
-            pol = json.loads(r.policy)
-            if (
-                pol["mode"] != mode
-                or pol["stop_bps"]
-                or pol["take_bps"]
-                or not np.allclose([pol["params"]["threshold"], pol["scale"]], [th, scale], atol=1e-7)
-            ):
-                raise ValueError("Wrong fold policy")
     return p, info, f
 
 
 def legacy(symbol, c):
-    folder = OLD / symbol
-    meta = load(ROOT / f"models/mark_6/{symbol}/{symbol}_strategy.json")
+    folder = clock.out6(ROOT,symbol)
+    meta = load(clock.model6(ROOT,symbol))
     m = load(folder / "manifest.json")
+    clock.require(m, folder)
+    clock.require(meta, symbol)
+    if m["run_id"] != meta["run_id"] or m["selected_trial"] is None:
+        raise ValueError("Пакет Mark 6 не соответствует актуальному отбору")
     t = (
         pd.read_csv(folder / "scale_trials.csv")
         .query("state=='COMPLETE' and reused_trial.isna()")
@@ -228,11 +217,11 @@ def output(t, d, scope):
         a.set_axisbelow(True)
         a.scatter(t.window, t.horizon, c=t.fraction, cmap=palette, vmin=0, vmax=1, s=32)
         a.set(xlabel="W / trades", ylabel="H / seconds")
-    focus = t[t.fraction.eq(1) | t.trial.isin(ids + [141])]
+    focus = t[t.fraction.eq(1) | t.trial.isin(ids)]
     if focus.empty:
         focus = t.head(4)
     for r in focus.itertuples():
-        off = {53: (-20, 32), 86: (18, -27), 85: (-42, -8)}.get(r.trial, (7, 9))
+        off = (7, 9)
         ax2.annotate(
             str(r.trial),
             (r.window, r.horizon),

@@ -123,7 +123,7 @@ def mini():
                 "peer_sign": 1,
             }
         )
-    return day, raw, pd.DataFrame(rows), load(HOME / "config.json")
+    return day, raw, pd.DataFrame(rows), dict(load(HOME / "config.json"), exit_mode="observed23")
 
 
 def test_same_event_gate_and_ns_precision():
@@ -161,7 +161,7 @@ def test_missing_cutoff_never_fabricates_exit():
     day, raw, f, c = mini()
     raw[day] = tuple(a[:-1] for a in raw[day])
     r = run(sessions(f, raw, [day, "2026-01-06"], c), c, {}, "unchanged", 6.0, 1)
-    assert r.metrics["unresolved_days"] == 1 and r.metrics["missing_days"] == 1
+    assert r.metrics["unresolved_days"] == 2 and r.metrics["missing_days"] == 1
     assert not r.episodes.closed.iloc[-1] and "cutoff" not in set(r.fills.reason)
     assert len(r.days) == 2 and r.days.daily_return.iloc[-1] == 0
 
@@ -227,16 +227,18 @@ def test_rank_and_flat():
         rank(pd.DataFrame(rows[:-1]), c, 0)
 
 
-def test_published_53_when_available():
+def test_stale_published_selection_is_ineligible(tmp_path, monkeypatch):
+    from src.agents.tradeflow import mark8_rank as ranking
+    from src.tradeflow import session_clock as clock
+    p = clock.scope(tmp_path) / "GAZP/01_walkforward/old"
+    p.mkdir(parents=True)
+    (p / "folds.csv").touch()
+    (p / "selection.json").write_text('{"selected": {"trial": 53}}')
+    monkeypatch.setattr(ranking, "WF", tmp_path)
     c = load(HOME / "config.json")
-    src = published("GAZP", c)
-    if src is None:
-        pytest.skip("No Mark 7 tables")
-    t = rank(src[2], c, 141)
-    assert len(t) == 111 and t.fraction.eq(1).sum() == 7
-    a = t.iloc[0]
-    assert a.trial == 53 and a.episodes == 72 and a.old_rank == 4 and a.all_green_neighbors == 3
-    assert a.compound == pytest.approx(0.27289253, abs=1e-6)
+    assert published("GAZP", c) is None
+    with pytest.raises(clock.MissingClose):
+        published("GAZP", dict(c, wf_runs={"GAZP": "old"}))
 
 
 def test_disjoint_folds():
@@ -396,7 +398,7 @@ def test_published_cutoff_diagnostics_if_available(tmp_path):
     from src.agents.tradeflow.mark8_reports import observed_141
 
     c = load(HOME / "config.json")
-    p = HOME.parent / "mark_7/outputs/GAZP/01_walkforward" / c["wf_runs"]["GAZP"]
+    p = HOME.parent / "mark_7/outputs/GAZP/01_walkforward" / "d8095b4c12a81ecf"
     if not (p / "best_fold0_cutoff_diagnostics.csv").exists():
         pytest.skip("No legacy cutoff diagnostics")
     observed_141(p, tmp_path, c)

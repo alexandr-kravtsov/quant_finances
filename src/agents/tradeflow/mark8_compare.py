@@ -28,6 +28,7 @@ def paired_score(result, base, c):
         and a["episodes"] >= max(c["min_episodes"], c["min_retention"] * base.metrics["episodes"])
         and abs(a["drawdown"]) <= c["max_dd"]
         and not a["missing_days"]
+        and a.get("eligible_for_selection", True) and base.metrics.get("eligible_for_selection", True)
         and (
             not c.get("require_resolved_A")
             or not (a.get("unresolved_days", 0) or base.metrics.get("unresolved_days", 0))
@@ -227,7 +228,9 @@ def compare(symbol, c, dest, stage, *, joint=None):
         raise ValueError(stage)
     plan = load(dest / "fit/plan.json")
     sp = load(dest / "fit/split.json")
+    data.clock.require(sp, dest)
     raw = raw_for(symbol, c)
+    data.clock.preflight(raw, [d for f in sp["folds"] for key in ("validation_a","validation_b") for d in f[key]])
     if data.raw_fingerprint(raw) != sp["raw_sha256"]:
         raise ValueError("Tape changed during study")
     lot = c["lot_sizes"][symbol]
@@ -284,7 +287,7 @@ def compare(symbol, c, dest, stage, *, joint=None):
                 if (
                     peer_id is not None
                     and peer_id != trial
-                    and (symbol == "SYN" or (trial == 53 and pol["mode"] in ("reverse", "close_only")))
+                    and (symbol == "SYN" or (pol["mode"] in ("reverse", "close_only")))
                 ):
                     possible = dest / f"fit/trial_{peer_id}/fold_{i}"
                     if (possible / "manifest.json").exists():
@@ -471,7 +474,8 @@ def compare(symbol, c, dest, stage, *, joint=None):
             "timing": "next strictly later tick within 5s",
             "costs": c["costs"],
             "cutoff": c["cutoff_msk"],
-            "cutoff_missing": "unresolved economic mark, no fill; independent session reset",
+            "session_contract": data.clock.contract(),
+            "cutoff_missing": "exit plan required, at21 uses penultimate on short tapes",
             "locked_on_A": lock,
             "synthetic": symbol == "SYN",
         },

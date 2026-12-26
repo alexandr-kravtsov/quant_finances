@@ -192,11 +192,12 @@ def observed_141(p, folder, c):
 
 def historical(symbol, c, d):
     d.mkdir(parents=True, exist_ok=True)
-    meta = ROOT / f"models/mark_6/{symbol}/{symbol}_strategy.json"
-    if (OLD / symbol / "scale_trials.csv").exists() and meta.exists():
+    from src.tradeflow import session_clock as clock
+    old = clock.out6(ROOT,symbol)
+    if (old / "scale_trials.csv").exists() and (old / "manifest.json").exists() and load(old / "manifest.json").get("selected_trial") is not None:
         short = legacy(symbol, c)
         short.to_csv(d / "legacy_shortlist.csv", index=False)
-        history = OLD / symbol / "metrics.csv"
+        history = old / "metrics.csv"
         if history.exists():
             z = pd.read_csv(history)
             z = z[(z.configuration == "best") & z.cost.isin(c["costs"])]
@@ -294,7 +295,7 @@ def historical(symbol, c, d):
         limits = [min(x.min(), y.min()) - 3, max(x.max(), y.max()) + 3]
         ax.plot(limits, limits, ls="--", color="grey", lw=0.8)
         ax.scatter(x, y, c=np.where(delta > 1e-10, GREEN, np.where(delta < -1e-10, RED, BLUE)), s=21)
-        for i in [53, 123, 141]:
+        for i in [ref]:
             if i in x.index:
                 ax.annotate(str(i), (x[i], y[i]), xytext=(-10, 8), textcoords="offset points")
         ax.set(
@@ -305,8 +306,6 @@ def historical(symbol, c, d):
             title=symbol + " / same W,H • paired development returns",
         )
         figure(fig, d / "paired_barriers.png")
-    if symbol == "GAZP" and (info.get("selected") or {}).get("trial") == 141:
-        observed_141(p, d / "control_141", c)
     # Sensitivity to dropping a development block. The published shortlist already saw B.
     if f.fold.nunique() >= 3:
         drops = []

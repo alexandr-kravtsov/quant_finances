@@ -2,6 +2,7 @@
 Default: compare recorded forecast events with the original research core.
 --recompute additionally reproduces the logged events from raw batches + frozen export.
 """
+from src.tradeflow import session_clock as clock
 from collections import Counter
 from pathlib import Path
 import argparse
@@ -58,20 +59,33 @@ def compare_raw(root,start,decisions,batches):
     return i
 
 
-def core_counts(root,start,decisions,last):
-    """Use original research engine, including a hypothetical last-tick close.
-    Compare the observed post-arm interval, not a full historical day.
-    """
+def core_counts(root,start,decisions,last,batches):
+    # Independent reference, never replace a missing close with a last mark.
+    if start['model'].get('session_contract')!=clock.contract():
+        return dict(status='LEGACY_CONTRACT',total_return=None)
     if not decisions:return {'fills':0,'episodes':0,'eligible_events':0,'total_return':0.}
     m=start['model']; z=pd.DataFrame(decisions)
     z['ts']=pd.to_datetime(z['ts'],utc=True,format='mixed')
     z['entry_ts']=pd.to_datetime(z['entry_ts'],utc=True,format='mixed')
     z['day']=z.ts.dt.tz_convert('Europe/Moscow').dt.strftime('%Y-%m-%d')
     if not set(z.day)<=set(last):raise ValueError('Journal lacks raw batch/session end for some decisions')
-    z['session_end']=pd.to_datetime(z.day.map({k:v[0] for k,v in last.items()}),unit='ns',utc=True)
-    z['last_price']=z.day.map({k:v[1] for k,v in last.items()})
     z['entry_price']=z.reference_price; z['h']=m['horizon_seconds']
-    if (z.entry_ts>z.session_end).any():raise ValueError('Incomplete journal: recorded decision extends past raw tape')
+    grouped={}
+    for batch in batches:
+        for day,t,trade,p,q,side in batch['rows']:
+            grouped.setdefault(day,[]).append((int(t),int(trade),float(p)))
+    pieces=[]; missing=[]
+    for day,frame in z.groupby('day'):
+        rows=sorted(grouped.get(day,[]))
+        t=np.array([row[0] for row in rows],dtype=np.int64)
+        p=np.array([row[2] for row in rows])
+        if not len(t) or clock.resolve(t,p,clock.cutoff_ns(day))<0:
+            missing.append(day)
+            continue
+        if frame.entry_ts.max().value>t[-1]:raise ValueError('Entry past tape end')
+        pieces.append(clock.attach(frame.copy(),t,p,day))
+    if missing:return dict(status='MISSING_CLOSE',days=missing,total_return=None)
+    z=pd.concat(pieces,ignore_index=True)
     core_path=Path(root)/'research/tradeflow/mark_6/execution_core_mark_6_4.py'
     spec=importlib.util.spec_from_file_location('mark6_audit_core',core_path)
     core=importlib.util.module_from_spec(spec);spec.loader.exec_module(core)
@@ -90,7 +104,7 @@ def audit(root,path,recompute=False):
              raw_rows=sum(len(b['rows']) for b in batches),recorded_events=len(decisions),status=dict(status),
              stale_action_checks=sum(d.get('execution_status')=='STALE_SIGNAL' and d.get('would_change_position') is True for d in decisions) if all('would_change_position' in d for d in decisions) else None,
              paper_fills=len(fills),tape_retries=retries,
-             core_with_hypothetical_last_tick_close=core_counts(root,start,decisions,last))
+             core_with_observed_close=core_counts(root,start,decisions,last,batches))
     if recompute:out['raw_replay_matched_events']=compare_raw(root,start,decisions,batches)
     return out
 

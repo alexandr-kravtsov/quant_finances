@@ -1,0 +1,30 @@
+{
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "run_id": "4efd804c28cc7b2b",
+  "ticker": "MAGN",
+  "objective": "sortino",
+  "downside_floor": 0.001,
+  "trial_budget": 150,
+  "policy_trials": 12,
+  "selected_trial": 119,
+  "best_active_trial": 119,
+  "scales": [
+    {
+      "name": "best",
+      "window": 785,
+      "h": 245,
+      "trial": 119,
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.803156924576454
+      },
+      "scale": 0.08041983062981904
+    }
+  ],
+  "fresh_test_start": null,
+  "max_entry_wait": 5.0,
+  "max_exit_wait": 5.0,
+  "annual_sessions": 252,
+  "elapsed_current_run_sec": 1688.3280000000004,
+  "cumulative_trial_compute_sec": 1609.3560000000007
+}

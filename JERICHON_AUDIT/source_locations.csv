@@ -1,0 +1,151 @@
+﻿исходник,ячейка_или_0_для_py,строка,фрагмент для проверки
+app/pages/03_Terminal.py,0,50,if v.get('position_unresolved'):st.warning('PAPER-позиция остаётся открытой; закрытие не подтверждено. Equity — оценка по последней цене.')
+app/pages/03_Terminal.py,0,79,if v.get('position_unresolved'):st.warning('PAPER-позиция остаётся открытой; закрытие не подтверждено. Equity — оценка по последней цене.')
+app/pages/03_Terminal.py,0,103,models=discover(ROOT/'models/mark_6')
+app/pages/03_Terminal.py,0,104,if not models:st.error('Нет пар *_model.pkl и *_strategy.json в models/mark_6/<TICKER>/');st.stop()
+app/pages/03_Terminal.py,0,129,"st.caption('Эталонные исполнения — дробный портфель, после прогрева; не виртуальные исполнения по текущей цене. Остановка прекращает обработку; не является закрытием брокерских позиций. Пауза не закрывает PAPER-позицию; 23:00 MSK — попытка PAPER-закрытия по свежей наблюдаемой сделке; иначе позиция остаётся открытой.')"
+live/mark6_alor_probe.py,0,347,model=args.root/'models/mark_6'/t/f'{t}_strategy.json'
+live/mark6_alor_verify.py,0,133,model=args.root/'models/mark_6'/ticker/f'{ticker}_strategy.json'
+live/mark6_audit.py,0,40,b=Bundle(Path(root)/'models/mark_6'/ticker/f'{ticker}_strategy.json')
+live/mark6_audit.py,0,71,"z['session_end']=pd.to_datetime(z.day.map({k:v[0] for k,v in last.items()}),unit='ns',utc=True)"
+live/mark6_audit.py,0,72,"z['last_price']=z.day.map({k:v[1] for k,v in last.items()})"
+live/mark6_audit.py,0,74,if (z.entry_ts>z.session_end).any():raise ValueError('Incomplete journal: recorded decision extends past raw tape')
+live/mark6_audit.py,0,75,core_path=Path(root)/'research/tradeflow/mark_6/execution_core_mark_6_4.py'
+live/mark6_engine.py,0,157,if self.source=='alor' or book.lots:raise RuntimeError('New MSK day; restart PAPER; any unclosed position remains unresolved')
+live/mark6_engine.py,0,160,"self.journal(dict(kind=""day_end"",day=prev_day,**session_stats(book,baseline,fill_start,fee_start)))"
+live/mark6_engine.py,0,238,"book.fill(0,book.price,dt,'23:00_fresh_observed_trade_PROXY')"
+live/mark6_engine.py,0,244,"counts=dict(recovery_epochs=recovery_epochs,reference_segment_valid=recovery_epochs==0,position_unresolved=bool(cutoff and book.lots),reference_fills=getattr(strategy.reference,'fills',0),reference_episodes=getattr(strategy.reference,'episodes',0),events_count=events_count,superseded_count=superseded_count,stale_action_count=stale_action_count,no_change_count=no_change_count,live_decisions=max(0,strategy.decisions-wa"
+live/mark6_engine.py,0,251,"self.journal(dict(kind='session_stop',day=prev_day,position_lots=book.lots,position_unresolved=bool(book.lots),**session_stats(book,baseline,fill_start,fee_start)))"
+live/mark6_engine.py,0,252,"self.publish(state='STOPPED',position_unresolved=bool(book.lots))"
+live/mark6_engine.py,0,270,"values.update(position_unresolved=bool(book.lots),lots=book.lots,shares=book.lots*book.lot_size,price=book.price,entry=book.entry,equity=book.equity(),fills=book.fills[-200:].copy(),fill_count=len(book.fills))"
+live/mark6_engine.py,0,273,"try:self.journal(dict(kind='halt',observed_ns=self.now_ns(),error=message,position_lots=values.get('lots',0),position_unresolved=bool(values.get('lots',0))))"
+live/mark6_engine.py,0,328,"root=Path(args.root);models=discover(root/'models/mark_6');engine=Mark6Engine(root,{t:models[t] for t in args.tickers},args.capital,paper_max_age=args.paper_max_age,source=args.source);install_and_start(engine)"
+research/cross_market/mark_1/core.py,0,115,last_signal={};last_liq={};unresolved=False;halt_reason=None
+research/cross_market/mark_1/core.py,0,166,unresolved=True;halt_reason='OPEN_POSITION_AT_SESSION_CHANGE';break
+research/cross_market/mark_1/core.py,0,172,if pos:unresolved=True;halt_reason='UNRESOLVED_SESSION_CLOSE';
+research/cross_market/mark_1/core.py,0,181,if unresolved:break
+research/cross_market/mark_1/core.py,0,203,"manifest=dict(config=asdict(cfg),status='UNRESOLVED' if unresolved or pos else 'FINISHED',halt_reason=halt_reason,position=pos,fill_count=len(F),attempt_count=len(A),episode_count=len(P),fill_rate=float((A.status=='FILLED').sum()/max(1,A.status.isin(['FILLED','INSUFFICIENT_DISPLAYED_SIZE','NO_FRESH_QUOTE','STALE_SIGNAL']).sum())) if len(A) else None,costs=totals,final_marked_equity=float(E.equity.iloc[-1]) if len(E) "
+research/cross_market/mark_1/signals.py,0,35,"z=merge(parts[day]);cutoff=pd.Timestamp(day+' 23:00:00',tz='Europe/Moscow').value"
+research/cross_market/mark_1/signals.py,0,45,"tr['close_ns']=[pd.Timestamp(d+' 23:00:00',tz='Europe/Moscow').value for d in tr.session]"
+research/execution/mark_3/execution_core_mark_3.py,0,13,valid=(wait>0)&(wait<=max_wait)&z.entry_ts.lt(z.session_end)&np.isfinite(z.entry_price)&z.entry_price.gt(0)&np.isfinite(z.last_price)&z.last_price.gt(0)
+research/execution/mark_3/execution_core_mark_3.py,0,22,last=q.last_price.to_numpy(dtype=np.float64)[starts[1:]-1]
+research/execution/mark_3/execution_core_mark_3.py,0,54,a=starts[k]; b=starts[k+1]; prev=px[a]; qty=0.; intended=0.; opened_equity=0.; expiry=-1.; start=equity; fills0=fills
+research/execution/mark_3/execution_core_mark_3.py,0,180,"z=pd.DataFrame(dict(day='2026-01-01',ts=t,entry_ts=[t[1]+pd.Timedelta(seconds=1),t[1]+pd.Timedelta(seconds=1),t[2]+pd.Timedelta(seconds=10)],session_end=t[-1]+pd.Timedelta(seconds=60),entry_price=100.,last_price=100.,p_up=[.3,.7,.5],p_down=[.7,.3,.5],mu_bps=1.,h=60))"
+research/execution/mark_3/position_management_mark_3.1.ipynb,2,24,"required={'ticker','day','period','h','model','flow','ts','entry_ts','session_end','entry_price','last_price','p_up','p_down','p_flat','mu_bps'}"
+research/execution/mark_3/position_management_mark_3.1.ipynb,2,26,"for c in ['ts','entry_ts','session_end']: F[c]=pd.to_datetime(F[c],utc=True,errors='coerce')"
+research/execution/mark_3/position_management_mark_3.1.ipynb,3,7,valid=(wait>0)&(wait<=max_wait)&z.entry_ts.lt(z.session_end)&np.isfinite(z.entry_price)&z.entry_price.gt(0)&np.isfinite(z.last_price)&z.last_price.gt(0)
+research/execution/mark_3/position_management_mark_3.1.ipynb,3,16,last=q.last_price.to_numpy(dtype=np.float64)[starts[1:]-1]
+research/execution/mark_3/position_management_mark_3.1.ipynb,3,48,a=starts[k]; b=starts[k+1]; prev=px[a]; qty=0.; intended=0.; opened_equity=0.; expiry=-1.; start=equity; fills0=fills
+research/execution/mark_3/position_management_mark_3.1.ipynb,4,27,"z=pd.DataFrame(dict(day='2026-01-01',ts=t,entry_ts=[t[1]+pd.Timedelta(seconds=1),t[1]+pd.Timedelta(seconds=1),t[2]+pd.Timedelta(seconds=10)],session_end=t[-1]+pd.Timedelta(seconds=60),entry_price=100.,last_price=100.,p_up=[.3,.7,.5],p_down=[.7,.3,.5],mu_bps=1.,h=60))"
+research/risk/mark_1/02_portfolio_overlap.ipynb,7,7,"display(base.loc[names,['peak_pre_x','max_gross_x','gap_breaches','unresolved_events','end_positions']])"
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,2,9,import execution_core_mark_6_4 as core
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,2,10,from execution_core_mark_6_4 import active_average
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,3,10,a=starts[k]; b=starts[k+1]; prev=px[a]; qty=0.; intended=0.; opened_equity=0.; expiry=-1.; start=equity; fills0=fills; episodes0=episodes
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,3,67,"fills_log.append(dict(day=dates[k],ts=close_times[k],signal_ts=pd.NaT,price=last[k],qty_before=qty,qty_after=0.,delta=-qty,fee=fee,equity=equity,target=0.,reason='day_end'))"
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,3,69,"episodes_log.append(dict(day=dates[k],entry_ts=ep_start,exit_ts=close_times[k],side=ep_side,net=net,initial_equity=ep_initial,max_abs_exposure=ep_max,reason='day_end'))"
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,4,4,valid=(delay>0)&(delay<=wait)&q.entry_ts.lt(q.session_end)&np.isfinite(q.entry_price)&q.entry_price.gt(0)&np.isfinite(q.last_price)&q.last_price.gt(0)
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,4,6,assert len(q)==len(arr[0]); ends=q.iloc[arr[6][1:]-1].session_end.tolist()
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,4,27,"z=pd.DataFrame(dict(day='2026-01-01',ts=t,entry_ts=t+pd.Timedelta(seconds=1),session_end=t[-1]+pd.Timedelta(seconds=10),entry_price=[100.,end,end],last_price=float(end),p_up=0.,p_down=1.,mu_bps=-20.,h=60))"
+research/tradeflow/mark_6/JERICHON_mark_6_audit.ipynb,5,8,"for c in ['ts','entry_ts','session_end']: F[c]=pd.to_datetime(F[c],utc=True)"
+research/tradeflow/mark_6/execution_core_mark_6_4.py,0,13,valid=(wait>0)&(wait<=max_wait)&z.entry_ts.lt(z.session_end)&np.isfinite(z.entry_price)&z.entry_price.gt(0)&np.isfinite(z.last_price)&z.last_price.gt(0)
+research/tradeflow/mark_6/execution_core_mark_6_4.py,0,22,last=q.last_price.to_numpy(dtype=np.float64)[starts[1:]-1]
+research/tradeflow/mark_6/execution_core_mark_6_4.py,0,55,a=starts[k]; b=starts[k+1]; prev=px[a]; qty=0.; intended=0.; opened_equity=0.; expiry=-1.; start=equity; fills0=fills; episodes0=episodes
+research/tradeflow/mark_6/execution_core_mark_6_4.py,0,179,"z=pd.DataFrame(dict(day='2026-01-01',ts=t,entry_ts=[t[1]+pd.Timedelta(seconds=1),t[1]+pd.Timedelta(seconds=1),t[2]+pd.Timedelta(seconds=10)],session_end=t[-1]+pd.Timedelta(seconds=60),entry_price=100.,last_price=100.,p_up=[.3,.7,.5],p_down=[.7,.3,.5],mu_bps=1.,h=60))"
+research/tradeflow/mark_6/export_mark_6_4.py,0,40,"meta=dict(schema_version=1,mark='6.4',legacy_mark='6.6',run_id=m['run_id'],ticker=m['ticker'],window_trades=w,horizon_seconds=h,policy=selected['mode'],policy_params=selected['params'],signal_scale=selected['scale'],feature_order=names,class_order=['down','flat','up'],class_ids=[int(x) for x in clf.classes_],label_bps=g['LABEL_BPS'],decision_step_seconds=g['STEP'],max_entry_wait_seconds=g['MAX_ENTRY_WAIT'],max_exit_w"
+research/tradeflow/mark_6/order_flow_mark_6.2.ipynb,3,35,z['session_end']=r.ts.iloc[-1]; z['last_price']=r.price.iloc[-1]
+research/tradeflow/mark_6/order_flow_mark_6.2.ipynb,5,73,"ix=np.flatnonzero(D.period.eq(period)); z=D.loc[ix,['ticker','day','ts','price','entry_ts','entry_price','session_end','last_price']].copy()"
+research/tradeflow/mark_6/order_flow_mark_6.3.ipynb,3,35,z['session_end']=r.ts.iloc[-1]; z['last_price']=r.price.iloc[-1]
+research/tradeflow/mark_6/order_flow_mark_6.3.ipynb,5,73,"ix=np.flatnonzero(D.period.eq(period)); z=D.loc[ix,['ticker','day','ts','price','entry_ts','entry_price','session_end','last_price']].copy()"
+research/tradeflow/mark_6/order_flow_mark_6.4.ipynb,2,14,"from execution_core_mark_6_4 import prepare, run_prepared, daily_metrics, self_test"
+research/tradeflow/mark_6/order_flow_mark_6.4.ipynb,2,44,"config=dict(version='mark66_v1',tickers=TICKERS,seed=SEED,policy_trials=POLICY_TRIALS,objective=OBJECTIVE,downside_floor=DOWNSIDE_FLOOR,annual_sessions=ANNUAL_SESSIONS,threads=THREADS,window_range=[WINDOW_MIN,WINDOW_MAX,WINDOW_STEP],h_range=[H_MIN,H_MAX,H_STEP],anchor=[ANCHOR_W,ANCHOR_H],step=STEP,tune_max=TUNE_MAX,label_bps=LABEL_BPS,cost=TUNE_COST,max_entry_wait=MAX_ENTRY_WAIT,max_exit_wait=MAX_EXIT_WAIT,fresh=FRES"
+research/tradeflow/mark_6/order_flow_mark_6.4.ipynb,3,91,"z['session_end']=pd.to_datetime(int(t[-1]),unit='ns',utc=True); z['last_price']=p[-1]"
+research/tradeflow/mark_6/order_flow_mark_6.4.ipynb,5,54,"f=D.loc[v,['ticker','day','ts','price','entry_ts','entry_price','session_end','last_price','period']].copy()"
+research/tradeflow/mark_7/01_robust_trial_selection.ipynb,2,3,"ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / 'research/tradeflow/mark_6/execution_core_mark_6_4.py').is_file())"
+research/tradeflow/mark_7/02_regime_discovery.ipynb,2,3,"ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / 'research/tradeflow/mark_6/execution_core_mark_6_4.py').is_file())"
+research/tradeflow/mark_7/03_regime_conditional_models.ipynb,2,3,"ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / 'research/tradeflow/mark_6/execution_core_mark_6_4.py').is_file())"
+research/tradeflow/mark_8/02_time_of_day.ipynb,8,5,"display(df.query(""variant == 'unchanged' and cost == 6"")[['day','trial','first_entry_msk','first_side','morning_net','net','events','full_ready','early_observed','missing','unresolved']])"
+research/volatility/mark_2/01_trade_economics.ipynb,2,9,"if (p / ""research/tradeflow/mark_6/execution_core_mark_6_4.py"").is_file()"
+research/volatility/mark_2/02_volatility_forecasting.ipynb,2,9,"if (p / ""research/tradeflow/mark_6/execution_core_mark_6_4.py"").is_file()"
+research/volatility/mark_2/03_cost_aware_filtering.ipynb,2,9,"if (p / ""research/tradeflow/mark_6/execution_core_mark_6_4.py"").is_file()"
+src/agents/executor/parity.py,0,76,b=Bundle(root/'models/mark_6'/ticker/f'{ticker}_strategy.json')
+src/agents/executor/policy.py,0,1,"""""""Pure policy copied from execution_core_mark_6_4, with independent reference accounting."""""""
+src/agents/executor/policy.py,0,61,self.policy=policy; self.equity=capital; self.qty=0.; self.intended=0.; self.prev=None; self.fees=0.; self.gross=0.; self.fills=0; self.episodes=0; self.origin=None
+src/agents/executor/policy.py,0,80,self.qty=0.; self.intended=0.
+src/agents/executor/replay.py,0,29,root=Path(root); b=Bundle(root/'models/mark_6'/ticker/f'{ticker}_strategy.json'); m=b.meta
+src/agents/executor/replay.py,0,35,"spec=importlib.util.spec_from_file_location('reference_mark6',root/'research/tradeflow/mark_6/execution_core_mark_6_4.py'); core=importlib.util.module_from_spec(spec); spec.loader.exec_module(core); core.self_test()"
+src/agents/executor/replay.py,0,59,valid=(wanted.entry_ts>wanted.ts)&((wanted.entry_ts-wanted.ts).dt.total_seconds()<=m['max_entry_wait_seconds'])&(wanted.entry_ts<wanted.session_end)&np.isfinite(wanted.entry_price)&wanted.entry_price.gt(0)&np.isfinite(wanted.last_price)&wanted.last_price.gt(0)
+src/agents/executor/strategy.py,0,12,self.pending=None; self.bucket=None; self.forecast=None; self.last_price=None; self.last_t=None; self.count=0; self.decisions=0; self.ref_rows=[]; self.reference=None; self.trace=[]; self.capture=capture; self.predictions=[]
+src/agents/executor/strategy.py,0,16,if self.reference and self.last_price is not None: self.reference.close(self.last_price)
+src/agents/executor/strategy.py,0,27,tt=int(t[a]); price=float(p[a]); self.last_t=tt; self.last_price=float(p[b]); self.count+=b-a+1
+src/agents/executor/strategy.py,0,71,if self.reference and self.last_price is not None: self.reference.close(self.last_price)
+src/agents/risk_manager/allocator.py,0,117,"self.deny(e, ""unresolved_price"", leg=""exit"")"
+src/agents/risk_manager/inputs.py,0,80,"p = Path(f""research/tradeflow/mark_6/outputs/mark_6_4/{s}/audit/test_fills.csv"")"
+src/agents/risk_manager/inputs.py,0,82,"p = Path(cfg[""baseline_vtbr""])"
+src/agents/risk_manager/inputs.py,0,269,"active[s][""unresolved""] = True"
+src/agents/risk_manager/inputs.py,0,271,"forced = e.risk_forced or active.get(s, {}).get(""unresolved"", False)"
+src/agents/risk_manager/ledger.py,0,61,"unresolved=sorted(self.liquidate),"
+src/agents/risk_manager/run.py,0,112,or rows.unresolved_events.any()
+src/agents/risk_manager/study.py,0,132,"unresolved=len(b.liquidate),"
+src/agents/risk_manager/study.py,0,236,"unresolved_events=(x.unresolved > 0).sum(),"
+src/agents/risk_manager/study.py,0,359,or block.unresolved_events.any()
+src/agents/tradeflow/mark8.py,0,56,"[ROOT / ""src/agents/executor/features.py"", HOME.parent / ""mark_6/execution_core_mark_6_4.py""]"
+src/agents/tradeflow/mark8_compare.py,0,33,"or not (a.get(""unresolved_days"", 0) or base.metrics.get(""unresolved_days"", 0))"
+src/agents/tradeflow/mark8_compare.py,0,421,"unresolved=(""unresolved_days"", ""sum""),"
+src/agents/tradeflow/mark8_compare.py,0,431,"overview[""includes_unresolved_marks""] = overview.unresolved.gt(0)"
+src/agents/tradeflow/mark8_compare.py,0,474,"""cutoff_missing"": ""unresolved economic mark, no fill; independent session reset"","
+src/agents/tradeflow/mark8_forecast.py,0,433,"package = load(ROOT / f""models/mark_6/{symbol}/{symbol}_strategy.json"") if not smoke else None"
+src/agents/tradeflow/mark8_rank.py,0,187,"meta = load(ROOT / f""models/mark_6/{symbol}/{symbol}_strategy.json"")"
+src/agents/tradeflow/mark8_replay.py,0,136,q = 0
+src/agents/tradeflow/mark8_replay.py,0,380,unresolved = bool(q)
+src/agents/tradeflow/mark8_replay.py,0,381,if unresolved:
+src/agents/tradeflow/mark8_replay.py,0,392,"""exit_reason"": ""unresolved_mark"","
+src/agents/tradeflow/mark8_replay.py,0,434,"""unresolved"": unresolved,"
+src/agents/tradeflow/mark8_replay.py,0,546,"not any(d[""unresolved""] for d in days)"
+src/agents/tradeflow/mark8_replay.py,0,579,"unresolved_days=d.unresolved.sum(),"
+src/agents/tradeflow/mark8_reports.py,0,163,"df[""legacy_early_day_end""] = df.legacy_last_reason.eq(""day_end"") & coverage.delay_sec.lt(0)"
+src/agents/tradeflow/mark8_reports.py,0,178,"""legacy_early_day_end_days"": d.legacy_early_day_end.sum()"
+src/agents/tradeflow/mark8_reports.py,0,179,"if ""legacy_early_day_end"" in d"
+src/agents/tradeflow/mark8_reports.py,0,195,"meta = ROOT / f""models/mark_6/{symbol}/{symbol}_strategy.json"""
+src/agents/tradeflow/mark8_volatility.py,0,23,"if cfg[""cutoff_msk""] != ""23:00"":"
+src/agents/tradeflow/mark8_volatility.py,0,24,"raise ValueError(""Mark 3 uses a 23:00 cutoff"")"
+src/agents/tradeflow/mark8_volatility.py,0,33,"pd.to_datetime(snapshots.session_date + "" 23:00"").dt.tz_localize(""Europe/Moscow"").astype(""int64"")"
+src/agents/tradeflow/mark8_volatility.py,0,48,"ts = pd.Timestamp(day + "" 23:00"", tz=""Europe/Moscow"").value"
+src/agents/volatility/data.py,0,20,if (r/'research/tradeflow/mark_6/execution_core_mark_6_4.py').is_file():
+src/agents/volatility/data.py,0,35,from research.tradeflow.mark_6 import execution_core_mark_6_4 as core
+src/agents/volatility/data.py,0,41,modeldir=root/'models/mark_6'/ticker
+src/agents/volatility/data.py,0,54,"required={'ticker','day','ts','price','entry_ts','entry_price','session_end','last_price','period','p_down','p_flat','p_up','mu_bps','h','window','run_id'}"
+src/agents/volatility/data.py,0,58,"for c in ('ts','entry_ts','session_end'): f[c]=pd.to_datetime(f[c],utc=True)"
+src/agents/volatility/data.py,0,91,valid=(delay>0)&(delay<=wait)&q.entry_ts.lt(q.session_end)&np.isfinite(q.entry_price)&q.entry_price.gt(0)&np.isfinite(q.last_price)&q.last_price.gt(0)
+src/agents/volatility/data.py,0,105,"return dict(run_id=b['manifest']['run_id'],ticker=b['ticker'],forecast_sha256=b['forecast_sha'],core_sha256=sha(b['root']/'research/tradeflow/mark_6/execution_core_mark_6_4.py'),h=b['cfg']['h'],window=b['cfg']['window'],policy=b['cfg']['mode'])"
+src/agents/volatility/forecast.py,0,26,"assert np.all(ns(g.session_end)==t[-1]); np.testing.assert_allclose(g.last_price,p[-1],rtol=1e-7)"
+src/agents/volatility/mark3_replay.py,0,40,"cutoff = pd.Timestamp(date + "" 23:00"", tz=""Europe/Moscow"").value"
+src/agents/volatility/mark3_replay.py,0,62,q = 0
+src/agents/volatility/mark3_replay.py,0,238,"pd.Timestamp(date + "" 23:00"", tz=""Europe/Moscow"").value,"
+src/agents/volatility/replay.py,0,51,"a,b=starts[k],starts[k+1]; prev=px[a]; qty=0.; intended=0.; expiry=-1.; last_proposal=0."
+src/agents/volatility/replay.py,0,142,"event=R[:,14]>=0; day_end=~event; ids=R[:,14].astype(int); dayids=R[:,15].astype(int)"
+src/agents/volatility/replay.py,0,146,"end_eq=R[day_end,7]; daily=pd.Series(end_eq/np.r_[1e6,end_eq[:-1]]-1,index=diag['eligible_dates']).reindex(dates,fill_value=0.)"
+src/agents/volatility/replay.py,0,154,end_i=a[6][int(row[15])+1]-1; t=q.iloc[end_i].session_end; st=pd.NaT
+src/agents/volatility/replay.py,0,160,"e=dict(open_ep,exit_ts=t,net=net,gross=gross,duration_sec=(t-open_ep['entry_ts']).total_seconds(),reason='day_end' if idx<0 else 'reverse' if new!=0 else 'close',exit_row=j)"
+src/agents/volatility/replay.py,0,177,action='entry' if old==0 else 'day_end' if idx<0 else 'close' if new==0 else 'reverse' if old*new<0 else 'increase' if abs(new)>abs(old) else 'reduce'
+src/agents/volatility/replay.py,0,229,"ix=np.searchsorted(t,times,side='left'); ix=np.where(f.action.eq('day_end'),len(t)-1,ix)"
+src/agents/volatility/study.py,0,67,"# Store every forecast, including unresolved future labels, for exact eligible execution stream."
+src/tradeflow/mark7_data.py,0,27,"return next(p for p in [Path.cwd(),*Path.cwd().parents] if (p/'research/tradeflow/mark_6/execution_core_mark_6_4.py').is_file() and (p/'src').is_dir())"
+src/tradeflow/mark7_data.py,0,32,import execution_core_mark_6_4 as core
+src/tradeflow/mark7_data.py,0,33,if Path(core.__file__).resolve()!= (path/'execution_core_mark_6_4.py').resolve(): raise RuntimeError('Wrong execution core loaded')
+src/tradeflow/mark7_data.py,0,97,"z['session_end']=pd.to_datetime(int(t[-1]),unit='ns',utc=True); z['last_price']=p[-1]"
+src/tradeflow/mark7_data.py,0,149,expected=hashlib.sha256((Path(root)/'research/tradeflow/mark_6/execution_core_mark_6_4.py').read_bytes()).hexdigest()
+src/tradeflow/mark7_data.py,0,233,"f=d[['ticker','day','ts','price','entry_ts','entry_price','session_end','last_price']].copy()"
+src/tradeflow/mark7_data.py,0,271,"meta=dict(schema_version=2,mark='7',ticker=ticker,variant=variant,run_id=run_id,window_trades=int(w),horizon_seconds=int(h),policy=policy['mode'],policy_params=policy['params'],signal_scale=float(policy['scale']),stop_bps=float(policy.get('stop_bps',0)),take_bps=float(policy.get('take_bps',0)),feature_order=obj['feature_names'],class_ids=[0,1,2],label_bps=LABEL_BPS,decision_step_seconds=STEP,max_entry_wait_seconds=MA"
+src/tradeflow/mark7_execution.py,0,39,a=starts[k]; b=starts[k+1]; prev=px[a]; qty=0.; intended=0.; opened_equity=0.; expiry=-1.; ep_ref=0.; start=equity; fills0=fills; episodes0=episodes
+src/tradeflow/mark7_execution.py,0,120,a=starts[k]; b=starts[k+1]; prev=px[a]; qty=0.; intended=0.; opened_equity=0.; expiry=-1.; ep_ref=0.; start=equity; fills0=fills; episodes0=episodes
+src/tradeflow/mark7_execution.py,0,185,"fills_log.append(dict(day=dates[k],ts=close_times[k],signal_ts=pd.NaT,price=last[k],qty_before=qty,qty_after=0.,delta=-qty,fee=fee,equity=equity,target=0.,reason='day_end'))"
+src/tradeflow/mark7_execution.py,0,187,"episodes_log.append(dict(day=dates[k],entry_ts=ep_start,exit_ts=close_times[k],side=ep_side,net=net,initial_equity=ep_initial,max_abs_exposure=ep_max,reason='day_end'))"
+src/tradeflow/mark7_execution.py,0,201,valid=(delay>0)&(delay<=wait)&q.entry_ts.lt(q.session_end)&np.isfinite(q.entry_price)&q.entry_price.gt(0)&np.isfinite(q.last_price)&q.last_price.gt(0)
+src/tradeflow/mark7_execution.py,0,226,ends=q.iloc[arr[6][1:]-1].session_end.tolist(); kw=DEFAULT|params
+src/tradeflow/mark7_execution.py,0,275,"""""""Separate 23:00 MSK sensitivity; no order at/after cutoff except liquidation."
+src/tradeflow/mark7_execution.py,0,276,Exit proxy: first observed trade at/after 23:00 if it exists; else last pre-cutoff trade
+src/tradeflow/mark7_execution.py,0,277,"(optimistic proxy, flag as such). Does not claim actual market fill at 23:00."
+src/tradeflow/mark7_execution.py,0,285,z=z[z.ts.lt(cut)&z.entry_ts.lt(cut)&z.entry_ts.lt(end)].copy(); z['session_end']=end; z['last_price']=float(p[i])
+src/tradeflow/mark7_experiments.py,0,18,p=Path(root)/'models/mark_6'/ticker/f'{ticker}_strategy.json'
+src/tradeflow/mark7_experiments.py,0,185,# Separate 23:00 MSK sensitivity; not used in primary selection.
+src/tradeflow/mark7_experiments.py,0,262,"write_json(export/f'{ticker}_strategy.json',dict(schema_version=2,mark='7',ticker=ticker,kind=kind,variant=variant,window_trades=w,horizon_seconds=h,policy=policy['mode'],policy_params=policy['params'],signal_scale=policy['scale'],stop_bps=policy['stop_bps'],take_bps=policy['take_bps'],feature_order=payload_obj['feature_names'],class_ids=[0,1,2],label_bps=data.LABEL_BPS,decision_step_seconds=data.STEP,max_entry_wait_"

@@ -1,0 +1,5 @@
+period,start,end,observed_days,calendar_days,raw_trades,decision_events
+train,2026-08-31,2026-11-05,40,67,3545235,357400
+validation_a,2026-11-06,2026-11-17,7,12,1084128,64678
+validation_b,2026-11-18,2026-11-25,7,8,855217,63833
+test,2026-11-26,2026-12-22,14,27,1365565,136764

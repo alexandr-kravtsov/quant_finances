@@ -1,0 +1,52 @@
+{
+  "base_commit": "d735842d97dab91803cbc9d9b1ccc7aa9a6f23f5",
+  "tickers": [
+    "GAZP"
+  ],
+  "calendar": "GAZP",
+  "wf_runs": {},
+  "development_end": "2026-12-10",
+  "capital": 1000000,
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "cutoff_msk": "penultimate",
+  "min_fills": 20,
+  "min_days": 3,
+  "min_episodes": 10,
+  "min_retention": 0.2,
+  "max_dd": 0.1,
+  "reference_trial": {},
+  "target_trials": {},
+  "legacy_n": 6,
+  "threads": 4,
+  "seed": 13,
+  "state_theta_default": 1.8,
+  "min_dependency_days": 5,
+  "allow_refit": true,
+  "gate_dir": null,
+  "lot_sizes": {
+    "GAZP": 10,
+    "ROSN": 1,
+    "SMLT": 1,
+    "VTBR": 1,
+    "YDEX": 1,
+    "SYN": 1
+  },
+  "entry_budget": 0.998,
+  "paired_search": true,
+  "search_budget": 10,
+  "bootstrap_draws": 1000,
+  "trace_stress": false,
+  "open_tolerance_sec": 120,
+  "minimum_train_sessions": 15,
+  "consensus_peer": {
+    "SYN": 1
+  },
+  "require_resolved_A": true,
+  "mode": "full",
+  "run_id": "full_20261224T175141Z_d75e9c2c",
+  "signature": "3f5f7af640aa50d8a0d97f84731ffb8684645636303fa5271f7963d9f54a985e"
+}

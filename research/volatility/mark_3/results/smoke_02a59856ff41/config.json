@@ -1,0 +1,27 @@
+{
+  "input": "research/tradeflow/mark_8/outputs/GAZP/vol_input.json",
+  "ticker": "GAZP",
+  "legacy_lot": 10,
+  "iterations": 120,
+  "threads": 4,
+  "capital": 1000000,
+  "weak": 0.5,
+  "strong": 1.2,
+  "fallback": "deny",
+  "min_episodes": 20,
+  "quantiles": [
+    0,
+    0.15,
+    0.3,
+    0.5,
+    0.7
+  ],
+  "targets": [
+    1,
+    0.85,
+    0.7,
+    0.5,
+    0.3
+  ],
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry"
+}

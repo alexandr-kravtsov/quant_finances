@@ -1,0 +1,9 @@
+{
+  "run_id": "68872db7b1f7e9d5",
+  "ticker": "GAZP",
+  "forecast_sha256": "eedb304c3f8a2f1405457b08f6f6b00e15abcfaf4f6089ca70c0a21049d8944b",
+  "core_sha256": "7c07650ff28f97674a1726f5b108ecbd3a203bf0011c79da823b81585c72ec8a",
+  "h": 335,
+  "window": 1945,
+  "policy": "close_only"
+}

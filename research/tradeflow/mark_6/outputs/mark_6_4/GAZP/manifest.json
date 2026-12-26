@@ -1,0 +1,30 @@
+{
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "run_id": "68872db7b1f7e9d5",
+  "ticker": "GAZP",
+  "objective": "sortino",
+  "downside_floor": 0.001,
+  "trial_budget": 100,
+  "policy_trials": 12,
+  "selected_trial": 46,
+  "best_active_trial": 46,
+  "scales": [
+    {
+      "name": "best",
+      "window": 1945,
+      "h": 335,
+      "trial": 46,
+      "mode": "close_only",
+      "params": {
+        "threshold": 1.1520787130443366
+      },
+      "scale": 0.13067304176388797
+    }
+  ],
+  "fresh_test_start": null,
+  "max_entry_wait": 5.0,
+  "max_exit_wait": 5.0,
+  "annual_sessions": 252,
+  "elapsed_current_run_sec": 1448.641,
+  "cumulative_trial_compute_sec": 1346.5089999999987
+}

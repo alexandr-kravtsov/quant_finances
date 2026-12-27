@@ -3,32 +3,18 @@ from .mark3_gate import decide, target, score
 from .mark3_forecast import N
 
 
-def proposal(tf, w, intended, policy, cost):
-    s = (tf["p_up"] - tf["p_down"]) / tf["signal_scale"]
-    p = policy["params"]
-    mode = policy["mode"]
-    if mode == "utility":
-        a = policy["_grid"]
-        mu = tf["mu_bps"]
-        v = a * mu - p["risk"] * a * a - (cost / 2 + p["edge"]) * abs(a - w)
-        v[abs(a - w) < p["band"]] = -np.inf
-        i = v.argmax()
-        return float(a[i]) if v[i] > w * mu - p["risk"] * w * w + 1e-12 else intended
-    if mode not in ("reverse", "close_only"):
-        raise ValueError(mode)
-    if abs(s) < p["threshold"]:
-        return intended
-    if mode == "close_only" and intended:
-        return 0 if intended * s < 0 else intended
-    return float(np.sign(s))
+from src.agents.tradeflow.mark8_policy import Event, Policy
+
+
+def directional_rule(policy):
+    p=policy["params"]
+    return Policy(mode=policy["mode"], params=p, entry=p.get("threshold",1.),
+                  h=policy.get("H_seconds",595))
 
 
 def prepare(df, tape, dates, policy):
     policy = policy.copy()
     policy["_exit_times"] = {}
-    if policy["mode"] == "utility":
-        step = policy["params"]["step"]
-        policy["_grid"] = np.arange(round(2 / step) + 1) * step - 1
     days = []
     for date in dates:
         day = df[df.session_date == date]
@@ -141,6 +127,7 @@ def run(ctx, cfg, cost, state=False, detail=False):
             mark(px)
 
     for date, events, close in days:
+        rule = directional_rule(policy)
         start = cash
         total = len(fills)
         for r, fill in events:
@@ -161,7 +148,15 @@ def run(ctx, cfg, cost, state=False, detail=False):
                     )
                 continue
             w = q * px * lot / eq
-            a = proposal(r, w, intended, policy, cost)
+            move = np.sign(q)*10000*(px/fills[entry[4]]["price"]-1) if q else 0
+            forced = bool(q and ((policy.get("stop_bps") and move <= -policy["stop_bps"])
+                            or (policy.get("take_bps") and move >= policy["take_bps"])))
+            event = Event(eid,ts,r.get("available_ts_ns",ts),r["p_down"],r["p_flat"],
+                          r["p_up"],r["mu_bps"],r["signal_scale"])
+            order = rule.decide(event,q,w,forced=forced,cost=cost)
+            a = order.base_target_weight
+            if a is None:
+                continue
             if abs(a - intended) < 1e-10:
                 continue
             size = int(eq * abs(a) / (lot * px))
@@ -176,7 +171,7 @@ def run(ctx, cfg, cost, state=False, detail=False):
             new = int(np.sign(a)) * min(size, cap)
             if new == q:
                 continue
-            why = "TF"
+            why = "BARRIER" if forced else "TF"
             if state and new * q < 0:
                 power = abs(r["p_up"] - r["p_down"]) / r["signal_scale"]
                 if power < cfg["weak"]:
@@ -224,8 +219,10 @@ def run(ctx, cfg, cost, state=False, detail=False):
             if dest != q:
                 pending = fill[0] if fill else ts + 5 * N
                 if fill:
+                    before=q
                     execute(dest, fill, why + "_" + g["reason"], eid, ts)
                     intended = a if dest else 0
+                    rule.filled(before,q,fill[0],intended)
         if q:
             if close is None:
                 raise ValueError(

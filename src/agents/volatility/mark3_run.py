@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from .mark3_forecast import features, labels, fit, metrics, N
 from .mark3_replay import prepare, run, score
 
-ROOT = Path.cwd()
+ROOT = Path(__file__).resolve().parents[3]
 DIR = ROOT / "research/volatility/mark_3"
 
 
@@ -36,7 +36,8 @@ def synthetic():
     rows = []
     for i in range(9):
         day = f"2025-01-{i + 1:02d}"
-        t = pd.Timestamp(day + " 22:20", tz="Europe/Moscow").value + np.arange(2402) * N
+        start = " 20:20" if clock.mode() == "at21" else " 22:20"
+        t = pd.Timestamp(day + start, tz="Europe/Moscow").value + np.arange(2402, dtype=np.int64) * N
         p = 100 * np.exp(np.cumsum(rng.normal(0, 0.00022, len(t))))
         tape[day] = (t, p)
         for j in range(0, 2400, 5):
@@ -114,6 +115,7 @@ def inputs(mode, opt):
             ],
         )
     path = Path(opt["input"])
+    if not path.is_absolute(): path = ROOT / path
     doc = read(path)
     clock.require(doc,path)
     root = path.parent
@@ -185,13 +187,13 @@ def forecast(mode, ticker, tape, c, z, opt, out, model):
         d = g.decision_ts_ns.values
         begin = pd.Timestamp(day, tz="Europe/Moscow").value
         require(
-            t.dtype == np.int64
+            len(t) > 0 and t.dtype == np.int64
             and np.all(np.diff(t) >= 0)
             and begin <= t[0] <= t[-1] < begin + 86400 * N
             and np.isfinite(p).all()
             and min(p) > 0
             and len(t) == len(p),
-            "tape " + day,
+            f"Лента {day} — проверьте дату МСК, порядок, цены и тип времени {t.dtype} (нужен int64 в нс)",
         )
         ix = t.searchsorted(d, "right") - 1
         require(
@@ -324,7 +326,7 @@ def gates(z, tape, c, opt, out, model):
 
     def ctx(name, part):
         return prepare(
-            attach(z[z.period == part], name), tape, sorted(c[part]), c["policy"]
+            attach(z[z.period == part], name), tape, sorted(c[part]), c["policy"] | {"H_seconds":c["H_seconds"]}
         )
 
     base = common | dict(mode="none")
@@ -479,8 +481,91 @@ def gates(z, tape, c, opt, out, model):
     return tab
 
 
+def clock_path(opt):
+    from src.tradeflow import research_setup as setup
+    return setup.folder6(ROOT,opt["ticker"])/"local_forecasts.parquet"
+
+
+def notebook(stage, mode=None, rid=None, tf_id=None):
+    """01 создаёт прогноз. 02 читает указатель только на успешный 01 своего режима."""
+    from src.tradeflow import research_setup as setup
+    opt=read(DIR/"config.json")
+    mode=mode or opt.get("notebook_mode","baseline")
+    ticker=setup.symbol() if mode!="smoke" else "TOY"
+    print("Volatility 3",mode,ticker,clock.mode())
+    key=DIR/"results"/f"last_{mode}_{ticker}_{clock.mode()}.json"
+    config=DIR/"config.json"
+    if mode=="full":
+        from src.agents.tradeflow.mark8_rank import HOME, load
+        from src.agents.tradeflow.mark8_volatility import export_input
+        parent=HOME/"outputs"
+        tf_id=tf_id or opt.get("tradeflow_run_id")
+        if not tf_id:
+            candidates=[p.parent for p in sorted(parent.glob("full_*/selection.json"), reverse=True)
+                        if load(p).get(ticker)=="ready" and
+                        load(p.parent/"run.json").get("session_contract")==clock.contract()
+                        and load(p.parent/"run.json").get("development_end")==setup.settings()["development_end"]]
+            if not candidates: raise FileNotFoundError(f"Для {ticker} сначала выполните 01 Mark 8")
+            tf_id=candidates[0].name
+        if not tf_id.startswith("full_") or Path(tf_id).name!=tf_id: raise ValueError("tradeflow_run_id")
+        cfg=load(parent/tf_id/"run.json")
+        clock.require(cfg,tf_id)
+        if load(parent/tf_id/"selection.json").get(ticker)!="ready": raise ValueError("Тикер не готов в Mark 8")
+        dest=parent/tf_id/ticker
+        folder=dest/"volatility"
+        if not load(dest/"fit/plan.json")["chosen"]:
+            raise ValueError("Mark 8 выбрал отсутствие позиции. Нет активной стратегии для совместной проверки.")
+        if not (folder/"vol_config.json").exists() and stage=="forecast":
+            import tempfile
+            with tempfile.TemporaryDirectory(dir=dest) as tmp:
+                buf=Path(tmp)/"volatility"
+                export_input(dest,cfg,ticker,buf,config)
+                opts=load(buf/"vol_config.json")
+                opts.update(input=(folder/"vol_input.json").relative_to(ROOT).as_posix())
+                save(buf/"vol_config.json",opts)
+                buf.rename(folder)
+        config=folder/"vol_config.json"
+        doc=load(folder/"vol_input.json")
+        if doc["instrument"]!=ticker or any(r["tf_run_id"]!=tf_id for r in doc["folds"]):
+            raise ValueError("Экспорт другого запуска Mark 8")
+        print("Trade Flow",tf_id)
+    if stage=="forecast":
+        rid=main(mode,stage,config=config)
+        save(key,dict(rid=rid,tf_id=tf_id))
+        return rid
+    if stage!="gate": raise ValueError(stage)
+    if not rid:
+        if not key.exists() or read(key)["tf_id"]!=tf_id:
+            raise FileNotFoundError("Для выбранного тикера и режима выполните 01_horizon_forecasts.ipynb")
+        rid=read(key)["rid"]
+    require(Path(rid).name==rid and rid.startswith(mode+"_"),"Идентификатор запуска")
+    dest=DIR/"results"/rid
+    saved=read(dest/"config.json")
+    marker=read(dest/"forecast_complete.json")
+    require(marker["ticker"]==ticker and saved["session_contract"]==clock.contract(),"Другой тикер или выход")
+    if mode=="baseline":
+        meta,_=setup.strategy6(ROOT,ticker)
+        require(saved["tf_run_id"]==meta["run_id"] and marker["forecast_sha"]==sha(clock_path(saved)),
+                "Сменился Mark 6.4. Повторите 01.")
+    if mode=="full": require(saved["input"]==read(config)["input"],"Сменился Mark 8. Повторите 01.")
+    if (dest/"gate.lock").exists() and (dest/"summary.csv").exists():
+        print("Уже рассчитано",dest)
+        return rid
+    return main(mode,"gate",rid,config=config)
+
+
 def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
+    if mode not in ("smoke","baseline","full") or stage not in ("all","forecast","gate"):
+        raise ValueError("Недопустимый этап или режим Volatility Mark 3")
     opt = read(config) | dict(session_contract=clock.contract())
+    if mode=="baseline":
+        from src.tradeflow import research_setup as setup
+        ticker = setup.symbol() if Path(config).resolve()==(DIR/"config.json").resolve() else opt["ticker"]
+        lots=setup.settings()["lot_sizes"]
+        if ticker not in lots: raise ValueError(f"{ticker} — задайте размер лота в Mark 8")
+        opt.update(ticker=ticker,legacy_lot=lots[ticker])
+        meta,_=setup.strategy6(ROOT,ticker)
+        opt.update(tf_run_id=meta["run_id"])
     rid = rid or mode + "_" + uuid.uuid4().hex[:12]
     require(Path(rid).name == rid and rid.startswith(mode + "_"), "run id")
     dest = DIR / "results" / rid
@@ -492,7 +577,12 @@ def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
         save(dest / "config.json", opt)
     else:
         require(read(dest / "config.json") == opt, "config changed")
-        (dest / "gate.lock").touch(exist_ok=False)
+        if (dest / "gate.lock").exists():
+            raise FileExistsError(f"Этап 02 уже выполнен для {rid}. См. {dest}")
+        if (dest / "forecast_complete.json").is_file():
+            marker=read(dest / "forecast_complete.json")
+            require(marker["ticker"]==ticker and marker["folds"]==[x[0] for x in folds], "Другие прогнозы или даты")
+            if mode=="baseline": require(marker["forecast_sha"]==sha(clock_path(opt)), "Изменились прогнозы 6.4")
     dates = [d for c, _ in folds for d in c["B"]]
     require(len(dates) == len(set(dates)), "overlapping B dates")
     tables = []
@@ -521,6 +611,9 @@ def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
             z = pd.read_parquet(out / "scores.parquet")
         if stage != "forecast":
             tables.append(gates(z, tape, c, opt, out, model))
+    if stage=="forecast":
+        save(dest/"forecast_complete.json",dict(ticker=ticker,folds=[x[0] for x in folds],
+            forecast_sha=sha(clock_path(opt)) if mode=="baseline" else None))
     if tables:
         allrows = pd.concat(tables, ignore_index=True)
         joint = allrows[allrows.variant.isin(list("BCDE"))]
@@ -572,6 +665,7 @@ def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
                 },
             ),
         )
+        (dest/"gate.lock").touch(exist_ok=False)
     print(mode, dest)
     return rid
 

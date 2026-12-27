@@ -14,7 +14,7 @@ def features(t, p, d, horizons):
         raise ValueError("decision before first tick")
     l = np.log(p) * 1e4
     idx = (t[0] + 5 * N - 1) // (5 * N)
-    grid = np.arange(idx, t[-1] // (5 * N) + 1) * 5 * N
+    grid = np.arange(idx, t[-1] // (5 * N) + 1, dtype=np.int64) * 5 * N
     out = {}
     for name, u, v in [
         ("event", t, l),
@@ -76,7 +76,7 @@ def labels(t, p, d, h):
 
     path = delta(abs(diff))
     er = np.divide(abs(l[b] - l[a]), path, out=np.zeros(len(d)), where=path > 0)
-    grid = np.arange((t[0] + 5 * N - 1) // (5 * N), t[-1] // (5 * N) + 1) * 5 * N
+    grid = np.arange((t[0] + 5 * N - 1) // (5 * N), t[-1] // (5 * N) + 1, dtype=np.int64) * 5 * N
     v = l[t.searchsorted(grid, "right") - 1]
     c = np.r_[0, np.cumsum(np.diff(v) ** 2)]
     x = grid.searchsorted(t[a], "right")

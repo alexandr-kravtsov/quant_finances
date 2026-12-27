@@ -210,14 +210,12 @@ def plan(symbol, c):
     if symbol == "SYN":
         days = sorted(smoke_raw(c["seed"]))[1:]
         return data.folds_for(days, 5, 2, 2, 2), None
-    calendar = published(c["calendar"], c)
-    active = calendar if symbol == c["calendar"] else published(symbol, c)
-    if calendar is None:
-        raise FileNotFoundError("Common WF calendar unavailable")
-    splits = calendar[1]["folds"]
-    if active and active[1]["folds"] != splits:
-        active = None  # Incompatible history only supplies legacy W/H seeds.
-    return splits, active
+    active = published(symbol, c)
+    if active is None:
+        raise FileNotFoundError(f"{symbol} — для {data.clock.mode()} нет завершённого отбора Mark 7. "
+            f"Запустите 01_robust_trial_selection.ipynb с RUN_WALK_FORWARD=True для {symbol}. "
+            "Проверьте 01_walkforward/<id>/selection.json, config.json, trials.csv и folds.csv.")
+    return active[1]["folds"], active
 
 
 def calibrate_legacy(core, f, dates, meta, c):
@@ -403,7 +401,7 @@ def export_fold(
         "variant": expected.variant if expected is not None else "base",
         "old_score": expected.old_score if expected is not None else np.nan,
         "policy": json.dumps(pol),
-        "days": int(d.loc[d.day.isin(sp["validation_b"]), "day"].nunique()),
+        "days": len(sp["validation_b"]),
         "train_n": mask.sum(),
         "source": method,
         "a_return": results["A"]["total_return"],

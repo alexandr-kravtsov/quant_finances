@@ -1,0 +1,13 @@
+{
+  "mode": "baseline",
+  "champion": "B",
+  "challenger": "C",
+  "development_only": true,
+  "live_approved": false,
+  "run_id": "baseline_900ec05d9430",
+  "hashes": {
+    "fold_legacy\\manifest.json": "9b0a1f61e61d9ebe0bf678b7ed89e1004effb392a1c750b27b2fe793e677f127",
+    "fold_legacy\\thresholds.json": "000c1c45f14a78aeb188fa9ec9c887ea3ac9243edcef3e43e04fe09bacf43e15",
+    "fold_legacy\\train.joblib": "12a8a718989610fee7df436fbe7dcb3ff2d1b2a52f1ff419fa412169f4d2794e"
+  }
+}

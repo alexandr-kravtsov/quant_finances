@@ -124,19 +124,30 @@ from src.tradeflow import session_clock as clock
 
 def source(symbol, c):
     parent = clock.scope(WF) / symbol / "01_walkforward"
+    current=parent/"current.json"
+    if symbol not in c["wf_runs"] and current.exists():
+        pointer=load(current)
+        clock.require(pointer,current)
+        rid=pointer["run_id"]
+        if pointer["ticker"]!=symbol or not rid.isalnum():
+            raise ValueError(f"Проверьте {current}")
+        return parent / rid
     if symbol in c["wf_runs"]:
         return parent / c["wf_runs"][symbol]
     runs = [p.parent for p in parent.glob("*/folds.csv") if (p.parent / "selection.json").exists()
             and load(p.parent / "selection.json").get("session_contract") == clock.contract()]
     if len(runs) > 1:
-        raise ValueError("Specify wf_runs for " + symbol)
+        raise ValueError(f"{symbol} — несколько расчётов Mark 7. В config.json задайте wf_runs для {symbol}: {[p.name for p in runs]}")
     return runs[0] if runs else None
 
 
 def published(symbol, c):
     p = source(symbol, c)
-    if p is None or not (p / "folds.csv").exists():
+    if p is None:
         return None
+    for file in ("selection.json","folds.csv"):
+        if not (p/file).is_file():
+            raise FileNotFoundError(f"Нет {p/file}. Завершите Mark 7, ноутбук 01 для {symbol}.")
     info = load(p / "selection.json")
     clock.require(info, p)
     if not info.get("best_active"):
@@ -146,7 +157,9 @@ def published(symbol, c):
         or not info["development_only"]
         or info["development_last_day"] > c["development_end"]
     ):
-        raise ValueError("Out of bounds")
+        raise ValueError(f"{symbol} — проверьте тикер, тип и даты в {p}. Последний день Mark 7 "
+                         f"{info.get('development_last_day')}, граница Mark 8 {c['development_end']}. "
+                         "Повторите 01 Mark 7 с общей границей истории.")
     t = (
         pd.read_csv(p / "trials.csv")
         .query("state=='COMPLETE' and reused_trial.isna()")
@@ -168,8 +181,9 @@ def published(symbol, c):
 
 
 def legacy(symbol, c):
-    folder = clock.out6(ROOT,symbol)
-    meta = load(clock.model6(ROOT,symbol))
+    from src.tradeflow import research_setup as setup
+    folder = setup.folder6(ROOT,symbol)
+    meta,_ = setup.strategy6(ROOT,symbol)
     m = load(folder / "manifest.json")
     clock.require(m, folder)
     clock.require(meta, symbol)

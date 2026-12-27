@@ -132,6 +132,20 @@ def test_research_integrations(tmp_path,monkeypatch):
     meta=dict(session_contract=d.clock.contract(),mark='6.4',ticker='SYN',run_id='synthetic',class_ids=[0,1,2],window_trades=w,horizon_seconds=h,policy='reverse',policy_params=pol['params'],signal_scale=.1,max_entry_wait_seconds=5.,research_roundtrip_bps=6.)
     md=out/'export_compact/synthetic'; md.mkdir(parents=True); s.write_json(md/'SYN_strategy.json',meta)
     assert x.baseline_replay(root,'SYN',D,raw,tmp_path/'history').exact_metrics_match.all()
+    # Старая проверка 6.4 длиннее периода разработки Mark 7. Последние дни
+    # можно читать только для сверки. Ошибка в пересечении должна прерывать расчёт.
+    limited={k:v for k,v in raw.items() if k<days[-1]}
+    prefix=D[D.day.lt(days[-1])].copy()
+    check=x.baseline_replay(root,'SYN',prefix,limited,tmp_path/'prefix')
+    assert check.exact_metrics_match.all() and len(check)==4
+    proof=json.loads((tmp_path/'prefix/baseline_status.json').read_text())
+    assert proof["baseline_end"]==days[-1] and proof["development_last_day"]==days[-2]
+    with pytest.raises(RuntimeError,match="eod_price"):
+        x.baseline_replay(root,'SYN',prefix.assign(eod_price=0.),limited,tmp_path/'bad')
+    with pytest.raises(RuntimeError,match="Календарь"):
+        x.baseline_replay(root,'SYN',prefix,{k:v for k,v in limited.items() if k!=days[1]},tmp_path/'gap')
+    assert not json.loads((tmp_path/'bad/baseline_status.json').read_text())['verified']
+    assert len(D)>len(prefix)
     table,summary,model=x.discovery(root,'SYN',D,raw,days,tmp_path/'regimes',ks=(3,),threads=1,hmm_rows=500,hmm_iters=2); assert (tmp_path/'regimes/regimes.parquet').exists() and len(table)==len(D)
     folds=d.folds_for(days,4,2,2,2)
     M,C=x.conditional_experiment(root,'SYN',D,raw,folds,tmp_path/'conditional',threads=1,ks=(3,),hmm_rows=500,hmm_iters=2,min_expert=60,min_class=5,cost=0.,clf_params=params,reg_params=params,min_fills=2,min_days=1); assert len(M)==2*6*2 and set(C.variant)==set(x.VARIANTS)

@@ -5,11 +5,12 @@
     "ROSN",
     "SMLT",
     "VTBR",
-    "YDEX"
+    "YDEX",
+    "MAGN"
   ],
-  "calendar": "GAZP",
+  "calendar": "per_symbol",
   "wf_runs": {},
-  "development_end": "2026-12-10",
+  "development_end": "2026-12-20",
   "capital": 1000000,
   "costs": [
     6,
@@ -37,7 +38,8 @@
     "SMLT": 1,
     "VTBR": 1,
     "YDEX": 1,
-    "SYN": 1
+    "SYN": 1,
+    "MAGN": 10
   },
   "entry_budget": 0.998,
   "paired_search": true,
@@ -49,5 +51,6 @@
   "consensus_peer": {
     "SYN": 1
   },
-  "require_resolved_A": true
+  "require_resolved_A": true,
+  "research_symbol": "ROSN"
 }

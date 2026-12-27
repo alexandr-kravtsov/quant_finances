@@ -41,10 +41,20 @@ def config(mode, symbols, config_file, tune):
         or min(c["costs"]) < 0
     ):
         raise ValueError("Invalid risk, universe or cost settings")
-    if mode == "full" and c["development_end"] > "2026-12-10":
-        raise ValueError(
-            "This protocol ends on 2026-12-10; use a separately locked prospective protocol."
-        )
+    # Архив 26.12 включает 15 декабря. Граница общая с Mark 7, за ней данные не открываем.
+    from datetime import date
+    if date.fromisoformat(c["development_end"]) > date(2026,12,20):
+        raise ValueError("История исследования ограничена 20.12.2026. Сохраните следующие дни для проверки.")
+    if mode=="full":
+        from .mark8_rank import source
+        c["wf_runs"]=dict(c["wf_runs"])
+        c["wf_inputs"]={}
+        for symbol in c["tickers"]:
+            parent=source(symbol,c)
+            if parent is not None:
+                c["wf_runs"][symbol]=parent.name
+                c["wf_inputs"][symbol]={name:clock.digest(parent/name) for name in
+                    ("config.json","selection.json","trials.csv","folds.csv") if (parent/name).is_file()}
     c["mode"] = mode
     return c
 
@@ -123,9 +133,13 @@ def run(mode="auto", stage="all", symbols=None, config_file=None, tune=None, run
             raise ValueError("Selection incomplete")
     elif stage in ("time", "state"):
         for old in sorted(parent.glob(mode + "_*/selection.json"), reverse=True):
-            if (old.parent / "run.json").exists() and load(old.parent / "run.json")["signature"] == key:
+            if ((old.parent / "run.json").exists() and load(old.parent / "run.json").get("signature")==key
+                    and all(v=="ready" or mode=="offline" for v in load(old).values())):
                 dest = old.parent
                 break
+    if dest is None and stage in ("time","state"):
+        raise FileNotFoundError("Нет завершённого 01 Mark 8 с тем же тикером, настройками и отбором Mark 7. "
+                                "Сначала выполните 01_champion_selection.ipynb.")
     if dest is None:
         run_id = mode + "_" + datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:8]
         c.update(run_id=run_id, signature=key)

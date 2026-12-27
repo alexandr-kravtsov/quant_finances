@@ -1,13 +1,6 @@
 {
   "ticker": "ROSN",
-  "original_parity": {
-    "matched": 527070,
-    "expected": 546294,
-    "regime_match": 1.0,
-    "ewma_match": 1.0,
-    "kmeans_match": 0.006820725899785607,
-    "dbscan_match": 0.9375965241808488
-  },
+  "original_parity": "[Errno 2] No such file or directory: 'c:\\\\JERICHON-Git\\\\JERICHON\\\\research\\\\tradeflow\\\\mark_6\\\\outputs\\\\mark_6_4\\\\penultimate\\\\ROSN\\\\manifest.json'",
   "train_days": [
     "2026-08-31",
     "2026-09-01",
@@ -62,18 +55,18 @@
   "hmm_bic": [
     {
       "k": 3,
-      "bic": 888119.6458780689,
-      "train_loglik": -443719.82696980133
+      "bic": 888119.6458780691,
+      "train_loglik": -443719.82696980145
     },
     {
       "k": 4,
-      "bic": 735538.2958527267,
-      "train_loglik": -367292.0568082459
+      "bic": 735538.2958527269,
+      "train_loglik": -367292.056808246
     },
     {
       "k": 5,
-      "bic": 389712.90203925496,
-      "train_loglik": -194231.29714071497
+      "bic": 389712.9020392548,
+      "train_loglik": -194231.2971407149
     }
   ],
   "hmm_states": 5,

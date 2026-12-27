@@ -1,0 +1,9 @@
+{
+  "pairs": 62,
+  "improved": 22,
+  "worsened": 38,
+  "equal": 2,
+  "median_change_pp": -0.7068677531276546,
+  "subset": "unique complete W/H, before new eligibility filters",
+  "independent": false
+}

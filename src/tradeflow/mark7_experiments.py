@@ -8,6 +8,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.spatial.distance import jensenshannon
 from . import mark7_data as data
+from . import research_setup as setup
 from . import mark7_regimes as reg
 from . import mark7_execution as ex
 from .mark7_selection import write_json, ledger_files, robust_fold_score, select_barriers
@@ -15,9 +16,7 @@ from .mark7_selection import write_json, ledger_files, robust_fold_score, select
 VARIANTS=['A_original','B_no_regime','C_improved_global','D_hard_no_fallback','E_hard_fallback','F_soft_mixture']
 
 def read_strategy(root,ticker):
-    p=data.clock.model6(root,ticker)
-    m=json.loads(p.read_text(encoding='utf-8')); assert m['ticker']==ticker and m['mark']=='6.4' and m['class_ids']==[0,1,2]
-    data.clock.require(m,p)
+    m,p=setup.strategy6(root,ticker)
     policy=dict(mode=m['policy'],params=m['policy_params'],scale=float(m['signal_scale']),stop_bps=0.,take_bps=0.)
     return m,policy,p
 
@@ -32,32 +31,87 @@ def load_trusted_bundle(meta,path):
     return obj
 
 def original_periods(root,ticker,d):
-    cov=pd.read_csv(data.clock.out6(root,ticker)/'coverage.csv'); period=np.full(len(d),'new_development',object)
+    cov=pd.read_csv(setup.folder6(root,ticker)/'coverage.csv'); period=np.full(len(d),'new_development',object)
     for r in cov.itertuples(): period[d.day.between(r.start,r.end).to_numpy()]='research_history' if r.period=='test' else r.period
     return period,cov
 
 def baseline_replay(root,ticker,d,raw,dest):
     """Original frozen export, ONLY original observed dates, never called independent Test."""
-    dest=Path(dest); m,policy,path=read_strategy(root,ticker); out=data.clock.out6(root,ticker); core=data.load_core(root)
-    periods,cov=original_periods(root,ticker,d); take=periods!='new_development'; dd=d.loc[take].copy(); dd['period']=periods[take]
-    if not len(dd): raise RuntimeError('No original period available')
-    w,h=m['window_trades'],m['horizon_seconds']; p=out/'local_forecasts.parquet'; compare=None
-    # Prefer original saved forecasts for exact replay. If missing, use saved trusted compact model.
-    if p.exists():
-        f=pd.read_parquet(p); f=f[f.window.eq(w)&f.h.eq(h)&f.run_id.eq(m['run_id'])].copy(); f=f[f.ts.isin(dd.ts)]; f['period']=f.period.replace({'test':'research_history'}); compare='stored_forecasts'
-        if len(f)!=len(dd) or not f.ts.is_unique: raise RuntimeError('Stored forecast coverage mismatch')
+    dest=Path(dest); dest.mkdir(exist_ok=True,parents=True)
+    write_json(dest/'baseline_status.json',dict(verified=False,reason='Проверка не завершена'))
+    m,policy,path=read_strategy(root,ticker)
+    out=setup.folder6(root,ticker); core=data.load_core(root)
+    periods,cov=original_periods(root,ticker,d)
+    if list(cov.period)!=['train','validation_a','validation_b','test'] or any(
+        b<=a for a,b in zip(cov.end,cov.start.iloc[1:])):
+        raise RuntimeError('Некорректные периоды Mark 6.4')
+    # Воспроизводим ВСЮ прежнюю выборку отдельно от входа исследования.
+    # Более поздние строки не передаются в обучение, выбор вариантов или графики Mark 7.
+    w,h=m['window_trades'],m['horizon_seconds']
+    p=out/'local_forecasts.parquet'
+    if p.is_file():
+        f=pd.read_parquet(p)
+        if not (f.ticker.eq(ticker)&f.run_id.eq(m['run_id'])).all():
+            raise RuntimeError('Прогнозы другого тикера или запуска Mark 6.4')
+        f=f[f.window.eq(w)&f.h.eq(h)].copy()
+        compare='stored_forecasts'
+        if (out/'daily_equity.csv').is_file():
+            daily=pd.read_csv(out/'daily_equity.csv')
+            ref=daily[(daily.configuration=='best') & (daily.cost==m['research_roundtrip_bps']) &
+                      (daily.max_entry_wait==m['max_entry_wait_seconds'])]
+            calendar={r.period: sorted(ref[ref.period.eq(r.period)].day.tolist()) for r in cov.itertuples()}
+        else:
+            folder=out/'checkpoints'/m['run_id']/'raw'
+            observed_days=sorted(p.stem[len(ticker)+1:] for p in folder.glob(f'{ticker}_*.npz'))
+            calendar={r.period:[d for d in observed_days if r.start<=d<=r.end] for r in cov.itertuples()}
     else:
-        obj=load_trusted_bundle(m,path); z=data.scale_data(dd,raw,w,h); X,names=data.feature_matrix(dd,z,obj); assert names==m['feature_order']; pp,mu=data.predict_pair((obj['classifier'],obj['regressor']),X); f=data.forecast(dd,pp,mu,w,h,m['run_id']); f['period']=dd.period.to_numpy(); compare='reconstructed_export'
+        if m.get('metadata_only'):
+            raise FileNotFoundError('Нужны local_forecasts.parquet или полный экспорт Mark 6.4')
+        obj=load_trusted_bundle(m,path)
+        historical=data.load_raw(root,ticker,last_day=cov.end.max())
+        dd=data.build_base(historical,ticker)
+        dd['period']=original_periods(root,ticker,dd)[0]
+        dd=dd[dd.period.ne('new_development')].copy()
+        z=data.scale_data(dd,historical,w,h)
+        X,names=data.feature_matrix(dd,z,obj)
+        if names!=m['feature_order']: raise RuntimeError('Состав признаков изменился')
+        pp,mu=data.predict_pair((obj['classifier'],obj['regressor']),X)
+        f=data.forecast(dd,pp,mu,w,h,m['run_id']); f['period']=dd.period.to_numpy()
+        compare='reconstructed_export'
+        calendar={r.period:[x for x in sorted(historical) if r.start<=x<=r.end] for r in cov.itertuples()}
+    f['period']=f.period.replace({'test':'research_history'})
+    if f.empty or not f.ts.is_unique or len(f)!=cov.decision_events.sum():
+        raise RuntimeError(f"Mark 6.4 — ожидается {cov.decision_events.sum()} уникальных событий, получено {len(f)}")
+    if not raw or not len(d): raise RuntimeError('Пустой вход Mark 7')
+    # Текущий префикс должен совпасть с исходным, включая дни без сделок стратегии.
+    boundary=max(raw)
+    expected={day for days in calendar.values() for day in days if day<=boundary}
+    observed={day for day in raw if cov.start.min()<=day<=min(boundary,cov.end.max())}
+    if expected!=observed:
+        raise RuntimeError(f'Календарь Mark 7 отличается от Mark 6.4. Даты {sorted(expected^observed)[:10]}')
+    left=d.loc[periods!='new_development'].sort_values('ts').reset_index(drop=True)
+    right=f[f.day.le(boundary)].sort_values('ts').reset_index(drop=True)
+    if not len(left) or len(left)!=len(right):
+        raise RuntimeError(f'Общая история до {boundary} — событий Mark 7 {len(left)}, Mark 6.4 {len(right)}')
+    for col in ['ts','entry_ts','eod_at','eod_ts','price','entry_price','eod_price','eod_index','eod_rule','eod_contract']:
+        a,b=left[col],right[col]
+        same=(np.allclose(a,b,rtol=1e-8,atol=1e-8,equal_nan=True) if col in ('price','entry_price','eod_price')
+              else (a.eq(b) | (a.isna() & b.isna())).fillna(False).all())
+        if not same: raise RuntimeError(f'Mark 6.4 и 7 расходятся в {col} на общей истории')
     old=pd.read_csv(out/'metrics.csv'); rows=[]
     for row in cov.itertuples():
-        label='research_history' if row.period=='test' else row.period; part=f[f.period.eq(label)]; dates=[x for x in sorted(raw) if row.start<=x<=row.end]
-        if len(dates)!=row.observed_days or len(part)!=row.decision_events: raise RuntimeError('Original coverage incomplete: baseline cannot be exact')
+        label='research_history' if row.period=='test' else row.period; part=f[f.period.eq(label)]; dates=calendar[row.period]
+        if (len(set(dates))!=len(dates) or len(dates)!=row.observed_days or len(part)!=row.decision_events
+                or not set(part.day)<=set(dates) or not dates or (dates[0],dates[-1])!=(row.start,row.end)):
+            raise RuntimeError(f'{row.period} — дней {len(dates)}/{row.observed_days}, событий {len(part)}/{row.decision_events}. Проверьте {out}')
         p=ex.prepare_with_signals(core,part,m['max_entry_wait_seconds']); r,_=ex.score_policy(core,p,policy,m['research_roundtrip_bps'],dates)
         q=old[(old.trial.eq(json.loads((out/'manifest.json').read_text())['selected_trial']))&old.period.eq(row.period)&old.cost.eq(m['research_roundtrip_bps'])&old.max_entry_wait.eq(m['max_entry_wait_seconds'])]
         exact=len(q)==1 and np.isclose(q.iloc[0].total_return,r['total_return'],atol=5e-6) and q.iloc[0].fills==r['fills'] and q.iloc[0].episodes==r['episodes']
         rows.append(dict(period=label,source=compare,exact_metrics_match=bool(exact),**r))
     R=pd.DataFrame(rows); R.to_csv(dest/'frozen_baseline.csv',index=False)
     if not R.exact_metrics_match.all(): raise RuntimeError('Baseline mismatch: inspect frozen_baseline.csv before interpreting improvements')
+    write_json(dest/'baseline_status.json',dict(verified=True,ticker=ticker,run_id=m['run_id'],
+               baseline_end=cov.end.max(),development_last_day=boundary,overlap_events=len(left),source=compare))
     return R
 
 def discovery(root,ticker,d,raw,days,dest,ks=(3,4,5),threads=4,seed=13,hmm_rows=60000,hmm_iters=12):
@@ -65,11 +119,18 @@ def discovery(root,ticker,d,raw,days,dest,ks=(3,4,5),threads=4,seed=13,hmm_rows=
     train_days=[x for x in days if x<=str(cov.loc[cov.period.eq('train'),'end'].iloc[0])]
     if not train_days: raise RuntimeError('No original Train')
     # Audit original EWMA, optional exact cluster parity on original train-fitted checkpoint.
-    mask=d.day.isin(train_days); cl=data.fit_clusters(d,mask,seed,threads); k,b=data.cluster_predict(d,cl)
+    if max(days)<str(cov.loc[cov.period.eq('train'),'end'].iloc[0]):
+        raise RuntimeError('Для сверки недостаточно исходных дней обучения')
+    # Номера кластеров имеют смысл только для той же обучающей выборки и того же seed.
+    seed6=meta.get('preprocessing',{}).get('seed')
+    if seed6 is None:
+        cfg=setup.folder6(root,ticker)/'checkpoints'/meta['run_id']/'config.json'
+        seed6=json.loads(cfg.read_text(encoding='utf-8')).get('seed',seed)
+    mask=d.day.isin(train_days); cl=data.fit_clusters(d,mask,seed6,threads); k,b=data.cluster_predict(d,cl)
     old_parity='checkpoint unavailable'
     try:
         _,_,_,old,_,_,_=data.load_old(root,ticker); paired=d[['ts','regime','smooth60']].merge(old[['ts','regime','smooth60','kmeans','dbscan']],on='ts',suffixes=('_new','_old')); z=pd.DataFrame(dict(ts=d.ts,k_new=k,b_new=b)); paired=paired.merge(z,on='ts')
-        old_parity=dict(matched=len(paired),expected=len(old),regime_match=float((paired.regime_new==paired.regime_old).mean()),ewma_match=float((paired.smooth60_new==paired.smooth60_old).mean()),kmeans_match=float((paired.k_new==paired.kmeans).mean()),dbscan_match=float((paired.b_new==paired.dbscan).mean()))
+        old_parity=dict(matched=len(paired),expected=int(old.day.isin(days).sum()),seed_mark6=seed6,regime_match=float((paired.regime_new==paired.regime_old).mean()),ewma_match=float((paired.smooth60_new==paired.smooth60_old).mean()),kmeans_match=float((paired.k_new==paired.kmeans).mean()),dbscan_match=float((paired.b_new==paired.dbscan).mean()))
     except (FileNotFoundError,RuntimeError) as e: old_parity=str(e)
     model=reg.fit_regime_model(d,train_days,ks,hmm_rows,seed,threads,hmm_iters); table=reg.regime_table(d,model); table['kmeans']=k; table['dbscan']=b; table['period']=periods
     assert np.array_equal(table.ewma_60.to_numpy(),d.smooth60.to_numpy()),'Original EWMA mismatch'

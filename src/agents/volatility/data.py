@@ -31,24 +31,23 @@ def sha(path):
 def ns(s):
     return pd.to_datetime(s,utc=True).to_numpy(dtype='datetime64[ns]').astype('int64')
 
-from src.tradeflow import session_clock as clock
+from src.tradeflow import session_clock as clock, research_setup as setup
 def load_bundle(root,ticker):
     from research.tradeflow.mark_6 import execution_core_mark_6_4 as core
-    root=Path(root); ticker=ticker.upper(); folder=clock.out6(root,ticker)
+    root=Path(root); ticker=ticker.upper(); folder=setup.folder6(root,ticker)
     manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
     clock.require(manifest,folder)
     assert manifest['ticker']==ticker
     selected=next((x for x in manifest['scales'] if x['trial']==manifest['selected_trial']),None)
     if selected is None: raise ValueError(f'{ticker}: FLAT selected; no active frozen baseline')
-    modeldir=clock.model6(root,ticker).parent
-    meta=json.loads((modeldir/f'{ticker}_strategy.json').read_text(encoding='utf-8'))
-    clock.require(meta,modeldir)
+    meta,src=setup.strategy6(root,ticker)
+    modeldir=src.parent
     for k,v in [('run_id',manifest['run_id']),('ticker',ticker),('window_trades',selected['window']),('horizon_seconds',selected['h']),('policy',selected['mode']),('policy_params',selected['params'])]:
         if meta[k]!=v: raise ValueError(f'{ticker}: manifest/model mismatch {k}: {meta[k]} vs {v}')
     np.testing.assert_allclose(meta['signal_scale'],selected['scale'],rtol=0,atol=1e-12)
     assert meta['mark']=='6.4' and meta['class_order']==['down','flat','up']
     assert float(meta['research_roundtrip_bps'])==COST
-    modelpath=modeldir/meta['model_file']
+    modelpath=modeldir/meta.get('model_file','__no_model__')
     if modelpath.is_file() and meta.get('model_sha256') and sha(modelpath)!=meta['model_sha256']:
         raise ValueError(f'{ticker}: compact model SHA mismatch')
     p=folder/'local_forecasts.parquet'

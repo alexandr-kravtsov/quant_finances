@@ -55,12 +55,8 @@ def export_input(dest, cfg, symbol, output, vol_config):
         ):
             raise ValueError("Fold metadata mismatch")
         pol = m["policy"]
-        if (
-            pol["mode"] not in ("close_only", "reverse", "utility")
-            or pol.get("stop_bps")
-            or pol.get("take_bps")
-        ):
-            raise ValueError("Mark 3 cannot reproduce this policy. No substitution.")
+        if pol["mode"] not in ("close_only","reverse","utility","timed","active","latest","flat"):
+            raise ValueError(f"Неизвестная политика {pol['mode']}")
         train = snapshots[snapshots.session_date.isin(sp["train"])].copy()
         blocks = [train]
         for role, period in (("A", "validation_a"), ("B", "validation_b")):

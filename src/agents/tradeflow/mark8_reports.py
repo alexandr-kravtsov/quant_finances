@@ -193,10 +193,16 @@ def observed_141(p, folder, c):
 def historical(symbol, c, d):
     d.mkdir(parents=True, exist_ok=True)
     from src.tradeflow import session_clock as clock
-    old = clock.out6(ROOT,symbol)
+    from src.tradeflow import research_setup as setup
+    old = setup.folder6(ROOT,symbol)
     if (old / "scale_trials.csv").exists() and (old / "manifest.json").exists() and load(old / "manifest.json").get("selected_trial") is not None:
-        short = legacy(symbol, c)
-        short.to_csv(d / "legacy_shortlist.csv", index=False)
+        try:
+            short = legacy(symbol, c)
+        except FileNotFoundError as e:
+            # Mark 8 повторяет прогнозы Mark 7. Исторический обзор 6.4 необязателен.
+            save(d/"legacy_unavailable.json",{"reason":str(e)})
+            short = None
+        if short is not None: short.to_csv(d / "legacy_shortlist.csv", index=False)
         history = old / "metrics.csv"
         if history.exists():
             z = pd.read_csv(history)
@@ -216,7 +222,7 @@ def historical(symbol, c, d):
                     "fills",
                     "win_rate",
                 ]
-            ].assign(history_run=short.history_run.iloc[0], independent=False).to_csv(
+            ].assign(history_run=load(old / "manifest.json")["run_id"], independent=False).to_csv(
                 d / "mark64_history.csv", index=False
             )
     src = published(symbol, c)

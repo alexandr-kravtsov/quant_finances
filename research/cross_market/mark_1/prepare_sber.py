@@ -7,6 +7,7 @@ def prepare(root,test_start):
     datetime.date.fromisoformat(test_start)
     root=Path(root).resolve();original=root/'research/tradeflow/mark_6/order_flow_mark_6.4.ipynb';raw=original.read_bytes();n=nbformat.reads(raw.decode('utf-8'),as_version=4)
     c=next(x for x in n.cells if x.cell_type=='code');s=c.source
+    s=s.replace("TICKER=setup.symbol()","TICKER='SBER'")
     s,count=re.subn(r"(?m)^TICKER=['\"][A-Z]+['\"]([^\n]*)$",r"TICKER='SBER'\1",s);assert count==1
     s=s.replace("TICKER=os.environ.get('JERICHON_SYMBOL',TICKER)","")
     if "clock.out6(ROOT,TICKER)" in s:

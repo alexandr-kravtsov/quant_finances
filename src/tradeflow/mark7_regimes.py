@@ -84,7 +84,9 @@ def filter_hmm(X,days,model):
 def filter_step(x,model,previous=None):
     em,_=emission(np.asarray(x,float).reshape(1,-1),model['means'],model['var']); prior=model['pi'] if previous is None else np.asarray(previous)@model['trans']; v=prior*em[0]; return v/v.sum()
 
-def fit_regime_model(d,train_days,ks=(3,4,5),max_train_rows=60000,seed=13,threads=4,iters=12):
+def fit_regime_model(d,train_days,ks=(3,4,5),max_train_rows=60000,seed=13,threads=4,iters=12,*,confidence=.50,enter=.55,margin=.12,exit=.35):
+    if not (0<=exit<=enter<=1 and 0<=margin<=1 and 0<=confidence<=1 and iters>0 and len(ks)>0 and min(ks)>=2):
+        raise ValueError("Проверьте пороги и параметры модели режимов")
     tr=d.day.isin(train_days); assert tr.any()
     X=d[OBS_COLS].replace([np.inf,-np.inf],np.nan); med=X.loc[tr].median().fillna(0); X=X.fillna(med); sc=StandardScaler().fit(X.loc[tr]); X=sc.transform(X)
     # Fit on latest COMPLETE Train sessions within a computational cap (never sample individual timestamps).
@@ -96,12 +98,12 @@ def fit_regime_model(d,train_days,ks=(3,4,5),max_train_rows=60000,seed=13,thread
     fitmask=d.day.isin(dates).to_numpy(); assert np.all(tr.to_numpy()[fitmask])
     candidates=[fit_hmm(X[fitmask],d.day.to_numpy()[fitmask],k,seed,iters,threads) for k in ks]
     model=min(candidates,key=lambda x:x['bic']) # train-only heuristic; not an iid significance test
-    return dict(median=med,scaler=sc,hmm=model,obs_cols=OBS_COLS,fit_days=sorted(dates),bic_table=[{k:m[k] for k in ['k','bic','train_loglik']} for m in candidates])
+    return dict(confidence=confidence,switch=dict(enter=enter,margin=margin,exit=exit),median=med,scaler=sc,hmm=model,obs_cols=OBS_COLS,fit_days=sorted(dates),bic_table=[{k:m[k] for k in ['k','bic','train_loglik']} for m in candidates])
 
 def regime_predictions(d,model):
     X=model['scaler'].transform(d[model['obs_cols']].replace([np.inf,-np.inf],np.nan).fillna(model['median']))
-    p=filter_hmm(X,d.day,model['hmm']); hard=np.argmax(p,axis=1); hard[p.max(1)<.50]=UNKNOWN
-    hstate=hysteresis(p,d.day,enter=.55,margin=.12,exit=.35)
+    p=filter_hmm(X,d.day,model['hmm']); hard=np.argmax(p,axis=1); hard[p.max(1)<model.get("confidence",.50)]=UNKNOWN
+    hstate=hysteresis(p,d.day,**model.get("switch",{}))
     return p,hard,hstate
 
 def extra_features(d,p,hstate):
@@ -121,7 +123,7 @@ def regime_table(d,model,halves=(15,30,60,120,300)):
         p=ewma_prob(d,half); out[f'ewma_{half}']=np.argmax(p,axis=1)
         if half==60:
             for k in range(4): out[f'ewma_p{k}']=p[:,k]
-            out['hysteresis_60']=hysteresis(p,d.day)
+            out['hysteresis_60']=hysteresis(p,d.day,**model.get("switch",{}))
     p,hard,hs=regime_predictions(d,model); out['hmm']=hard; out['hmm_hysteresis']=hs
     for k in range(p.shape[1]): out[f'hmm_p{k}']=p[:,k]
     return out

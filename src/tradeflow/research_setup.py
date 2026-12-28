@@ -6,18 +6,18 @@ from pathlib import Path
 from . import session_clock as clock
 
 ROOT = Path(__file__).resolve().parents[2]
-CONFIG = ROOT / "research/tradeflow/mark_8/config.json"
 
 
-def settings():
-    return json.loads(CONFIG.read_text(encoding="utf-8-sig"))
-
-
-def symbol():
-    ticker = os.getenv("JERICHON_SYMBOL") or settings()["research_symbol"]
+def begin(ticker, exit_mode):
+    """Каждый запуск явно выбирает тикер и время выхода из первой ячейки."""
+    import re
     ticker = ticker.strip().upper()
-    if not ticker.isalnum():
-        raise ValueError("Проверьте research_symbol в " + str(CONFIG))
+    if not re.fullmatch(r"[A-Z][A-Z0-9]{0,15}", ticker):
+        raise ValueError("Проверьте TICKER в первой ячейке")
+    if exit_mode not in clock.MODES:
+        raise ValueError("EXIT_MODE должен быть penultimate или at21")
+    # Мост к существующему session_clock. Параметр ядра всегда заменяется значением ячейки.
+    os.environ["JERICHON_EXIT_MODE"] = exit_mode
     print("Тикер", ticker, "• выход", clock.mode())
     return ticker
 
@@ -76,10 +76,10 @@ def inspect_local(ticker, check_tape=False):
     """Проверка наличия входов без записи, загрузки моделей и запуска подбора."""
     from . import mark7_data
     from src.agents.tradeflow import mark8_rank
-    c = settings()
+    c = dict(wf_runs={}, development_end="9999-12-31")
     tape = ROOT / "data/realtime" / ticker
     count = sum(1 for _ in tape.glob("*/trades.parquet"))
-    print(f"\n{ticker}  |  {clock.mode()}  |  до {c['development_end']}  |  файлов ленты {count}")
+    print(f"\n{ticker}  |  {clock.mode()}  |  файлов ленты {count}")
     if not count:
         print("Для расчёта на рынке нужна исходная лента", tape / "<дата>" / "trades.parquet")
     out = folder6(ROOT, ticker)
@@ -107,12 +107,12 @@ def inspect_local(ticker, check_tape=False):
             print("Для Mark 8 выполните 01_robust_trial_selection.ipynb с RUN_WALK_FORWARD=True.")
             return
         path, info, rows = wf
-        conf = mark8_rank.load(path / "config.json")
+        conf = mark8_rank.load(mark8_rank.training_record(path))
         if conf["folds"] != info["folds"] or conf["ticker"] != ticker or rows.empty:
             raise ValueError(f"Проверьте блоки и тикер в {path}")
         print("Mark 7", path.name, "• блоков", len(info["folds"]), "• вариантов", rows.trial.nunique())
         if check_tape and count:
-            raw = mark7_data.load_raw(ROOT, ticker, c["development_end"])
+            raw = mark7_data.load_raw(ROOT, ticker, info["development_last_day"])
             if mark7_data.raw_fingerprint(raw) != info["development_raw_hash"]:
                 print("Лента отличается. Восстановите исходные файлы или повторите 01 Mark 7 для этой истории.")
                 return
@@ -125,10 +125,10 @@ def inspect_local(ticker, check_tape=False):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description="Какие расчёты уже есть на диске")
-    parser.add_argument("tickers", nargs="*")
+    parser.add_argument("tickers", nargs="+")
     parser.add_argument("--check-tape", action="store_true", help="Сверить весь массив сделок с Mark 7")
     args = parser.parse_args()
-    for name in args.tickers or [symbol()]:
+    for name in args.tickers:
         if not name.isalnum():
             parser.error("Неверный тикер")
         inspect_local(name.upper(), args.check_tape)

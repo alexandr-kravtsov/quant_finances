@@ -13,6 +13,10 @@ from src.agents.tradeflow.mark8_rank import HOME, load, published, rank
 from src.agents.tradeflow.mark8_replay import gated, run, sessions
 
 
+def fixture_params():
+    return {'base_commit': 'd735842d97dab91803cbc9d9b1ccc7aa9a6f23f5', 'tickers': ['GAZP', 'ROSN', 'SMLT', 'VTBR', 'YDEX', 'MAGN'], 'calendar': 'per_symbol', 'wf_runs': {}, 'development_end': '2026-12-20', 'capital': 1000000, 'costs': [6, 8, 12], 'cutoff_msk': 'penultimate', 'min_fills': 20, 'min_days': 3, 'min_episodes': 10, 'min_retention': 0.2, 'max_dd': 0.1, 'reference_trial': {}, 'target_trials': {}, 'legacy_n': 6, 'threads': 4, 'seed': 13, 'state_theta_default': 1.8, 'min_dependency_days': 5, 'allow_refit': True, 'gate_dir': None, 'lot_sizes': {'GAZP': 10, 'ROSN': 1, 'SMLT': 1, 'VTBR': 1, 'YDEX': 1, 'SYN': 1, 'MAGN': 10}, 'entry_budget': 0.998, 'paired_search': True, 'search_budget': 10, 'bootstrap_draws': 1000, 'trace_stress': False, 'open_tolerance_sec': 120, 'minimum_train_sessions': 15, 'consensus_peer': {'SYN': 1}, 'require_resolved_A': True, 'research_symbol': 'ROSN'}
+
+
 def signal(s, t=1, mu=12):
     return Event(f"SYN:{t * NS}:0", t * NS, t * NS, 0.4 - 0.1 * s, 0.2, 0.4 + 0.1 * s, mu, 0.2)
 
@@ -123,7 +127,7 @@ def mini():
                 "peer_sign": 1,
             }
         )
-    return day, raw, pd.DataFrame(rows), dict(load(HOME / "config.json"), exit_mode="observed23")
+    return day, raw, pd.DataFrame(rows), dict(fixture_params(), exit_mode="observed23")
 
 
 def test_same_event_gate_and_ns_precision():
@@ -191,7 +195,7 @@ def test_no_future_quantity_or_expired_fill():
 
 
 def test_rank_and_flat():
-    c = load(HOME / "config.json")
+    c = fixture_params()
     rows = []
     for i, rs in enumerate(
         [
@@ -235,7 +239,7 @@ def test_stale_published_selection_is_ineligible(tmp_path, monkeypatch):
     (p / "folds.csv").touch()
     (p / "selection.json").write_text('{"selected": {"trial": 53}}')
     monkeypatch.setattr(ranking, "WF", tmp_path)
-    c = load(HOME / "config.json")
+    c = fixture_params()
     assert published("GAZP", c) is None
     with pytest.raises(clock.MissingClose):
         published("GAZP", dict(c, wf_runs={"GAZP": "old"}))
@@ -269,11 +273,11 @@ def test_single_outlier_cannot_promote():
         },
     )
     b = Obj(days=a.days.assign(daily_return=0.0), metrics=a.metrics)
-    assert paired_score(a, b, load(HOME / "config.json"))[0] == 0
+    assert paired_score(a, b, fixture_params())[0] == 0
 
 
 def test_model_roundtrip_and_past_only(tmp_path):
-    c = load(HOME / "config.json")
+    c = fixture_params()
     c.update(run_id="unit", min_days=1, min_fills=1, min_episodes=1, min_retention=0)
     fore.train("SYN", c, tmp_path)
     folder = tmp_path / "fit/trial_1/fold_0"
@@ -297,7 +301,7 @@ def test_model_roundtrip_and_past_only(tmp_path):
 
 
 def test_checkpoint_reuse_per_fold(tmp_path, monkeypatch):
-    cfg = load(HOME / "config.json")
+    cfg = fixture_params()
     cfg.update(run_id="unit", min_days=1, min_fills=1, min_episodes=1, min_retention=0)
     cfg["reference_trial"]["SYN"] = 1
     cfg["target_trials"]["SYN"] = [1, 2]
@@ -371,13 +375,11 @@ def test_two_direction_gate_and_no_reversal_after_veto():
 def test_vol_input_train_snapshots_and_hashes(tmp_path):
     from src.agents.tradeflow.mark8_volatility import export_input
 
-    c = load(HOME / "config.json")
+    c = fixture_params()
     c.update(run_id="test", min_days=1, min_fills=1, min_episodes=1, min_retention=0, max_dd=0.9)
     fore.train("SYN", c, tmp_path)
-    options = tmp_path / "options.json"
-    fore.save(options, {"ticker": "GAZP"})
     target = tmp_path / "adapter"
-    doc = export_input(tmp_path, c, "SYN", target, options)
+    doc = export_input(tmp_path, c, "SYN", target)
     assert len(doc["folds"]) == 2 and doc["synthetic"]
     for rec in doc["folds"]:
         path = target / rec["forecast"]
@@ -391,13 +393,13 @@ def test_vol_input_train_snapshots_and_hashes(tmp_path):
         assert rec["trained_through"] < min(rec["A"]) < min(rec["B"])
         assert not {"r", "session_end", "entry_ts", "entry_price", "last_price"}.intersection(f)
     with pytest.raises(FileExistsError):
-        export_input(tmp_path, c, "SYN", target, options)
+        export_input(tmp_path, c, "SYN", target)
 
 
 def test_published_cutoff_diagnostics_if_available(tmp_path):
     from src.agents.tradeflow.mark8_reports import observed_141
 
-    c = load(HOME / "config.json")
+    c = fixture_params()
     p = HOME.parent / "mark_7/outputs/GAZP/01_walkforward" / "d8095b4c12a81ecf"
     if not (p / "best_fold0_cutoff_diagnostics.csv").exists():
         pytest.skip("No legacy cutoff diagnostics")

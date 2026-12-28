@@ -175,12 +175,12 @@ def recover_history(root,ticker,dest,costs=ex.COSTS,limit=None,shortlist_n=6):
     return M,S
 
 
-def select_barriers(core,prep,dates,policy,cost,min_fills,min_days):
+def select_barriers(core,prep,dates,policy,cost,min_fills,min_days,stops=(0,20,40,80,160),takes=(0,20,40,80,160,320)):
     """Keep the selected policy FIXED, tune only two protective thresholds on A."""
     if policy['mode']=='flat': return policy,ex.score_policy(core,prep,policy,cost,dates)[0]
     best=None
-    for sl in [0.,20.,40.,80.,160.]:
-        for tp in [0.,20.,40.,80.,160.,320.]:
+    for sl in stops:
+        for tp in takes:
             p=policy|dict(stop_bps=sl,take_bps=tp); r,_=ex.score_policy(core,prep,p,cost,dates)
             if ex.eligible(r,min_fills,min_days) and r['total_return']>0 and (best is None or r['objective']>best[0]): best=(r['objective'],p,r)
     if best is None: return policy,ex.score_policy(core,prep,policy,cost,dates)[0]
@@ -190,7 +190,16 @@ def robust_fold_score(rows,min_fills,min_days):
     if not rows or any(not ex.eligible(r,min_fills,min_days) for r in rows): return None
     a=np.asarray([r['objective'] for r in rows]); med=np.median(a); return float(med-.25*np.median(abs(a-med)))
 
-def walk_forward_search(root,ticker,d,raw,days,folds,dest,seed_scales=(),trials=24,policy_trials=12,threads=4,seed=13,min_fills=20,min_days=3,cost=6.,clf_params=None,reg_params=None):
+def walk_forward_search(root,ticker,d,raw,days,folds,dest,seed_scales=(),trials=24,policy_trials=12,threads=4,seed=13,min_fills=20,min_days=3,cost=6.,clf_params=None,reg_params=None,
+                        window=(25,2000,5),horizon=(15,1200,5),stops=(0,20,40,80,160),takes=(0,20,40,80,160,320),cluster=None,space=None):
+    for axis in (window,horizon):
+        if len(axis)!=3 or not all(type(v)==int and v>0 for v in axis) or axis[1]<axis[0] or (axis[1]-axis[0])%axis[2]:
+            raise ValueError("Проверьте границы и шаг окна или горизонта")
+    if not all(type(v)==int and v>0 for v in (trials,policy_trials,threads)):
+        raise ValueError("Проверьте число попыток и потоков")
+    if not all(len(v) and min(v)>=0 and 0 in v for v in (stops,takes)):
+        raise ValueError("Варианты стопа и цели должны включать 0 и не содержать отрицательных значений")
+    seed_scales=list(dict.fromkeys(tuple(x) for x in seed_scales))
     if len(folds)<2: raise ValueError('Need at least two full validation blocks; collect more history')
     dest=Path(dest); dest.mkdir(parents=True,exist_ok=True); core=data.load_core(root)
     # Study identity includes actual ordered raw input hashes and all research settings, not trial budget.
@@ -201,16 +210,16 @@ def walk_forward_search(root,ticker,d,raw,days,folds,dest,seed_scales=(),trials=
         for a in raw[day]: hh.update(np.ascontiguousarray(a).view(np.uint8))
     # Code hash avoids silent resume after execution/feature edits.
     for f in [Path(__file__),Path(data.__file__),Path(ex.__file__),Path(core.__file__),Path(data.clock.__file__)]: hh.update(f.read_bytes())
-    cfg=dict(session_contract=data.clock.contract(),ticker=ticker,raw_hash=hh.hexdigest(),folds=folds,policy_trials=policy_trials,threads=threads,seed=seed,min_fills=min_fills,min_days=min_days,cost=cost,clf_params=clf_params or data.CLF_PARAMS,reg_params=reg_params or data.REG_PARAMS,window=[25,2000,5],horizon=[15,1200,5])
-    key=hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()[:16]; run=dest/key; run.mkdir(exist_ok=True); write_json(run/'config.json',cfg)
+    cfg=dict(session_contract=data.clock.contract(),ticker=ticker,raw_hash=hh.hexdigest(),folds=folds,policy_trials=policy_trials,threads=threads,seed=seed,min_fills=min_fills,min_days=min_days,cost=cost,clf_params=clf_params or data.CLF_PARAMS,reg_params=reg_params or data.REG_PARAMS,window=window,horizon=horizon,stops=stops,takes=takes,initial_pairs=seed_scales,cluster=cluster,space=space)
+    key=hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()[:16]; run=dest/key; run.mkdir(exist_ok=True); write_json(run/'training.json',cfg)
     st=optuna.create_study(study_name='robust_scale',storage=f'sqlite:///{(run/"study.sqlite3").as_posix()}',load_if_exists=True,direction='maximize',sampler=optuna.samplers.TPESampler(seed=seed,n_startup_trials=8))
     if not st.trials:
-        for w,h in list(dict.fromkeys(seed_scales)):
-            if 25<=w<=2000 and 15<=h<=1200 and (w-25)%5==0 and (h-15)%5==0: st.enqueue_trial(dict(window=w,horizon=h))
+        for w,h in seed_scales:
+            if w in range(window[0],window[1]+1,window[2]) and h in range(horizon[0],horizon[1]+1,horizon[2]): st.enqueue_trial(dict(window=w,horizon=h))
     # Train-only clusters are identical across W/H trials within each fold.
-    cluster_objects=[data.fit_clusters(d,d.day.isin(f['train']),seed,threads) for f in folds]
+    cluster_objects=[data.fit_clusters(d,d.day.isin(f['train']),seed,threads,**(cluster or {})) for f in folds]
     def run_trial(t):
-        w=t.suggest_int('window',25,2000,step=5); h=t.suggest_int('horizon',15,1200,step=5)
+        w=t.suggest_int('window',*window[:2],step=window[2]); h=t.suggest_int('horizon',*horizon[:2],step=horizon[2])
         prior=next((x for x in st.trials if x.state in (optuna.trial.TrialState.COMPLETE,optuna.trial.TrialState.PRUNED) and x.params==t.params and 'fold_rows' in x.user_attrs),None)
         if prior:
             for k,v in prior.user_attrs.items(): t.set_user_attr(k,v)
@@ -227,8 +236,8 @@ def walk_forward_search(root,ticker,d,raw,days,folds,dest,seed_scales=(),trials=
             F={}; P={}
             for period in ['validation_a','validation_b']:
                 mask=d.day.isin(fold[period]).to_numpy(); pp,mu=data.predict_pair(pair,X[mask]); f=data.forecast(d.loc[mask],pp,mu,w,h,key); F[period]=f; P[period]=ex.prepare_with_signals(core,f)
-            p,ra=ex.choose_policy(core,P['validation_a'],fold['validation_a'],cost,policy_trials,seed,min_fills,min_days)
-            bp,bra=select_barriers(core,P['validation_a'],fold['validation_a'],p,cost,min_fills,min_days)
+            p,ra=ex.choose_policy(core,P['validation_a'],fold['validation_a'],cost,policy_trials,seed,min_fills,min_days,space=space)
+            bp,bra=select_barriers(core,P['validation_a'],fold['validation_a'],p,cost,min_fills,min_days,stops,takes)
             for variant,pol,ar,collection in [('base',p,ra,base),('sl_tp',bp,bra,protected)]:
                 br,_=ex.score_policy(core,P['validation_b'],pol,cost,fold['validation_b']); collection.append(br)
                 rows.append(dict(fold=fi,variant=variant,train_start=fold['train'][0],train_end=fold['train'][-1],a_start=fold['validation_a'][0],a_end=fold['validation_a'][-1],b_start=fold['validation_b'][0],b_end=fold['validation_b'][-1],train_n=int(tr.sum()),policy=pol,a_return=ar['total_return'],a_objective=ar['objective'],b_return=br['total_return'],b_objective=br['objective'],b_fills=br['fills'],b_episodes=br['episodes'],b_traded_days=br['traded_days'],b_drawdown=br['drawdown']))
@@ -263,4 +272,29 @@ def walk_forward_search(root,ticker,d,raw,days,folds,dest,seed_scales=(),trials=
         if best.value>0:
             data.export_research_bundle(run/'candidate_bundle',ticker,dict(pair=pair,clusters=cl,feature_names=names,w=w,h=h),w,h,pol,variant,key,fold['train'][-1],dict(fold=fi,policy_selected_on=fold['validation_a'],scale_selected_on='all development B blocks',independent=False),cost)
     T=pd.read_csv(run/'trials.csv'); q=T[T.state.eq('COMPLETE') & T.reused_trial.isna()]; fig,axes=plt.subplots(1,2,figsize=(12,5)); axes[0].scatter(q.trial,q.objective,s=18); axes[0].plot(q.trial,q.objective.cummax(),color='orange'); axes[0].set(xlabel='Trial',ylabel='Robust Sortino'); axes[0].axhline(0,color='gray',lw=.8); sc=axes[1].scatter(q.window,q.horizon,c=q.objective,cmap='RdYlGn'); axes[1].set(xlabel='Window, trades',ylabel='Horizon, sec'); fig.colorbar(sc,ax=axes[1]); fig.tight_layout(); fig.savefig(run/'optimization.png',dpi=150); plt.close(fig)
+    return run
+
+
+def build_selection(root, ticker, end, *, split, search, seeds=()):
+    """Одинаковый проход для 01 Mark 7 и первого запуска 01 Mark 8 с пустым каталогом."""
+    from datetime import date
+    date.fromisoformat(end)
+    if not all(type(x)==int and x>0 for x in split.values()):
+        raise ValueError("Размеры блоков должны быть положительными")
+    d, raw, days = data.development(root, ticker, end)
+    folds = data.folds_for(days, **split)
+    if len(folds)<2:
+        required = split['min_train'] + split['policy_days'] + 2 * split['validation_days']
+        raise RuntimeError(f"{ticker} — {len(days)} дней после прогрева, нужно минимум {required} и два блока проверки")
+    print(ticker, "• граница", end, "• фактический конец", max(raw), "• попыток всего", search["trials"])
+    print(pd.DataFrame([{k: f"{v[0]} — {v[-1]} ({len(v)})" for k,v in f.items()} for f in folds]))
+    parent = data.clock.scope(Path(root)/'research/tradeflow/mark_7/outputs')/ticker/'01_walkforward'
+    run = walk_forward_search(root, ticker, d, raw, days, folds, parent, seed_scales=seeds, **search)
+    info = json.loads((run/'selection.json').read_text(encoding='utf8'))
+    if not info['best_active']:
+        raise RuntimeError(f"{ticker} — ни один вариант не прошёл ограничения. См. {run/'trials.csv'}. Не подменяйте результат другим тикером.")
+    from uuid import uuid4
+    tmp=parent/(uuid4().hex+'.tmp')
+    write_json(tmp,dict(ticker=ticker,run_id=run.name,session_contract=data.clock.contract()))
+    tmp.replace(parent/'current.json')
     return run

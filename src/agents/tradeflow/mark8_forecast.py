@@ -214,7 +214,7 @@ def plan(symbol, c):
     if active is None:
         raise FileNotFoundError(f"{symbol} — для {data.clock.mode()} нет завершённого отбора Mark 7. "
             f"Запустите 01_robust_trial_selection.ipynb с RUN_WALK_FORWARD=True для {symbol}. "
-            "Проверьте 01_walkforward/<id>/selection.json, config.json, trials.csv и folds.csv.")
+            "Проверьте 01_walkforward/<id>/selection.json, training.json, trials.csv и folds.csv.")
     return active[1]["folds"], active
 
 
@@ -465,6 +465,7 @@ def train(symbol, c, dest):
             "session_contract": data.clock.contract(),
             "folds": folds,
             "raw_sha256": fingerprint,
+            "instrument": symbol,
             "development_end": c["development_end"],
             "raw_days": sorted(raw),
             "first_observed": min(raw),
@@ -478,10 +479,12 @@ def train(symbol, c, dest):
             raise ValueError(
                 "Fold raw fingerprint differs. The published calendar/checkpoints must match the tape."
             )
-        cfg = load(p / "config.json")
+        from .mark8_rank import training_record
+        cfg = load(training_record(p))
         if cfg["folds"] != folds or cfg["cost"] != 6 or cfg["ticker"] != symbol:
-            raise ValueError("Incompatible Mark 7 config")
+            raise ValueError("Не совпадают блоки, стоимость оборота или тикер Mark 7")
         pars = {k: cfg[k] for k in pars}
+        pars["cluster"] = cfg.get("cluster") or {}
         ref = c["reference_trial"].get(symbol, info["best_active"]["trial"])
         original = rank(f, c, ref)
         ids = list(
@@ -512,7 +515,7 @@ def train(symbol, c, dest):
         origin = "legacy_WF_" + package["run_id"]
     # Unsupervised preprocessing reused within each fold only.
     clusters = [
-        data.fit_clusters(d, d.day.isin(sp["train"]), pars["seed"], c["threads"]) for sp in folds
+        data.fit_clusters(d, d.day.isin(sp["train"]), pars["seed"], c["threads"], **pars.get("cluster",{})) for sp in folds
     ]
     rows = []
     for trial, w, h in requests:

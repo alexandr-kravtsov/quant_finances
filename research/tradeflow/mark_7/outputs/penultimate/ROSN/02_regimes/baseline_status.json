@@ -1,9 +1,0 @@
-{
-  "verified": true,
-  "ticker": "ROSN",
-  "run_id": "3fd8ff3133009d20",
-  "baseline_end": "2026-12-22",
-  "development_last_day": "2026-12-15",
-  "overlap_events": 527070,
-  "source": "stored_forecasts"
-}

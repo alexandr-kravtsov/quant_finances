@@ -131,11 +131,17 @@ def load_raw(root,ticker,last_day=None):
     """
     from src.agents.executor.features import normalize as normal, merge
     paths=sorted((Path(root)/'data/realtime'/ticker).glob('*/trades.parquet'))
-    if not paths: raise FileNotFoundError(f'No raw data for {ticker}')
+    if not paths: raise FileNotFoundError(f'Нет ленты для {ticker}. Нужны data/realtime/{ticker}/<дата>/trades.parquet')
     parts={}
     for path in paths:
         # Folder dates can disagree with actual dates. Filter AFTER normalization.
-        z=normal(pd.read_parquet(path))
+        tape=pd.read_parquet(path)
+        for col in tape.columns:
+            if str(col).lower() in ("secid","ticker","symbol","instrument"):
+                names=set(tape[col].dropna().astype(str).str.strip().str.upper().unique())
+                if names and names!={ticker}:
+                    raise ValueError(f"В папке {ticker} другая лента — {names} в {path}")
+        z=normal(tape)
         if last_day is not None: z=z[z.day.le(last_day)]
         for day,g in z.groupby('day',sort=False): parts.setdefault(str(day),[]).append(g)
     raw={}
@@ -146,7 +152,8 @@ def load_raw(root,ticker,last_day=None):
 
 def load_old(root,ticker):
     """Use EXACT Mark 6.4 local checkpoint, not a reconstruction with changed splits."""
-    out=clock.out6(root,ticker)
+    from .research_setup import folder6
+    out=folder6(root,ticker)
     m=json.loads((out/'manifest.json').read_text(encoding='utf-8')); ck=out/'checkpoints'/m['run_id']
     clock.require(m,out)
     cfg=json.loads((ck/'config.json').read_text(encoding='utf-8'))
@@ -166,12 +173,14 @@ def load_old(root,ticker):
         if len(dates[r.period])!=r.observed_days or sum(len(raw[x][0]) for x in dates[r.period])!=r.raw_trades or int(d.period.eq(r.period).sum())!=r.decision_events: raise RuntimeError('Coverage differs from published run')
     return out,ck,m,d,raw,dates,cfg
 
-def fit_clusters(d,train,seed=13,threads=4):
+def fit_clusters(d,train,seed=13,threads=4,*,rows=3000,k=5,restarts=5,eps=1.5,min_samples=20):
+    if not (rows>=k>=1 and restarts>=1 and eps>0 and min_samples>=1):
+        raise ValueError("Проверьте параметры кластеризации")
     train=np.asarray(train,bool); assert len(train)==len(d) and train.sum()>=5
     X=d[CLUSTER_COLS].replace([np.inf,-np.inf],np.nan); med=X.loc[train].median().fillna(0); X=X.fillna(med)
     with threadpool_limits(limits=threads):
-        sc=StandardScaler().fit(X.loc[train]); A=sc.transform(X.loc[train]).astype('float32'); rng=np.random.default_rng(seed); sample=A[rng.choice(len(A),min(3000,len(A)),replace=False)]
-        km=KMeans(n_clusters=5,n_init=5,random_state=seed).fit(sample); db=DBSCAN(eps=1.5,min_samples=20).fit(sample)
+        sc=StandardScaler().fit(X.loc[train]); A=sc.transform(X.loc[train]).astype('float32'); rng=np.random.default_rng(seed); sample=A[rng.choice(len(A),min(rows,len(A)),replace=False)]
+        km=KMeans(n_clusters=k,n_init=restarts,random_state=seed).fit(sample); db=DBSCAN(eps=eps,min_samples=min_samples).fit(sample)
         nn=NearestNeighbors(n_neighbors=1,n_jobs=threads).fit(db.components_) if len(db.core_sample_indices_) else None
     obj=dict(median=med,scaler=sc,kmeans=km,dbscan=db,dbscan_nearest_core=nn,cluster_cols=CLUSTER_COLS)
     k,b=cluster_predict(d.loc[train],obj)

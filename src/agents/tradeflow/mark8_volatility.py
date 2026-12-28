@@ -1,6 +1,5 @@
 """Optional file adapter to Volatility Mark 3. No change to either model or WF calendar."""
 
-import argparse
 from hashlib import sha256
 from pathlib import Path
 
@@ -11,7 +10,7 @@ from .mark8_forecast import data, raw_for, sha
 from .mark8_rank import HOME, ROOT, load, save
 
 
-def export_input(dest, cfg, symbol, output, vol_config):
+def export_input(dest, cfg, symbol, output):
     plan = load(dest / "fit/plan.json")
     if not plan["chosen"]:
         raise ValueError("FLAT selected, no champion to export")
@@ -24,7 +23,7 @@ def export_input(dest, cfg, symbol, output, vol_config):
     output.mkdir(parents=True, exist_ok=False)
     (output / "raw").mkdir()
     snapshots = data.build_base(raw, symbol)[["day", "ts", "price"]].copy()
-    snapshots["decision_ts_ns"] = snapshots.pop("ts").astype("int64")
+    snapshots["decision_ts_ns"] = snapshots.pop("ts").to_numpy(dtype="datetime64[ns]").astype("int64")
     snapshots = snapshots.rename(columns={"day": "session_date", "price": "price_observed"})
     snapshots["event_id"] = symbol + ":" + snapshots.decision_ts_ns.astype(str) + ":0"
     # Session boundary applied identically to train and validation in the adapter.
@@ -120,13 +119,6 @@ def export_input(dest, cfg, symbol, output, vol_config):
     }
     target = output / "vol_input.json"
     save(target, doc)
-    options = load(vol_config)
-    try:
-        relative = target.resolve().relative_to(ROOT).as_posix()
-    except ValueError:
-        relative = str(target.resolve())
-    options.update(input=relative, ticker=symbol, capital=cfg["capital"])
-    save(output / "vol_config.json", options)
     return doc
 
 
@@ -181,11 +173,28 @@ def joint_run(dest, cfg, symbol, output, vol_id, *, project=ROOT):
     decision = load(models / "decision.json")
     if decision["run_id"] != vol_id or decision["mode"] != "full":
         raise ValueError("Invalid Volatility run")
+    decision["hashes"] = {k.replace(chr(92), "/"): v for k,v in decision["hashes"].items()}
+    if document["instrument"]!=symbol or not document["folds"]:
+        raise ValueError("Несовпадение инструмента или пустой календарь")
     trial = load(dest / "fit/plan.json")["chosen"][0]
     state = load(dest / "state/manifest.json")
     if state["run_id"] != cfg["run_id"] or document["raw_sha256"] != state["raw_hash"]:
         raise ValueError("Wrong Mark 8 state lock")
+    data.clock.require(document, output)
+    data.clock.require(cfg, dest)
+    data.clock.require(state, dest)
+    if state["symbol"]!=symbol or document["instrument"]!=symbol:
+        raise ValueError("Разные тикеры")
+    cfg = cfg | state.get("stage_parameters",{})
     joint = output / vol_id
+    if joint.exists() and not (joint / "integration.json").is_file():
+        from uuid import uuid4
+        joint.rename(output/(vol_id+"_partial_"+uuid4().hex[:8]))
+    finished=(joint/"integration.json").is_file()
+    if finished:
+        previous=load(joint/"integration.json")
+        if previous["tf_run"]!=cfg["run_id"] or previous["vol_run"]!=vol_id or previous["trial"]!=trial:
+            raise ValueError("Запуск совместной проверки не соответствует выбранным моделям")
     gates = joint / "gates"
     digests = {}
     splits = load(dest / "fit/split.json")
@@ -225,10 +234,33 @@ def joint_run(dest, cfg, symbol, output, vol_id, *, project=ROOT):
             raise ValueError("Volatility identity mismatch")
         gate = decision_frame(scores, load(models / fold / "thresholds.json"), attach, decide)
         target = gates / symbol / f"trial_{trial}" / fold / "B.parquet"
-        target.parent.mkdir(exist_ok=False, parents=True)
-        gate.to_parquet(target, index=False, compression="zstd")
+        if finished:
+            if sha(target)!=previous["gate_sha256"][fold]:
+                raise ValueError("Изменена таблица сигналов фильтра")
+            pd.testing.assert_frame_equal(pd.read_parquet(target),gate.reset_index(drop=True),check_dtype=False)
+        else:
+            target.parent.mkdir(exist_ok=False, parents=True)
+            gate.to_parquet(target, index=False, compression="zstd")
         digests[fold] = sha(target)
+    csv=joint/"replay/comparison.csv"
+    if finished:
+        if previous.get("comparison_sha256")!=sha(csv) or previous.get("state_sha256")!=sha(dest/"state/comparison.csv"):
+            raise ValueError("Изменена итоговая таблица или исходный контроль")
+        return pd.read_csv(csv)
     table = compare(symbol, cfg | {"gate_dir": str(gates.resolve())}, dest, "state", joint=joint)
+    # Общий контроль при подключении фильтра должен воспроизводиться без изменений.
+    def controls(t):
+        return t[t.variant.isin(["unchanged","grid_A"])].sort_values(["variant","cost"])[
+            ["trial","cost","variant","compounded","worst_dd","episodes","fills","fees","turnover","missing","unresolved"]
+        ].reset_index(drop=True)
+    control=controls(table)
+    if set(control.variant)!={"grid_A","unchanged"} or control.duplicated(["variant","cost"]).any() or any(
+            set(g.cost)!=set(cfg["costs"]) for _,g in control.groupby("variant")):
+        raise ValueError("Нужны оба контрольных расчёта для всех ставок расходов")
+    pd.testing.assert_frame_equal(control,controls(pd.read_csv(dest/"state/comparison.csv")),
+                                  check_dtype=False,rtol=1e-9,atol=1e-8)
+    if table[["missing","unresolved"]].to_numpy().any():
+        raise ValueError("Есть пропуски или незакрытые позиции. Сравнение не подтверждено.")
     save(
         joint / "integration.json",
         {
@@ -236,6 +268,8 @@ def joint_run(dest, cfg, symbol, output, vol_id, *, project=ROOT):
             "vol_run": vol_id,
             "trial": trial,
             "gate_sha256": digests,
+            "comparison_sha256": sha(csv),
+            "state_sha256": sha(dest/"state/comparison.csv"),
             "synthetic": symbol == "SYN",
             "live": False,
             "selection": "frozen A, matched B",
@@ -253,35 +287,3 @@ def joint_run(dest, cfg, symbol, output, vol_id, *, project=ROOT):
     return table
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-id", required=True)
-    parser.add_argument("--symbol", default="GAZP")
-    parser.add_argument("--vol-id", help="Volatility Mark 3 full run after export")
-    args = parser.parse_args()
-    if Path(args.run_id).name != args.run_id or not args.run_id.startswith(("full_", "smoke_")):
-        raise ValueError("Expected a complete full or smoke TF run")
-    parent = HOME / "outputs" / args.run_id
-    cfg = load(parent / "run.json")
-    data.clock.require(cfg,parent)
-    if args.symbol not in cfg["tickers"] or load(parent / "selection.json")[args.symbol] != "ready":
-        raise ValueError("No matching TF run")
-    dest = parent / args.symbol
-    output = dest / "volatility"
-    if args.vol_id:
-        joint_run(dest, cfg, args.symbol, output, args.vol_id)
-        print(output / args.vol_id / "replay/comparison.csv")
-    else:
-        opt = ROOT / "research/volatility/mark_3/config.json"
-        if not opt.is_file():
-            raise FileNotFoundError("Install the optional Volatility Mark 3 package first")
-        export_input(dest, cfg, args.symbol, output, opt)
-        print(
-            'python -m src.agents.volatility.mark3_run --mode full --config "'
-            + str((output / "vol_config.json").relative_to(ROOT))
-            + '"'
-        )
-
-
-if __name__ == "__main__":
-    main()

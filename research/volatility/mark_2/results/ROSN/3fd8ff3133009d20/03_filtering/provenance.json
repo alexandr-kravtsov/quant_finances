@@ -1,9 +1,0 @@
-{
-  "run_id": "3fd8ff3133009d20",
-  "ticker": "ROSN",
-  "forecast_sha256": "a07b78816b8518d7c3a7382946055f29207d2e060db26155603a95f25e1b2b45",
-  "core_sha256": "7c07650ff28f97674a1726f5b108ecbd3a203bf0011c79da823b81585c72ec8a",
-  "h": 230,
-  "window": 265,
-  "policy": "utility"
-}

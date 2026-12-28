@@ -122,6 +122,11 @@ def rank(f, c, ref):
 
 from src.tradeflow import session_clock as clock
 
+def training_record(path):
+    # Фактические параметры уже обученных моделей, включая старый формат архива.
+    return path / ("training.json" if (path/"training.json").exists() else "config.json")
+
+
 def source(symbol, c):
     parent = clock.scope(WF) / symbol / "01_walkforward"
     current=parent/"current.json"
@@ -133,11 +138,14 @@ def source(symbol, c):
             raise ValueError(f"Проверьте {current}")
         return parent / rid
     if symbol in c["wf_runs"]:
-        return parent / c["wf_runs"][symbol]
+        rid = c["wf_runs"][symbol]
+        if not isinstance(rid, str) or not rid.isalnum():
+            raise ValueError("Проверьте MARK7_ID")
+        return parent / rid
     runs = [p.parent for p in parent.glob("*/folds.csv") if (p.parent / "selection.json").exists()
             and load(p.parent / "selection.json").get("session_contract") == clock.contract()]
     if len(runs) > 1:
-        raise ValueError(f"{symbol} — несколько расчётов Mark 7. В config.json задайте wf_runs для {symbol}: {[p.name for p in runs]}")
+        raise ValueError(f"{symbol} — несколько расчётов Mark 7. Укажите MARK7_ID в первой ячейке для {symbol}: {[p.name for p in runs]}")
     return runs[0] if runs else None
 
 

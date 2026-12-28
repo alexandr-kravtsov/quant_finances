@@ -1,2 +1,0 @@
-day,entry_ts,exit_ts,side,net,initial_equity,max_abs_exposure,reason,duration_sec,return_pct,entry_signal_ts,entry_regime,fold,variant,phase
-2026-12-08,2026-12-08 08:27:35+00:00,2026-12-08 18:39:17+00:00,long,-3332.295657727169,1000000.0,0.5013488960864272,day_end,36702.0,-0.3332295657727169,2026-12-08 08:27:33+00:00,0,3,C_improved_global,frozen

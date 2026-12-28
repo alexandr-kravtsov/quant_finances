@@ -61,9 +61,13 @@ def test_prefix():
     )
 
 
+def fixture_params():
+    return {'legacy_lot': 10, 'iterations': 120, 'threads': 4, 'capital': 1000000, 'weak': 0.5, 'strong': 1.2, 'fallback': 'deny', 'min_episodes': 20, 'quantiles': [0, 0.15, 0.3, 0.5, 0.7], 'targets': [1, 0.85, 0.7, 0.5, 0.3]}
+
+
 def test_integration():
-    rid = main("smoke", "forecast")
-    main("smoke", "gate", rid)
+    rid = main("smoke", "forecast", options=fixture_params())
+    main("smoke", "gate", rid, options=fixture_params())
     root = ROOT / "models/mark_8/volatility/TOY" / rid / "fold_0"
     f = DIR / "results" / rid / "fold_0"
     fills = pd.read_parquet(f / "fills.parquet")
@@ -126,9 +130,8 @@ def test_full_contract(tmp_path):
     j = tmp_path / "input.json"
     from src.tradeflow import session_clock as clock
     save(j, dict(session_contract=clock.contract(),instrument=ticker, tape=files, folds=[c], development_end=max(tape)))
-    cfg = read(DIR / "config.json") | dict(
+    cfg = fixture_params() | dict(
         input=str(j), iterations=5, quantiles=[0, 0.5]
     )
-    save(tmp_path / "config.json", cfg)
-    rid = main("full", config=tmp_path / "config.json")
+    rid = main("full", options=cfg)
     assert len(pd.read_csv(DIR / "results" / rid / "joint_fold_comparison.csv")) == 12

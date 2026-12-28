@@ -100,9 +100,9 @@ def fit(X, Y, split, h, opts):
         raise ValueError("insufficient resolved train/A")
     kw = dict(
         iterations=opts["iterations"],
-        depth=5,
-        learning_rate=0.07,
-        random_seed=53,
+        depth=opts.get("depth",5),
+        learning_rate=opts.get("learning_rate",0.07),
+        random_seed=opts.get("seed",53),
         thread_count=opts["threads"],
         verbose=False,
         allow_writing_files=False,
@@ -135,7 +135,7 @@ def fit(X, Y, split, h, opts):
         cols = [k + str(s) for s in opts["horizons"]]
         a = np.log(X[cols].clip(lower=0.01))
         med = a[train].median().fillna(0)
-        reg = Ridge().fit(a[train].fillna(med), y)
+        reg = Ridge(alpha=opts.get('ridge_alpha',1.)).fit(a[train].fillna(med), y)
         models[k + "HAR"] = (cols, med, reg)
         pred[k, "HAR"] = np.exp(reg.predict(a.fillna(med)))
         ew = pred[k, "EWMA"] = X["ew_" + k].values
@@ -146,7 +146,7 @@ def fit(X, Y, split, h, opts):
             r = Y[k].values[m].clip(0.01) / (cb[m] * w + ew[m] * (1 - w)).clip(0.01)
             return np.mean(r - np.log(r) - 1)
 
-        w = alpha[k] = min([0.25, 0.5, 0.75], key=loss) if m.any() else 0.5
+        w = alpha[k] = min(opts.get("blend_weights",[0.25, 0.5, 0.75]), key=loss) if m.any() else 0.5
         pred[k, "blend"] = cb * w + ew * (1 - w)
         pred[k, "equal"] = (cb + ew) / 2
     y = Y.ret.values

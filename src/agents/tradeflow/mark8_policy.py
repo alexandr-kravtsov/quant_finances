@@ -264,20 +264,27 @@ class Policy:
         return intent(action, "signal", target)
 
 
-def variants(theta, h):
-    base = {"entry": theta, "close": theta, "reverse": 1.25 * theta, "h": h}
+def variants(theta, h, rules=None):
+    r = rules or {}
+    early,late,slow = r.get("early",.75), r.get("late",1.25), r.get("slow",1.50)
+    if not (0<early<=1<=late<=slow and r.get("pause",60)>=0
+            and r.get("confirm_timeout",15)>0 and r.get("ttl",5)>0):
+        raise ValueError("Проверьте пороги закрытия, переворота и длительности в 03")
+    base = {"entry": theta, "close": theta, "reverse": late * theta, "h": h}
+    if r:
+        base.update(timeout=r.get("confirm_timeout",15), ttl=r.get("ttl",5))
     settings = {
         "state": {},
-        "early_close": {"close": 0.75 * theta},
-        "late_close": {"close": 1.25 * theta, "reverse": 1.5 * theta},
+        "early_close": {"close": early * theta},
+        "late_close": {"close": late * theta, "reverse": slow * theta},
         "reverse": {"reverse": theta},
-        "slow_reverse": {"reverse": 1.5 * theta},
+        "slow_reverse": {"reverse": slow * theta},
         "weak_close": {"weak": "close"},
         "reduce_once": {"weak": "reduce"},
         "confirm2": {"confirm": 2},
         "confirm3": {"confirm": 3},
         "agree": {"agreement": True},
-        "edge": {"agreement": True, "margin": 0.0},
-        "pause": {"cooldown": 60},
+        "edge": {"agreement": True, "margin": r.get("margin",0.0)},
+        "pause": {"cooldown": r.get("pause",60)},
     }
     return {k: base | v for k, v in settings.items()}

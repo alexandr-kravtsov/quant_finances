@@ -15,13 +15,20 @@ STAGES = ("frozen6", "mark6", "audit6", "selection7", "regimes7", "conditional7"
           "mark8", "vol2", "risk")
 
 
-def cells(path):
+def cells(path, symbol, mode):
     """Выполнить ячейки доверенного локального ноутбука без записи его вывода."""
     ns = {"__name__":"__main__"}
     print(path, clock.mode(), flush=True)
     for i, cell in enumerate(json.loads(path.read_text(encoding="utf8"))["cells"],1):
         if cell["cell_type"] == "code":
-            exec(compile("".join(cell["source"]),f"{path} / cell {i}","exec"),ns)
+            import re
+            body = "".join(cell["source"])
+            if "TICKER" not in ns:
+                for key,value in [("TICKER",symbol), ("EXIT_MODE",mode)]:
+                    body,n = re.subn(rf"(?m)^{key}\s*=.*$",f"{key}={value!r}",body,count=1)
+                    if n!=1:
+                        raise ValueError(f"Нет {key} в первой ячейке {path}")
+            exec(compile(body,f"{path} / cell {i}","exec"),ns)
     return ns
 
 
@@ -81,22 +88,23 @@ def fast6(symbol, source, target):
 
 
 def run_one(stage,symbol,target,source):
+    mode=clock.mode()
     if stage=="frozen6":
         import pandas as pd
         pd.DataFrame(fast6(symbol,source,target)).to_csv(target/clock.mode()/"metrics.csv",index=False)
     elif stage in ("mark6","audit6"):
         if stage=="mark6":
-            ns=cells(TF/"mark_6/order_flow_mark_6.4.ipynb")
+            ns=cells(TF/"mark_6/order_flow_mark_6.4.ipynb",symbol,mode)
             if ns.get("EXPORT_DIR") is None:
                 print("Победил вариант без позиции. Активная модель не экспортирована.")
                 return
-        cells(TF/"mark_6/JERICHON_mark_6_audit.ipynb")
+        cells(TF/"mark_6/JERICHON_mark_6_audit.ipynb",symbol,mode)
     elif stage.endswith("7"):
         prefix={"selection7":"01","regimes7":"02","conditional7":"03"}[stage]
-        cells(next((TF/"mark_7").glob(prefix+"_*.ipynb")))
+        cells(next((TF/"mark_7").glob(prefix+"_*.ipynb")),symbol,mode)
     elif stage=="mark8":
-        from src.agents.tradeflow.mark8 import run
-        run(mode="full",symbols=[symbol])
+        for path in sorted((TF/"mark_8").glob("0[123]_*.ipynb")):
+            cells(path,symbol,mode)
     elif stage=="vol2":
         from src.agents.volatility import data,study
         b=data.load_bundle(ROOT,symbol)

@@ -114,7 +114,8 @@ def baseline_replay(root,ticker,d,raw,dest):
                baseline_end=cov.end.max(),development_last_day=boundary,overlap_events=len(left),source=compare))
     return R
 
-def discovery(root,ticker,d,raw,days,dest,ks=(3,4,5),threads=4,seed=13,hmm_rows=60000,hmm_iters=12):
+def discovery(root,ticker,d,raw,days,dest,ks=(3,4,5),threads=4,seed=13,hmm_rows=60000,hmm_iters=12,*,switch=None,halves=(15,30,60,120,300)):
+    if 60 not in halves or len(set(halves))!=len(halves) or min(halves)<=0: raise ValueError("Для сверки включите 60 в список уникальных положительных периодов")
     dest=Path(dest); dest.mkdir(parents=True,exist_ok=True); meta,policy,_=read_strategy(root,ticker); periods,cov=original_periods(root,ticker,d)
     train_days=[x for x in days if x<=str(cov.loc[cov.period.eq('train'),'end'].iloc[0])]
     if not train_days: raise RuntimeError('No original Train')
@@ -132,9 +133,9 @@ def discovery(root,ticker,d,raw,days,dest,ks=(3,4,5),threads=4,seed=13,hmm_rows=
         _,_,_,old,_,_,_=data.load_old(root,ticker); paired=d[['ts','regime','smooth60']].merge(old[['ts','regime','smooth60','kmeans','dbscan']],on='ts',suffixes=('_new','_old')); z=pd.DataFrame(dict(ts=d.ts,k_new=k,b_new=b)); paired=paired.merge(z,on='ts')
         old_parity=dict(matched=len(paired),expected=int(old.day.isin(days).sum()),seed_mark6=seed6,regime_match=float((paired.regime_new==paired.regime_old).mean()),ewma_match=float((paired.smooth60_new==paired.smooth60_old).mean()),kmeans_match=float((paired.k_new==paired.kmeans).mean()),dbscan_match=float((paired.b_new==paired.dbscan).mean()))
     except (FileNotFoundError,RuntimeError) as e: old_parity=str(e)
-    model=reg.fit_regime_model(d,train_days,ks,hmm_rows,seed,threads,hmm_iters); table=reg.regime_table(d,model); table['kmeans']=k; table['dbscan']=b; table['period']=periods
+    model=reg.fit_regime_model(d,train_days,ks,hmm_rows,seed,threads,hmm_iters,**(switch or {})); table=reg.regime_table(d,model,halves); table['kmeans']=k; table['dbscan']=b; table['period']=periods
     assert np.array_equal(table.ewma_60.to_numpy(),d.smooth60.to_numpy()),'Original EWMA mismatch'
-    methods=['raw','ewma_15','ewma_30','ewma_60','ewma_120','ewma_300','hysteresis_60','kmeans','dbscan','hmm','hmm_hysteresis']
+    methods=['raw',*[f'ewma_{v}' for v in halves],'hysteresis_60','kmeans','dbscan','hmm','hmm_hysteresis']
     ep,summary,trans=reg.describe_regimes(table,methods); ep.to_csv(dest/'regime_episodes.csv',index=False); summary.to_csv(dest/'switches_by_day.csv',index=False); trans.to_csv(dest/'transitions_by_day.csv',index=False)
     table.to_parquet(dest/'regimes.parquet',index=False)
     # Within-model occupancy stability across chronological periods, no label renaming by returns.
@@ -192,10 +193,10 @@ def plot_day(q,path):
     ax[5].legend(ncol=5); ax[5].set_ylabel('Filtered probability'); ax[5].set_xlabel('MSK'); fig.suptitle(str(q.day.iloc[0])+' | full observed session, arbitrary state IDs'); fig.tight_layout(); fig.savefig(path,dpi=140); plt.close(fig)
 
 
-def fit_family(d,raw,w,h,train_days,next_start,threads=4,seed=13,ks=(3,4,5),hmm_rows=60000,hmm_iters=12,min_expert=5000,min_class=50,clf_params=None,reg_params=None):
+def fit_family(d,raw,w,h,train_days,next_start,threads=4,seed=13,ks=(3,4,5),hmm_rows=60000,hmm_iters=12,min_expert=5000,min_class=50,clf_params=None,reg_params=None,switch=None,cluster=None):
     z=data.scale_data(d,raw,w,h); r=z.r.to_numpy(float); tr=data.purged_mask(d,z,train_days,next_start)
     # No label fitting or preprocessing fit on validation days.
-    cl=data.fit_clusters(d,d.day.isin(train_days),seed,threads); rm=reg.fit_regime_model(d,train_days,ks,hmm_rows,seed,threads,hmm_iters); p,hard,hs=reg.regime_predictions(d,rm); ext=reg.extra_features(d,p,hs)
+    cl=data.fit_clusters(d,d.day.isin(train_days),seed,threads,**(cluster or {})); rm=reg.fit_regime_model(d,train_days,ks,hmm_rows,seed,threads,hmm_iters,**(switch or {})); p,hard,hs=reg.regime_predictions(d,rm); ext=reg.extra_features(d,p,hs)
     xa,na=data.feature_matrix(d,z,cl); xb,nb=data.feature_matrix(d,z,regime=False); xc,nc=data.feature_matrix(d,z,cl,extra=ext)
     fit=lambda X,m: data.fit_pair(X,r,m,threads,seed,clf_params,reg_params)
     pairs={'A_original':fit(xa,tr),'B_no_regime':fit(xb,tr),'C_improved_global':fit(xc,tr)}; experts={}; counts={}; y=data.class_labels(r)
@@ -225,20 +226,20 @@ def family_predict(bundle,mats,mask):
     for v,(a,b) in out.items(): assert np.allclose(a.sum(1),1) and np.isfinite(a).all() and np.isfinite(b).all()
     return out,hs,p
 
-def conditional_experiment(root,ticker,d,raw,folds,dest,threads=4,seed=13,ks=(3,4,5),hmm_rows=60000,hmm_iters=12,min_expert=5000,min_class=50,cost=6.,clf_params=None,reg_params=None,retune=False,policy_trials=12,min_fills=20,min_days=3):
+def conditional_experiment(root,ticker,d,raw,folds,dest,threads=4,seed=13,ks=(3,4,5),hmm_rows=60000,hmm_iters=12,min_expert=5000,min_class=50,cost=6.,clf_params=None,reg_params=None,retune=False,policy_trials=12,min_fills=20,min_days=3,switch=None,cluster=None,space=None):
     dest=Path(dest); dest.mkdir(parents=True,exist_ok=True); core=data.load_core(root); meta,policy,_=read_strategy(root,ticker); w,h=meta['window_trades'],meta['horizon_seconds']
     if len(folds)<2: raise ValueError('Need >=2 validation blocks, do not compensate with trials')
     rows=[]; daily=[]; counts=[]; states=[]; cutoff_rows=[]; economic_states=[]
     for fi,fold in enumerate(folds):
         print(f'Conditional fold {fi+1}/{len(folds)}',flush=True)
-        b,z,mats,tr=fit_family(d,raw,w,h,fold['train'],fold['validation_a'][0],threads,seed,ks,hmm_rows,hmm_iters,min_expert,min_class,clf_params,reg_params)
+        b,z,mats,tr=fit_family(d,raw,w,h,fold['train'],fold['validation_a'][0],threads,seed,ks,hmm_rows,hmm_iters,min_expert,min_class,clf_params,reg_params,switch,cluster)
         counts.append(dict(fold=fi,k=b['regime_model']['hmm']['k'],class_counts=b['expert_class_counts'],trained_experts=sorted(b['experts']),train_n=int(tr.sum())))
         A=d.day.isin(fold['validation_a']).to_numpy(); B=d.day.isin(fold['validation_b']).to_numpy(); ap,_,_=family_predict(b,mats,A); bp,hs,p=family_predict(b,mats,B)
         for variant in VARIANTS:
             pp,mu=ap[variant]; af=data.forecast(d.loc[A],pp,mu,w,h,f'fold{fi}'); pp,mu=bp[variant]; bf=data.forecast(d.loc[B],pp,mu,w,h,f'fold{fi}'); pa=ex.prepare_with_signals(core,af); pb=ex.prepare_with_signals(core,bf)
             policies=[('frozen',policy)]
             if retune:
-                pol,_=ex.choose_policy(core,pa,fold['validation_a'],cost,policy_trials,seed,min_fills,min_days); policies.append(('retuned_A',pol))
+                pol,_=ex.choose_policy(core,pa,fold['validation_a'],cost,policy_trials,seed,min_fills,min_days,space=space); policies.append(('retuned_A',pol))
             for phase,pol in policies:
                 for period,f,pr,mask,probs,means in [('validation_a',af,pa,A,*ap[variant]),('validation_b',bf,pb,B,*bp[variant])]:
                     r,dr=ex.score_policy(core,pr,pol,cost,fold[period],keep_daily=True); pm=data.prediction_metrics(z.r.to_numpy()[mask],probs,means,b['prior'])

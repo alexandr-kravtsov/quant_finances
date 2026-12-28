@@ -1,4 +1,4 @@
-import argparse, json, uuid, hashlib, joblib, sys
+import json, uuid, hashlib, joblib, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib
@@ -154,7 +154,7 @@ keys = "event_id session_date decision_ts_ns price_observed p_down p_flat p_up m
 
 def forecast(mode, ticker, tape, c, z, opt, out, model):
     h = int(c["H_seconds"])
-    hs = list(dict.fromkeys([h, 60, 140, 1200]))
+    hs = list(dict.fromkeys([h, *opt.get("extra_horizons",[60,140,1200])]))
     require(max(c["train"]) < min(c["A"]) <= max(c["A"]) < min(c["B"]), "fold order")
     period = {d: k for k in ["train", "A", "B"] for d in c[k]}
     require(
@@ -376,18 +376,21 @@ def gates(z, tape, c, opt, out, model):
                 if kind == "band":
                     cfg["hi"] = float(b.hi)
                 chosen[kind + str(round(r * 100))] = cfg
+    floor_retention=opt.get("min_retention",.7)
     eligible = [
         x
         for x in chosen.values()
-        if x["goal"] >= 0.7
-        and x["A_retention"] >= 0.7
+        if x["goal"] >= floor_retention
+        and x["A_retention"] >= floor_retention
         and x["A_retention"] * n >= opt["min_episodes"]
     ]
     best = max(
-        eligible or [x for x in chosen.values() if x["goal"] >= 0.7],
+        eligible,
         key=lambda x: x["A_net"],
         default=dict(mode="none", forecast="multi"),
     )
+    if not eligible:
+        print("Блок",c["fold_id"],"• на A нет фильтра с достаточным числом позиций. Оставляю контроль без фильтра.")
     save(
         model / "thresholds.json",
         dict(
@@ -417,7 +420,7 @@ def gates(z, tape, c, opt, out, model):
     }
     results = []
     logs = [[], [], [], []]
-    for cost in [6, 8, 12]:
+    for cost in opt.get("costs",[6,8,12]):
         for name in dict.fromkeys(v["forecast"] for v in variants.values()):
             b = ctx(name, "B")
             for vid, cfg in variants.items():
@@ -447,10 +450,11 @@ def gates(z, tape, c, opt, out, model):
                 for x, y in zip(d, daily):
                     x["delta"] = x["net"] - y["net"]
                 if len(d) >= 3:
-                    ix = np.random.default_rng(53).integers(
-                        0, len(d) - 2, (500, (len(d) + 2) // 3)
+                    draws=opt.get("bootstrap_draws",500)
+                    ix = np.random.default_rng(opt.get("seed",53)).integers(
+                        0, len(d) - 2, (draws, (len(d) + 2) // 3)
                     )
-                    ix = (ix[:, :, None] + np.arange(3)).reshape(500, -1)[:, : len(d)]
+                    ix = (ix[:, :, None] + np.arange(3)).reshape(draws, -1)[:, : len(d)]
                     m["delta_low"], m["delta_high"] = np.quantile(
                         np.array([x["delta"] for x in d])[ix].sum(1), [0.025, 0.975]
                     )
@@ -486,106 +490,132 @@ def clock_path(opt):
     return setup.folder6(ROOT,opt["ticker"])/"local_forecasts.parquet"
 
 
-def notebook(stage, mode=None, rid=None, tf_id=None):
-    """01 создаёт прогноз. 02 читает указатель только на успешный 01 своего режима."""
+def notebook(stage, *, ticker, mode, options, rid=None, tf_id=None, end=None, joint=True):
+    """Два этапа с параметрами из ячеек. Вход этапа 02 привязан к завершённому 01."""
     from src.tradeflow import research_setup as setup
-    opt=read(DIR/"config.json")
-    mode=mode or opt.get("notebook_mode","baseline")
-    ticker=setup.symbol() if mode!="smoke" else "TOY"
-    print("Volatility 3",mode,ticker,clock.mode())
+    from src.agents.tradeflow.mark8 import parent_run
+    from src.agents.tradeflow.mark8_volatility import export_input, joint_run
+    if mode not in ("full","baseline","smoke") or stage not in ("forecast","gate"):
+        raise ValueError("Проверьте MODE и этап")
+    if mode=="smoke":
+        if ticker!="TOY":
+            raise ValueError("Для встроенной проверки укажите TICKER = 'TOY'")
+    elif ticker in ("TOY","SYN"):
+        raise ValueError("Выберите биржевой тикер")
+    if mode!="full" and tf_id:
+        raise ValueError("Для привязки к Mark 8 требуется MODE = 'full'")
+    if stage=="gate" and mode=="full" and joint and options.get("fallback")!="deny":
+        raise ValueError("Для совместной проверки в 02 нужен fallback='deny'")
     key=DIR/"results"/f"last_{mode}_{ticker}_{clock.mode()}.json"
-    config=DIR/"config.json"
+    print("Волатильность 3",stage,mode,ticker,clock.mode())
+    if stage=="gate":
+        if rid is None:
+            if not key.exists():
+                raise FileNotFoundError(f"Сначала выполните 01_horizon_forecasts для {ticker}, {mode}, {clock.mode()}")
+            rid=read(key)["rid"]
+        require(isinstance(rid,str) and Path(rid).name==rid and rid.startswith(mode+"_"),"Неверный RID")
+        dest=DIR/"results"/rid
+        if not (dest/"forecast_complete.json").is_file() or not (dest/"training.json").is_file():
+            raise FileNotFoundError(f"Нет завершённых прогнозов 01 Волатильности 3 для {ticker} и RID={rid}. Повторите 01.")
+        marker=read(dest/"forecast_complete.json")
+        saved=read(dest/"training.json")
+        require(marker["ticker"]==ticker and saved["session_contract"]==clock.contract()
+                and saved["ticker"]==ticker, "Другой тикер или выход. Повторите 01.")
+        if mode=="full":
+            require(tf_id is None or tf_id==saved["tf_run_id"],"Другой запуск Mark 8. Повторите 01.")
+            tf_id=saved["tf_run_id"]
     if mode=="full":
-        from src.agents.tradeflow.mark8_rank import HOME, load
-        from src.agents.tradeflow.mark8_volatility import export_input
-        parent=HOME/"outputs"
-        tf_id=tf_id or opt.get("tradeflow_run_id")
-        if not tf_id:
-            candidates=[p.parent for p in sorted(parent.glob("full_*/selection.json"), reverse=True)
-                        if load(p).get(ticker)=="ready" and
-                        load(p.parent/"run.json").get("session_contract")==clock.contract()
-                        and load(p.parent/"run.json").get("development_end")==setup.settings()["development_end"]]
-            if not candidates: raise FileNotFoundError(f"Для {ticker} сначала выполните 01 Mark 8")
-            tf_id=candidates[0].name
-        if not tf_id.startswith("full_") or Path(tf_id).name!=tf_id: raise ValueError("tradeflow_run_id")
-        cfg=load(parent/tf_id/"run.json")
-        clock.require(cfg,tf_id)
-        if load(parent/tf_id/"selection.json").get(ticker)!="ready": raise ValueError("Тикер не готов в Mark 8")
-        dest=parent/tf_id/ticker
-        folder=dest/"volatility"
-        if not load(dest/"fit/plan.json")["chosen"]:
-            raise ValueError("Mark 8 выбрал отсутствие позиции. Нет активной стратегии для совместной проверки.")
-        if not (folder/"vol_config.json").exists() and stage=="forecast":
+        parent,cfg=parent_run(ticker,tf_id,end=end)
+        tf_id=parent.name
+        loc=parent/ticker
+        if not read(loc/"fit/plan.json")["chosen"]:
+            raise ValueError(f"{ticker} — Mark 8 оставил позицию нулевой. Активной стратегии нет. Для отдельного исследования 6.4 выберите baseline.")
+        folder=loc/"volatility"
+        if stage=="gate" and joint and not (loc/"state/manifest.json").is_file():
+            raise FileNotFoundError(f"Сначала выполните 03_stateful_policy Mark 8 для {ticker}, RUN_ID = '{tf_id}'")
+        if not folder.exists() and stage=="forecast":
             import tempfile
-            with tempfile.TemporaryDirectory(dir=dest) as tmp:
+            with tempfile.TemporaryDirectory(dir=loc) as tmp:
                 buf=Path(tmp)/"volatility"
-                export_input(dest,cfg,ticker,buf,config)
-                opts=load(buf/"vol_config.json")
-                opts.update(input=(folder/"vol_input.json").relative_to(ROOT).as_posix())
-                save(buf/"vol_config.json",opts)
+                export_input(loc,cfg,ticker,buf)
                 buf.rename(folder)
-        config=folder/"vol_config.json"
-        doc=load(folder/"vol_input.json")
-        if doc["instrument"]!=ticker or any(r["tf_run_id"]!=tf_id for r in doc["folds"]):
-            raise ValueError("Экспорт другого запуска Mark 8")
-        print("Trade Flow",tf_id)
+        path=folder/"vol_input.json"
+        doc=read(path)
+        clock.require(doc,path)
+        require(doc["instrument"]==ticker and doc["folds"] and all(
+            r["tf_run_id"]==tf_id and r["lot"]==cfg["lot_sizes"][ticker] for r in doc["folds"]),
+            "Не совпадает источник прогнозов или размер лота")
+        source=dict(input=path.relative_to(ROOT).as_posix(),tf_run_id=tf_id,capital=cfg["capital"],source_sha=sha(path))
+    elif mode=="baseline":
+        meta,_=setup.strategy6(ROOT,ticker)
+        source=dict(tf_run_id=meta["run_id"])
+    else:
+        source={}
     if stage=="forecast":
-        rid=main(mode,stage,config=config)
+        opts=dict(options,ticker=ticker,**source)
+        if not (opts["threads"]>0 and opts["iterations"]>=1 and 1<=opts["depth"]<=16
+                and opts["learning_rate"]>0 and opts.get("ridge_alpha",1.)>=0 and opts["capital"]>0 and opts["blend_weights"]
+                and all(0<=w<=1 for w in opts["blend_weights"]) and
+                all(type(v)==int and v>0 for v in opts["extra_horizons"])):
+            raise ValueError("Проверьте CatBoost, горизонты, веса и капитал в первой ячейке")
+        if mode=="baseline" and (type(opts["legacy_lot"])!=int or opts["legacy_lot"]<1):
+            raise ValueError("Проверьте число бумаг в лоте")
+        rid=main(mode,stage,options=opts)
         save(key,dict(rid=rid,tf_id=tf_id))
         return rid
-    if stage!="gate": raise ValueError(stage)
-    if not rid:
-        if not key.exists() or read(key)["tf_id"]!=tf_id:
-            raise FileNotFoundError("Для выбранного тикера и режима выполните 01_horizon_forecasts.ipynb")
-        rid=read(key)["rid"]
-    require(Path(rid).name==rid and rid.startswith(mode+"_"),"Идентификатор запуска")
-    dest=DIR/"results"/rid
-    saved=read(dest/"config.json")
-    marker=read(dest/"forecast_complete.json")
-    require(marker["ticker"]==ticker and saved["session_contract"]==clock.contract(),"Другой тикер или выход")
+    for k,v in source.items():
+        require(saved.get(k)==v, "Сменились исходные данные. Повторите 01.")
     if mode=="baseline":
-        meta,_=setup.strategy6(ROOT,ticker)
-        require(saved["tf_run_id"]==meta["run_id"] and marker["forecast_sha"]==sha(clock_path(saved)),
-                "Сменился Mark 6.4. Повторите 01.")
-    if mode=="full": require(saved["input"]==read(config)["input"],"Сменился Mark 8. Повторите 01.")
-    if (dest/"gate.lock").exists() and (dest/"summary.csv").exists():
+        require(marker["forecast_sha"]==sha(clock_path(saved)), "Сменились прогнозы 6.4. Повторите 01.")
+    require(not set(options).intersection(saved), "Нельзя изменить параметры обучения в этапе 02")
+    if (dest/"gate.lock").exists():
+        require(read(dest/"filters.json")==options, "Этап 02 уже выполнен с другими параметрами. Запустите новый 01 или укажите прежние параметры.")
+        require((dest/"summary.csv").is_file(), "Отсутствует итоговая таблица")
         print("Уже рассчитано",dest)
-        return rid
-    return main(mode,"gate",rid,config=config)
+    else:
+        main(mode,"gate",rid,options=saved,filters=options)
+    if mode=="full" and joint:
+        joint_run(loc,cfg,ticker,folder,rid)
+        print("Общий расчёт",folder/rid/"replay/comparison.csv")
+    return rid
 
 
-def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
+def main(mode, stage="all", rid=None, *, options, filters=None):
     if mode not in ("smoke","baseline","full") or stage not in ("all","forecast","gate"):
-        raise ValueError("Недопустимый этап или режим Volatility Mark 3")
-    opt = read(config) | dict(session_contract=clock.contract())
-    if mode=="baseline":
-        from src.tradeflow import research_setup as setup
-        ticker = setup.symbol() if Path(config).resolve()==(DIR/"config.json").resolve() else opt["ticker"]
-        lots=setup.settings()["lot_sizes"]
-        if ticker not in lots: raise ValueError(f"{ticker} — задайте размер лота в Mark 8")
-        opt.update(ticker=ticker,legacy_lot=lots[ticker])
-        meta,_=setup.strategy6(ROOT,ticker)
-        opt.update(tf_run_id=meta["run_id"])
+        raise ValueError("Недопустимый этап или режим Волатильности 3")
+    opt=dict(options,session_contract=clock.contract())
     rid = rid or mode + "_" + uuid.uuid4().hex[:12]
     require(Path(rid).name == rid and rid.startswith(mode + "_"), "run id")
     dest = DIR / "results" / rid
     ticker, tape, folds = inputs(mode, opt)
+    require(opt.get("ticker",ticker)==ticker,"Тикер отличается от источника")
     root = ROOT / "models/mark_8/volatility" / ticker / rid
     if stage != "gate":
         dest.mkdir(parents=True)
         root.mkdir(parents=True)
-        save(dest / "config.json", opt)
+        save(dest / "training.json", opt)
     else:
-        require(read(dest / "config.json") == opt, "config changed")
+        require(read(dest / "training.json") == opt, "Изменены параметры обучения")
         if (dest / "gate.lock").exists():
             raise FileExistsError(f"Этап 02 уже выполнен для {rid}. См. {dest}")
         if (dest / "forecast_complete.json").is_file():
             marker=read(dest / "forecast_complete.json")
             require(marker["ticker"]==ticker and marker["folds"]==[x[0] for x in folds], "Другие прогнозы или даты")
             if mode=="baseline": require(marker["forecast_sha"]==sha(clock_path(opt)), "Изменились прогнозы 6.4")
+    if stage!="forecast":
+        opt.update(filters or {})
+        rates=opt.get("costs",[6,8,12])
+        if not (len(rates)==len(set(rates)) and {6,8,12}<=set(rates) and min(rates)>=0 and
+                opt.get("bootstrap_draws",500)>0 and 0<opt.get("min_retention",.7)<=max(opt["targets"] or [0]) and
+                opt["fallback"] in ("deny","baseline") and opt["quantiles"] and opt["targets"] and
+                all(0<=x<=1 for x in opt["quantiles"]+opt["targets"]) and
+                0<=opt["weak"]<=opt["strong"] and opt["min_episodes"]>0):
+            raise ValueError("Проверьте пороги, число позиций и квантили в первой ячейке")
+        save(dest/"filters.json",filters or {})
     dates = [d for c, _ in folds for d in c["B"]]
     require(len(dates) == len(set(dates)), "overlapping B dates")
     tables = []
+    active_filters = []
     for c, z in folds:
         k = "fold_" + str(c["fold_id"])
         require(Path(k).name == k, "fold")
@@ -611,6 +641,7 @@ def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
             z = pd.read_parquet(out / "scores.parquet")
         if stage != "forecast":
             tables.append(gates(z, tape, c, opt, out, model))
+            active_filters.append(read(model/"thresholds.json")["challenger"]["mode"]!="none")
     if stage=="forecast":
         save(dest/"forecast_complete.json",dict(ticker=ticker,folds=[x[0] for x in folds],
             forecast_sha=sha(clock_path(opt)) if mode=="baseline" else None))
@@ -630,23 +661,24 @@ def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
         print(s)
         ok = (
             mode == "full"
+            and all(active_filters)
             and len(tables) >= 3
             and all(set(c["B"]) <= set(tape) for c, _ in folds)
             and all(
                 t.goal.dropna().size == 0
-                or t.loc[t.variant == "C", "goal"].iloc[0] >= 0.7
+                or t.loc[t.variant == "C", "goal"].iloc[0] >= opt.get("min_retention",.7)
                 for t in tables
                 if "goal" in t
             )
         )
-        for cost in [6, 8, 12]:
+        for cost in opt.get("costs",[6,8,12]):
             a, b = s.loc[cost, "B"], s.loc[cost, "C"]
             ok = (
                 ok
                 and b.compounded > a.compounded
                 and b.worst >= a.worst
                 and b.worst_fold_dd >= a.worst_fold_dd
-                and b.min_retention >= 0.7
+                and b.min_retention >= opt.get("min_retention",.7)
                 and b.min_episodes >= opt["min_episodes"]
             )
         save(
@@ -659,7 +691,7 @@ def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
                 live_approved=False,
                 run_id=rid,
                 hashes={
-                    str(x.relative_to(root)): sha(x)
+                    x.relative_to(root).as_posix(): sha(x)
                     for x in root.glob("*/*")
                     if x.is_file()
                 },
@@ -670,10 +702,3 @@ def main(mode="smoke", stage="all", rid=None, config=DIR / "config.json"):
     return rid
 
 
-if __name__ == "__main__":
-    a = argparse.ArgumentParser()
-    a.add_argument("--mode", choices=["smoke", "baseline", "full"], default="smoke")
-    a.add_argument("--stage", choices=["forecast", "gate", "all"], default="all")
-    a.add_argument("--rid")
-    a.add_argument("--config", default=DIR / "config.json")
-    main(**vars(a.parse_args()))

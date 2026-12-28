@@ -1,9 +1,0 @@
-{
-  "run_id": "4efd804c28cc7b2b",
-  "ticker": "MAGN",
-  "forecast_sha256": "29287777ffd61d1727c1dde054f5c64e4bc851405a01ca7245d6a04c54065c78",
-  "core_sha256": "7c07650ff28f97674a1726f5b108ecbd3a203bf0011c79da823b81585c72ec8a",
-  "h": 245,
-  "window": 785,
-  "policy": "reverse"
-}

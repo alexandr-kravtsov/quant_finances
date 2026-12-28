@@ -46,10 +46,14 @@ def paired_score(result, base, c):
     )
 
 
-def continuous_params(theta, h, x, y):
+def continuous_params(theta, h, x, y, rules=None):
     # Same feasible space and parameterization for both samplers.
     lo = max(1.0, x)
-    return {"entry": theta, "close": theta * x, "reverse": theta * (lo + (1.5 - lo) * y), "h": h}
+    r = rules or {}
+    kw = {"entry": theta, "close": theta*x, "reverse": theta*(lo+(r.get("slow",1.5)-lo)*y), "h": h}
+    if r:
+        kw.update(timeout=r.get("confirm_timeout",15), ttl=r.get("ttl",5))
+    return kw
 
 
 def choose(stream, meta, c, lot):
@@ -59,7 +63,9 @@ def choose(stream, meta, c, lot):
     h = meta["H_seconds"]
     theta = threshold(pol, c)
     original = reference(pol, h)
-    specs = variants(theta, h)
+    rules = c.get("rules",{})
+    specs = variants(theta, h, rules)
+    lower, upper = rules.get("early",.75), rules.get("late",1.25)
     base = run(stream, c, original, "unchanged", 6.0, lot)
     history = []
     cache = {}
@@ -101,7 +107,7 @@ def choose(stream, meta, c, lot):
         # One identical anchor plus stratified centers of n-1 intervals.
         rng = np.random.default_rng(seed)
         xy = [(1.0, 0.5)] + [
-            (0.75 + 0.5 * (i + 0.5) / (n - 1), (j + 0.5) / (n - 1))
+            (lower + (upper-lower) * (i + 0.5) / (n - 1), (j + 0.5) / (n - 1))
             for i, j in enumerate(rng.permutation(n - 1))
         ]
         sampler = optuna.samplers.TPESampler(seed=seed, n_startup_trials=4)
@@ -113,10 +119,10 @@ def choose(stream, meta, c, lot):
             for j in range(n):
                 if group == "tpe_A":
                     trial = study.ask()
-                    x, y = trial.suggest_float("x", 0.75, 1.25), trial.suggest_float("y", 0.0, 1.0)
+                    x, y = trial.suggest_float("x", lower, upper), trial.suggest_float("y", 0.0, 1.0)
                 else:
                     x, y = xy[j]
-                kw = continuous_params(theta, h, float(x), float(y))
+                kw = continuous_params(theta, h, float(x), float(y), rules)
                 score = evaluate(group, str(j), kw)
                 if group == "tpe_A":
                     study.tell(trial, list(score))
@@ -281,7 +287,7 @@ def compare(symbol, c, dest, stage, *, joint=None):
                 winners, rows = choose(A, m, c, lot)
                 history.extend([dict(trial=trial, fold=i, **r) for r in rows])
                 lock[str(i)] = winners
-                candidates.update(variants(threshold(pol, c), h))
+                candidates.update(variants(threshold(pol, c), h, c.get("rules")))
                 candidates.update({key: v["kw"] for key, v in winners.items()})
                 peer_id = c["consensus_peer"].get(symbol)
                 if (

@@ -243,22 +243,41 @@ def ledger(core,f,mode,params,scale,cost,wait,dates,stop_bps=0.,take_bps=0.):
 def eligible(r,min_fills=20,min_days=3):
     return np.isfinite(r['total_return']) and r['fills']>=min_fills and r['traded_days']>=min_days
 
-def choose_policy(core,prep,dates,cost=6.,trials=12,seed=13,min_fills=20,min_days=3,barriers=False,objective='sortino'):
+def choose_policy(core,prep,dates,cost=6.,trials=12,seed=13,min_fills=20,min_days=3,barriers=False,objective='sortino',space=None):
     """Only A passed to this function. Same Mark 6.4 policy space; optional SL/TP experiment."""
     scale=max(float(prep[1]['signal_q90']),1e-9); all_rows=[]
     def val(r): return float(r['objective'] if objective=='sortino' else r['total_return'])
+    space=space or {}
+    axes=dict(threshold=(.05,3.),fractional=(.05,1.5),decay=(.25,2.),edge=(0.,12.),risk=(.1,10.))
+    steps=space.get('steps',[.1,.25,.5])
+    utility_steps=space.get('utility_steps',[.1,.25,.5,1.])
+    bands=space.get('bands',[0.,.1,.25])
+    axes.update({k:space[k] for k in axes if k in space})
+    modes=space.get("modes",MODES)
+    if (not modes or set(modes)-set(MODES) or len(set(modes))!=len(modes)
+        or not steps or not utility_steps or not bands or min(steps+utility_steps)<=0 or min(bands)<0
+        or max(steps+utility_steps+bands)>1 or any(len(v)!=2 or v[1]<v[0] or v[0]<0 or
+            (key!='edge' and v[0]==0) for key,v in axes.items())):
+        raise ValueError("Проверьте диапазоны и режимы торговой политики")
     for i,mode in enumerate(MODES):
+        if mode not in modes: continue
         st=optuna.create_study(direction='maximize',sampler=optuna.samplers.TPESampler(seed=seed+i,n_startup_trials=4))
         if mode in ['timed','reverse','close_only']: seeds=[dict(threshold=x) for x in [.75,1.25,1.803156924576454,1.9461425419468603]]
         elif mode in ['latest','active']: seeds=[dict(threshold=x,step=.1,band=0.,**({'decay':1.} if mode=='active' else {})) for x in [.1,.5,1.]]
         else: seeds=[dict(step=.1,band=0.,edge=x,risk=.1) for x in [0.,2.,6.,8.]]
+        thr=axes['fractional' if mode in ('active','latest') else 'threshold']
+        grid=utility_steps if mode=='utility' else steps
+        # Стартовые точки должны лежать внутри выбранной области поиска.
+        limits=dict(axes,threshold=thr)
+        seeds=[p for p in seeds if all(limits[k][0]<=v<=limits[k][1] for k,v in p.items() if k in limits)
+               and p.get("step",grid[0]) in grid and p.get("band",bands[0]) in bands]
         for p in seeds[:trials]: st.enqueue_trial(p|({'stop_bps':0.,'take_bps':0.} if barriers else {}))
         def obj(t):
-            if mode in ['timed','reverse','close_only']: p=dict(threshold=t.suggest_float('threshold',.05,3.,log=True))
+            if mode in ['timed','reverse','close_only']: p=dict(threshold=t.suggest_float('threshold',*thr,log=True))
             elif mode in ['latest','active']:
-                p=dict(threshold=t.suggest_float('threshold',.05,1.5,log=True),step=t.suggest_categorical('step',[.1,.25,.5]),band=t.suggest_categorical('band',[0.,.1,.25]))
-                if mode=='active': p['decay']=t.suggest_float('decay',.25,2.,log=True)
-            else: p=dict(step=t.suggest_categorical('step',[.1,.25,.5,1.]),band=t.suggest_categorical('band',[0.,.1,.25]),edge=t.suggest_float('edge',0.,12.),risk=t.suggest_float('risk',.1,10.,log=True))
+                p=dict(threshold=t.suggest_float('threshold',*thr,log=True),step=t.suggest_categorical('step',grid),band=t.suggest_categorical('band',bands))
+                if mode=='active': p['decay']=t.suggest_float('decay',*axes['decay'],log=True)
+            else: p=dict(step=t.suggest_categorical('step',grid),band=t.suggest_categorical('band',bands),edge=t.suggest_float('edge',*axes['edge']),risk=t.suggest_float('risk',*axes['risk'],log=True))
             sl=t.suggest_categorical('stop_bps',[0.,20.,40.,80.,160.]) if barriers else 0.
             tp=t.suggest_categorical('take_bps',[0.,20.,40.,80.,160.,320.]) if barriers else 0.
             r,_=evaluate(core,prep,mode,p,scale,cost,dates,sl,tp)

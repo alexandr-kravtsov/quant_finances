@@ -1,0 +1,9 @@
+{
+  "verified": true,
+  "ticker": "GAZP",
+  "run_id": "68872db7b1f7e9d5",
+  "baseline_end": "2026-12-22",
+  "development_last_day": "2026-12-15",
+  "overlap_events": 424768,
+  "source": "stored_forecasts"
+}

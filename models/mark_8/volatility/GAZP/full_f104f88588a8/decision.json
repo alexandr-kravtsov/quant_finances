@@ -1,0 +1,19 @@
+{
+  "mode": "full",
+  "champion": "B",
+  "challenger": "C",
+  "development_only": true,
+  "live_approved": false,
+  "run_id": "full_f104f88588a8",
+  "hashes": {
+    "fold_0/manifest.json": "0fa4a77bf7b49c4dfd1ffe56bdbcbe2e93c1fa6e739614dfa39e4e56a8d719e6",
+    "fold_0/thresholds.json": "22b74969b5c93e1b4c4902a2d181cc93ea229cbcd122f0878125590534dda61e",
+    "fold_0/train.joblib": "afd83c4fc85a49d9a20478c6c5b51154150127c66da5899a3b5f8d420985756f",
+    "fold_1/manifest.json": "44979e824eef3604149cec25053ea22040ab80890bfd9c37eaf4ea7d761ce6e2",
+    "fold_1/thresholds.json": "3777f72472ebeb810c5e7651dc3fc86b53d66fbbecca1d1fcf3ce159bf1b5ab9",
+    "fold_1/train.joblib": "0f09a0e5d4bb576b9f9338b4bb83212f705b3c0ea7f27f5d0c0c61cb14fb6f50",
+    "fold_2/manifest.json": "e1c0bb1013aae0eaadaaded0e938c6119a2e65f2ece17483c4ed4a758569cb77",
+    "fold_2/thresholds.json": "548b82648b5a85910717464de752a07114eb989f0d94c963a21513195f5f69a3",
+    "fold_2/train.joblib": "bbfd1a5f9dae690606bdb74aa1886c4cf55a2bfbd89f73a396bf954969d72f0f"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "instrument": "GAZP",
+  "schema_version": 1,
+  "run_id": "full_20261229T183146Z_8857fbeb",
+  "source": "historical_proxy",
+  "trial": 59,
+  "fold_id": 0,
+  "W_trades": 1340,
+  "H_seconds": 545,
+  "policy": {
+    "mode": "utility",
+    "params": {
+      "step": 0.25,
+      "band": 0.1,
+      "edge": 11.591963257713923,
+      "risk": 0.9196567984785774
+    },
+    "scale": 0.16870673495075045,
+    "stop_bps": 0.0,
+    "take_bps": 0.0
+  },
+  "method": "Mark7 checkpoint",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "ref_run": "3f4924bc524c3d44",
+  "feature_version": "mark7_flow_ewma60",
+  "classification": "down,flat,up",
+  "probability_source": "global CatBoost",
+  "unknown_behavior": "global",
+  "regime_filter": "EWMA60 enter .55, margin .12, exit .35",
+  "history_sessions": 5,
+  "feature_ready_rule": "history >= 2W and finite dynamic features",
+  "feature_order": [
+    "move",
+    "vol",
+    "tfi",
+    "count",
+    "activity",
+    "impact",
+    "delta",
+    "persistence",
+    "concentration",
+    "share0_e60",
+    "share1_e60",
+    "share2_e60",
+    "switch_e60",
+    "tfi_25_e60",
+    "abs_tfi_e60",
+    "log_activity_e60",
+    "impact_25_e60",
+    "absorption_rate_e60",
+    "persistence_25_e60",
+    "kmeans_0",
+    "kmeans_1",
+    "kmeans_2",
+    "kmeans_3",
+    "kmeans_4",
+    "dbscan_-1",
+    "dbscan_0"
+  ],
+  "class_order": [
+    "down",
+    "flat",
+    "up"
+  ],
+  "label_bps": 8.0,
+  "training_through": "2026-11-05",
+  "training_n": 157293,
+  "split": {
+    "train": [
+      "2026-09-25",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09",
+      "2026-10-13",
+      "2026-10-15",
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28",
+      "2026-10-29",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-05"
+    ],
+    "validation_a": [
+      "2026-11-06",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13"
+    ],
+    "validation_b": [
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-23"
+    ]
+  },
+  "development_end": "2026-12-20",
+  "model_sha256": "d20a49b77c9c462672dbc6c2d499d13e91d39313f6c17e75eb0e9081797307af",
+  "model_file": "model.pkl",
+  "cost_model_id": "all_in_6bps_rt",
+  "params": {
+    "seed": 13,
+    "clf_params": {
+      "iterations": 174,
+      "depth": 6,
+      "learning_rate": 0.04878345386663297,
+      "l2_leaf_reg": 2.8327848221755256
+    },
+    "reg_params": {
+      "iterations": 150,
+      "depth": 5,
+      "learning_rate": 0.08
+    },
+    "cluster": {
+      "rows": 3000,
+      "k": 5,
+      "restarts": 5,
+      "eps": 1.5,
+      "min_samples": 20
+    }
+  },
+  "raw_sha256": "ec24ae722a022f270bb95c1436b5fc96a34dc94a4867288370e02c8b8615ecf2",
+  "lot_size": 10,
+  "clock_zone": "Europe/Moscow",
+  "threshold_history": "previous five valid sessions",
+  "clock": "UTC ns, exchange=received=available=decision (zero latency proxy)",
+  "step_sec": 5,
+  "wait_sec": 5,
+  "research_only": true,
+  "live_trading_approved": false,
+  "versions": {
+    "python": "3.12.4",
+    "catboost": "1.2.10",
+    "sklearn": "1.4.2",
+    "pandas": "2.2.2",
+    "numpy": "1.26.4"
+  },
+  "A": {
+    "rows": 39199,
+    "full_ready": 37338,
+    "unknown": 12892,
+    "sha256": "5dbeae3ace02ce9abcea0fc63d5017f54aad655cb13c5977123e997ccc6174eb"
+  },
+  "B": {
+    "rows": 57865,
+    "full_ready": 56935,
+    "unknown": 17717,
+    "sha256": "eb35e0fcf8cea51bb22137fd96c6fcca42444eadb865a86e460785bb1841673f"
+  }
+}

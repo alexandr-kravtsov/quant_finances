@@ -1,0 +1,9 @@
+{
+  "verified": true,
+  "ticker": "MAGN",
+  "run_id": "4efd804c28cc7b2b",
+  "baseline_end": "2026-12-22",
+  "development_last_day": "2026-12-15",
+  "overlap_events": 401812,
+  "source": "stored_forecasts"
+}

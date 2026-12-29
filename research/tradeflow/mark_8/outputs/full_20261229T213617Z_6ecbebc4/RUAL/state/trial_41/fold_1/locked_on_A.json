@@ -1,0 +1,203 @@
+{
+  "source": "validation_a",
+  "dates": [
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-12-01",
+    "2026-12-03"
+  ],
+  "winners": {
+    "grid_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "reverse",
+        "params": {
+          "threshold": 0.9465120385610226
+        },
+        "entry": 0.9465120385610226,
+        "h": 730,
+        "stop_bps": 0,
+        "take_bps": 160
+      }
+    },
+    "stratified_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "reverse",
+        "params": {
+          "threshold": 0.9465120385610226
+        },
+        "entry": 0.9465120385610226,
+        "h": 730,
+        "stop_bps": 0,
+        "take_bps": 160
+      }
+    },
+    "tpe_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "reverse",
+        "params": {
+          "threshold": 0.9465120385610226
+        },
+        "entry": 0.9465120385610226,
+        "h": 730,
+        "stop_bps": 0,
+        "take_bps": 160
+      }
+    }
+  },
+  "fixed_variants": {
+    "unchanged": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 0.9465120385610226
+      },
+      "entry": 0.9465120385610226,
+      "h": 730,
+      "stop_bps": 0,
+      "take_bps": 160
+    },
+    "flat": {
+      "mode": "flat"
+    },
+    "state": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "early_close": {
+      "entry": 0.9465120385610226,
+      "close": 0.709884028920767,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "late_close": {
+      "entry": 0.9465120385610226,
+      "close": 1.1831400482012784,
+      "reverse": 1.419768057841534,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "reverse": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 0.9465120385610226,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "slow_reverse": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.419768057841534,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "weak_close": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "weak": "close"
+    },
+    "reduce_once": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "weak": "reduce"
+    },
+    "confirm2": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "confirm": 2
+    },
+    "confirm3": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "confirm": 3
+    },
+    "agree": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "agreement": true
+    },
+    "edge": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "agreement": true,
+      "margin": 0.0
+    },
+    "pause": {
+      "entry": 0.9465120385610226,
+      "close": 0.9465120385610226,
+      "reverse": 1.1831400482012784,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "cooldown": 60
+    },
+    "grid_A": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 0.9465120385610226
+      },
+      "entry": 0.9465120385610226,
+      "h": 730,
+      "stop_bps": 0,
+      "take_bps": 160
+    },
+    "stratified_A": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 0.9465120385610226
+      },
+      "entry": 0.9465120385610226,
+      "h": 730,
+      "stop_bps": 0,
+      "take_bps": 160
+    },
+    "tpe_A": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 0.9465120385610226
+      },
+      "entry": 0.9465120385610226,
+      "h": 730,
+      "stop_bps": 0,
+      "take_bps": 160
+    }
+  },
+  "peer": null,
+  "forecast_sha256": "bad8ef00dc8d4ebdfeddc35c471167b161665329c70e9ea88abdaf51e07e3b6d",
+  "seed": 14
+}

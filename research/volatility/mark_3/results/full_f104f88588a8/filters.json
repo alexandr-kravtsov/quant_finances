@@ -1,0 +1,27 @@
+{
+  "weak": 0.5,
+  "strong": 1.2,
+  "fallback": "deny",
+  "min_episodes": 20,
+  "min_retention": 0.7,
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "bootstrap_draws": 500,
+  "quantiles": [
+    0.0,
+    0.15,
+    0.3,
+    0.5,
+    0.7
+  ],
+  "targets": [
+    1.0,
+    0.85,
+    0.7,
+    0.5,
+    0.3
+  ]
+}

@@ -1,0 +1,8 @@
+day,close_ts,delay_sec,last_before_proxy,exit_rule,exit_index
+2026-11-16,2026-11-16 17:24:10+00:00,0.0,False,penultimate,85927
+2026-11-17,2026-11-17 20:07:37+00:00,0.0,False,penultimate,110741
+2026-11-18,2026-11-18 20:26:37+00:00,0.0,False,penultimate,109734
+2026-11-19,2026-11-19 17:55:59+00:00,0.0,False,penultimate,159809
+2026-11-20,2026-11-20 14:51:47+00:00,0.0,False,penultimate,119998
+2026-11-21,2026-11-21 15:59:55+00:00,0.0,False,penultimate,42950
+2026-11-23,2026-11-23 18:17:54+00:00,0.0,False,penultimate,128469

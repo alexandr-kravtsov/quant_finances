@@ -1,0 +1,1400 @@
+{
+  "chosen": [
+    41,
+    99
+  ],
+  "study": [
+    41,
+    82
+  ],
+  "reference": 82,
+  "coverage": [
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-08-31",
+      "raw_trades": 30724,
+      "events": 4652
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-01",
+      "raw_trades": 39849,
+      "events": 6371
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-02",
+      "raw_trades": 26463,
+      "events": 4928
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-03",
+      "raw_trades": 24609,
+      "events": 4549
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-04",
+      "raw_trades": 40440,
+      "events": 6390
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-05",
+      "raw_trades": 855,
+      "events": 297
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-07",
+      "raw_trades": 21965,
+      "events": 5341
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-08",
+      "raw_trades": 33625,
+      "events": 6056
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-09",
+      "raw_trades": 21248,
+      "events": 4536
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-10",
+      "raw_trades": 24281,
+      "events": 5368
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-11",
+      "raw_trades": 39457,
+      "events": 4580
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-15",
+      "raw_trades": 18441,
+      "events": 4439
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-16",
+      "raw_trades": 21323,
+      "events": 4884
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-17",
+      "raw_trades": 29633,
+      "events": 5119
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-18",
+      "raw_trades": 16490,
+      "events": 3850
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-21",
+      "raw_trades": 17016,
+      "events": 3990
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-22",
+      "raw_trades": 26022,
+      "events": 5362
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-23",
+      "raw_trades": 24027,
+      "events": 4100
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-25",
+      "raw_trades": 31195,
+      "events": 6256
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-28",
+      "raw_trades": 33613,
+      "events": 6249
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-29",
+      "raw_trades": 30261,
+      "events": 4873
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-09-30",
+      "raw_trades": 27996,
+      "events": 4249
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-02",
+      "raw_trades": 10094,
+      "events": 2856
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-05",
+      "raw_trades": 39985,
+      "events": 7064
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-06",
+      "raw_trades": 18301,
+      "events": 4044
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-07",
+      "raw_trades": 23997,
+      "events": 5381
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-08",
+      "raw_trades": 11593,
+      "events": 3104
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-09",
+      "raw_trades": 13144,
+      "events": 3093
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-13",
+      "raw_trades": 23706,
+      "events": 4970
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-15",
+      "raw_trades": 18398,
+      "events": 4666
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-19",
+      "raw_trades": 38528,
+      "events": 6235
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-20",
+      "raw_trades": 25203,
+      "events": 5089
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-22",
+      "raw_trades": 16426,
+      "events": 3676
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-23",
+      "raw_trades": 18754,
+      "events": 4069
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-26",
+      "raw_trades": 15967,
+      "events": 5007
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-27",
+      "raw_trades": 15980,
+      "events": 3863
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-28",
+      "raw_trades": 17960,
+      "events": 4426
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-10-29",
+      "raw_trades": 21641,
+      "events": 5386
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-02",
+      "raw_trades": 15000,
+      "events": 3088
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-03",
+      "raw_trades": 19991,
+      "events": 4107
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-05",
+      "raw_trades": 21766,
+      "events": 4620
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-06",
+      "raw_trades": 12808,
+      "events": 3503
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-10",
+      "raw_trades": 19173,
+      "events": 4221
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-11",
+      "raw_trades": 26049,
+      "events": 3969
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-12",
+      "raw_trades": 31380,
+      "events": 5932
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-13",
+      "raw_trades": 16880,
+      "events": 4063
+    },
+    {
+      "fold": 0,
+      "part": "train",
+      "day": "2026-11-16",
+      "raw_trades": 15141,
+      "events": 3628
+    },
+    {
+      "fold": 0,
+      "part": "validation_a",
+      "day": "2026-11-17",
+      "raw_trades": 12677,
+      "events": 3725
+    },
+    {
+      "fold": 0,
+      "part": "validation_a",
+      "day": "2026-11-18",
+      "raw_trades": 10184,
+      "events": 3157
+    },
+    {
+      "fold": 0,
+      "part": "validation_a",
+      "day": "2026-11-19",
+      "raw_trades": 27940,
+      "events": 5121
+    },
+    {
+      "fold": 0,
+      "part": "validation_a",
+      "day": "2026-11-20",
+      "raw_trades": 42641,
+      "events": 6106
+    },
+    {
+      "fold": 0,
+      "part": "validation_a",
+      "day": "2026-11-21",
+      "raw_trades": 6571,
+      "events": 1859
+    },
+    {
+      "fold": 0,
+      "part": "validation_b",
+      "day": "2026-11-23",
+      "raw_trades": 19591,
+      "events": 4190
+    },
+    {
+      "fold": 0,
+      "part": "validation_b",
+      "day": "2026-11-24",
+      "raw_trades": 16827,
+      "events": 4154
+    },
+    {
+      "fold": 0,
+      "part": "validation_b",
+      "day": "2026-11-25",
+      "raw_trades": 14897,
+      "events": 3636
+    },
+    {
+      "fold": 0,
+      "part": "validation_b",
+      "day": "2026-11-26",
+      "raw_trades": 22076,
+      "events": 5297
+    },
+    {
+      "fold": 0,
+      "part": "validation_b",
+      "day": "2026-11-27",
+      "raw_trades": 14819,
+      "events": 3385
+    },
+    {
+      "fold": 0,
+      "part": "validation_b",
+      "day": "2026-12-01",
+      "raw_trades": 14713,
+      "events": 4081
+    },
+    {
+      "fold": 0,
+      "part": "validation_b",
+      "day": "2026-12-03",
+      "raw_trades": 21636,
+      "events": 5405
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-08-31",
+      "raw_trades": 30724,
+      "events": 4652
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-01",
+      "raw_trades": 39849,
+      "events": 6371
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-02",
+      "raw_trades": 26463,
+      "events": 4928
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-03",
+      "raw_trades": 24609,
+      "events": 4549
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-04",
+      "raw_trades": 40440,
+      "events": 6390
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-05",
+      "raw_trades": 855,
+      "events": 297
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-07",
+      "raw_trades": 21965,
+      "events": 5341
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-08",
+      "raw_trades": 33625,
+      "events": 6056
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-09",
+      "raw_trades": 21248,
+      "events": 4536
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-10",
+      "raw_trades": 24281,
+      "events": 5368
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-11",
+      "raw_trades": 39457,
+      "events": 4580
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-15",
+      "raw_trades": 18441,
+      "events": 4439
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-16",
+      "raw_trades": 21323,
+      "events": 4884
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-17",
+      "raw_trades": 29633,
+      "events": 5119
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-18",
+      "raw_trades": 16490,
+      "events": 3850
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-21",
+      "raw_trades": 17016,
+      "events": 3990
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-22",
+      "raw_trades": 26022,
+      "events": 5362
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-23",
+      "raw_trades": 24027,
+      "events": 4100
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-25",
+      "raw_trades": 31195,
+      "events": 6256
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-28",
+      "raw_trades": 33613,
+      "events": 6249
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-29",
+      "raw_trades": 30261,
+      "events": 4873
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-09-30",
+      "raw_trades": 27996,
+      "events": 4249
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-02",
+      "raw_trades": 10094,
+      "events": 2856
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-05",
+      "raw_trades": 39985,
+      "events": 7064
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-06",
+      "raw_trades": 18301,
+      "events": 4044
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-07",
+      "raw_trades": 23997,
+      "events": 5381
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-08",
+      "raw_trades": 11593,
+      "events": 3104
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-09",
+      "raw_trades": 13144,
+      "events": 3093
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-13",
+      "raw_trades": 23706,
+      "events": 4970
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-15",
+      "raw_trades": 18398,
+      "events": 4666
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-19",
+      "raw_trades": 38528,
+      "events": 6235
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-20",
+      "raw_trades": 25203,
+      "events": 5089
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-22",
+      "raw_trades": 16426,
+      "events": 3676
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-23",
+      "raw_trades": 18754,
+      "events": 4069
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-26",
+      "raw_trades": 15967,
+      "events": 5007
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-27",
+      "raw_trades": 15980,
+      "events": 3863
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-28",
+      "raw_trades": 17960,
+      "events": 4426
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-10-29",
+      "raw_trades": 21641,
+      "events": 5386
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-02",
+      "raw_trades": 15000,
+      "events": 3088
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-03",
+      "raw_trades": 19991,
+      "events": 4107
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-05",
+      "raw_trades": 21766,
+      "events": 4620
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-06",
+      "raw_trades": 12808,
+      "events": 3503
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-10",
+      "raw_trades": 19173,
+      "events": 4221
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-11",
+      "raw_trades": 26049,
+      "events": 3969
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-12",
+      "raw_trades": 31380,
+      "events": 5932
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-13",
+      "raw_trades": 16880,
+      "events": 4063
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-16",
+      "raw_trades": 15141,
+      "events": 3628
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-17",
+      "raw_trades": 12677,
+      "events": 3725
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-18",
+      "raw_trades": 10184,
+      "events": 3157
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-19",
+      "raw_trades": 27940,
+      "events": 5121
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-20",
+      "raw_trades": 42641,
+      "events": 6106
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-21",
+      "raw_trades": 6571,
+      "events": 1859
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-23",
+      "raw_trades": 19591,
+      "events": 4190
+    },
+    {
+      "fold": 1,
+      "part": "train",
+      "day": "2026-11-24",
+      "raw_trades": 16827,
+      "events": 4154
+    },
+    {
+      "fold": 1,
+      "part": "validation_a",
+      "day": "2026-11-25",
+      "raw_trades": 14897,
+      "events": 3636
+    },
+    {
+      "fold": 1,
+      "part": "validation_a",
+      "day": "2026-11-26",
+      "raw_trades": 22076,
+      "events": 5297
+    },
+    {
+      "fold": 1,
+      "part": "validation_a",
+      "day": "2026-11-27",
+      "raw_trades": 14819,
+      "events": 3385
+    },
+    {
+      "fold": 1,
+      "part": "validation_a",
+      "day": "2026-12-01",
+      "raw_trades": 14713,
+      "events": 4081
+    },
+    {
+      "fold": 1,
+      "part": "validation_a",
+      "day": "2026-12-03",
+      "raw_trades": 21636,
+      "events": 5405
+    },
+    {
+      "fold": 1,
+      "part": "validation_b",
+      "day": "2026-12-04",
+      "raw_trades": 23430,
+      "events": 5152
+    },
+    {
+      "fold": 1,
+      "part": "validation_b",
+      "day": "2026-12-07",
+      "raw_trades": 20353,
+      "events": 4846
+    },
+    {
+      "fold": 1,
+      "part": "validation_b",
+      "day": "2026-12-08",
+      "raw_trades": 19878,
+      "events": 4688
+    },
+    {
+      "fold": 1,
+      "part": "validation_b",
+      "day": "2026-12-09",
+      "raw_trades": 18049,
+      "events": 4647
+    },
+    {
+      "fold": 1,
+      "part": "validation_b",
+      "day": "2026-12-10",
+      "raw_trades": 10712,
+      "events": 3139
+    },
+    {
+      "fold": 1,
+      "part": "validation_b",
+      "day": "2026-12-11",
+      "raw_trades": 13851,
+      "events": 3682
+    },
+    {
+      "fold": 1,
+      "part": "validation_b",
+      "day": "2026-12-14",
+      "raw_trades": 27897,
+      "events": 6007
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-08-31",
+      "raw_trades": 30724,
+      "events": 4652
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-01",
+      "raw_trades": 39849,
+      "events": 6371
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-02",
+      "raw_trades": 26463,
+      "events": 4928
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-03",
+      "raw_trades": 24609,
+      "events": 4549
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-04",
+      "raw_trades": 40440,
+      "events": 6390
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-05",
+      "raw_trades": 855,
+      "events": 297
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-07",
+      "raw_trades": 21965,
+      "events": 5341
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-08",
+      "raw_trades": 33625,
+      "events": 6056
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-09",
+      "raw_trades": 21248,
+      "events": 4536
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-10",
+      "raw_trades": 24281,
+      "events": 5368
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-11",
+      "raw_trades": 39457,
+      "events": 4580
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-15",
+      "raw_trades": 18441,
+      "events": 4439
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-16",
+      "raw_trades": 21323,
+      "events": 4884
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-17",
+      "raw_trades": 29633,
+      "events": 5119
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-18",
+      "raw_trades": 16490,
+      "events": 3850
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-21",
+      "raw_trades": 17016,
+      "events": 3990
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-22",
+      "raw_trades": 26022,
+      "events": 5362
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-23",
+      "raw_trades": 24027,
+      "events": 4100
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-25",
+      "raw_trades": 31195,
+      "events": 6256
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-28",
+      "raw_trades": 33613,
+      "events": 6249
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-29",
+      "raw_trades": 30261,
+      "events": 4873
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-09-30",
+      "raw_trades": 27996,
+      "events": 4249
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-02",
+      "raw_trades": 10094,
+      "events": 2856
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-05",
+      "raw_trades": 39985,
+      "events": 7064
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-06",
+      "raw_trades": 18301,
+      "events": 4044
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-07",
+      "raw_trades": 23997,
+      "events": 5381
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-08",
+      "raw_trades": 11593,
+      "events": 3104
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-09",
+      "raw_trades": 13144,
+      "events": 3093
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-13",
+      "raw_trades": 23706,
+      "events": 4970
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-15",
+      "raw_trades": 18398,
+      "events": 4666
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-19",
+      "raw_trades": 38528,
+      "events": 6235
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-20",
+      "raw_trades": 25203,
+      "events": 5089
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-22",
+      "raw_trades": 16426,
+      "events": 3676
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-23",
+      "raw_trades": 18754,
+      "events": 4069
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-26",
+      "raw_trades": 15967,
+      "events": 5007
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-27",
+      "raw_trades": 15980,
+      "events": 3863
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-28",
+      "raw_trades": 17960,
+      "events": 4426
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-10-29",
+      "raw_trades": 21641,
+      "events": 5386
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-02",
+      "raw_trades": 15000,
+      "events": 3088
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-03",
+      "raw_trades": 19991,
+      "events": 4107
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-05",
+      "raw_trades": 21766,
+      "events": 4620
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-06",
+      "raw_trades": 12808,
+      "events": 3503
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-10",
+      "raw_trades": 19173,
+      "events": 4221
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-11",
+      "raw_trades": 26049,
+      "events": 3969
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-12",
+      "raw_trades": 31380,
+      "events": 5932
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-13",
+      "raw_trades": 16880,
+      "events": 4063
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-16",
+      "raw_trades": 15141,
+      "events": 3628
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-17",
+      "raw_trades": 12677,
+      "events": 3725
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-18",
+      "raw_trades": 10184,
+      "events": 3157
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-19",
+      "raw_trades": 27940,
+      "events": 5121
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-20",
+      "raw_trades": 42641,
+      "events": 6106
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-21",
+      "raw_trades": 6571,
+      "events": 1859
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-23",
+      "raw_trades": 19591,
+      "events": 4190
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-24",
+      "raw_trades": 16827,
+      "events": 4154
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-25",
+      "raw_trades": 14897,
+      "events": 3636
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-26",
+      "raw_trades": 22076,
+      "events": 5297
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-11-27",
+      "raw_trades": 14819,
+      "events": 3385
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-12-01",
+      "raw_trades": 14713,
+      "events": 4081
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-12-03",
+      "raw_trades": 21636,
+      "events": 5405
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-12-04",
+      "raw_trades": 23430,
+      "events": 5152
+    },
+    {
+      "fold": 2,
+      "part": "train",
+      "day": "2026-12-07",
+      "raw_trades": 20353,
+      "events": 4846
+    },
+    {
+      "fold": 2,
+      "part": "validation_a",
+      "day": "2026-12-08",
+      "raw_trades": 19878,
+      "events": 4688
+    },
+    {
+      "fold": 2,
+      "part": "validation_a",
+      "day": "2026-12-09",
+      "raw_trades": 18049,
+      "events": 4647
+    },
+    {
+      "fold": 2,
+      "part": "validation_a",
+      "day": "2026-12-10",
+      "raw_trades": 10712,
+      "events": 3139
+    },
+    {
+      "fold": 2,
+      "part": "validation_a",
+      "day": "2026-12-11",
+      "raw_trades": 13851,
+      "events": 3682
+    },
+    {
+      "fold": 2,
+      "part": "validation_a",
+      "day": "2026-12-14",
+      "raw_trades": 27897,
+      "events": 6007
+    },
+    {
+      "fold": 2,
+      "part": "validation_b",
+      "day": "2026-12-15",
+      "raw_trades": 20053,
+      "events": 5194
+    },
+    {
+      "fold": 2,
+      "part": "validation_b",
+      "day": "2026-12-21",
+      "raw_trades": 31520,
+      "events": 6083
+    },
+    {
+      "fold": 2,
+      "part": "validation_b",
+      "day": "2026-12-22",
+      "raw_trades": 28362,
+      "events": 5942
+    },
+    {
+      "fold": 2,
+      "part": "validation_b",
+      "day": "2026-12-23",
+      "raw_trades": 18409,
+      "events": 4520
+    },
+    {
+      "fold": 2,
+      "part": "validation_b",
+      "day": "2026-12-24",
+      "raw_trades": 19193,
+      "events": 4450
+    },
+    {
+      "fold": 2,
+      "part": "validation_b",
+      "day": "2026-12-25",
+      "raw_trades": 30778,
+      "events": 5718
+    },
+    {
+      "fold": 2,
+      "part": "validation_b",
+      "day": "2026-12-28",
+      "raw_trades": 34464,
+      "events": 8039
+    }
+  ],
+  "archive": true
+}

@@ -1,0 +1,166 @@
+{
+  "run_id": "full_20261229T183146Z_8857fbeb",
+  "symbol": "GAZP",
+  "raw_hash": "ec24ae722a022f270bb95c1436b5fc96a34dc94a4867288370e02c8b8615ecf2",
+  "through": "2026-12-20",
+  "scope": "diagnostic B; no auto-promotion",
+  "timing": "next strictly later tick within 5s",
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "cutoff": "penultimate",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "cutoff_missing": "exit plan required, at21 uses penultimate on short tapes",
+  "locked_on_A": {
+    "0": {
+      "grid_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.25,
+            "band": 0.1,
+            "edge": 11.591963257713923,
+            "risk": 0.9196567984785774
+          },
+          "entry": 1.0,
+          "h": 520,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "stratified_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.25,
+            "band": 0.1,
+            "edge": 11.591963257713923,
+            "risk": 0.9196567984785774
+          },
+          "entry": 1.0,
+          "h": 520,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "tpe_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.25,
+            "band": 0.1,
+            "edge": 11.591963257713923,
+            "risk": 0.9196567984785774
+          },
+          "entry": 1.0,
+          "h": 520,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      }
+    },
+    "1": {
+      "grid_A": {
+        "chosen": "late_close",
+        "kw": {
+          "entry": 1.803156924576454,
+          "close": 2.2539461557205676,
+          "reverse": 2.704735386864681,
+          "h": 520,
+          "timeout": 15,
+          "ttl": 5
+        }
+      },
+      "stratified_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "reverse",
+          "params": {
+            "threshold": 1.803156924576454
+          },
+          "entry": 1.803156924576454,
+          "h": 520,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "tpe_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "reverse",
+          "params": {
+            "threshold": 1.803156924576454
+          },
+          "entry": 1.803156924576454,
+          "h": 520,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      }
+    },
+    "2": {
+      "grid_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "reverse",
+          "params": {
+            "threshold": 1.803156924576454
+          },
+          "entry": 1.803156924576454,
+          "h": 520,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "stratified_A": {
+        "chosen": "3",
+        "kw": {
+          "entry": 1.803156924576454,
+          "close": 1.6028061551790702,
+          "reverse": 1.8532446169258,
+          "h": 520,
+          "timeout": 15,
+          "ttl": 5
+        }
+      },
+      "tpe_A": {
+        "chosen": "3",
+        "kw": {
+          "entry": 1.803156924576454,
+          "close": 1.6006632391580593,
+          "reverse": 2.280993712350086,
+          "h": 520,
+          "timeout": 15,
+          "ttl": 5
+        }
+      }
+    }
+  },
+  "synthetic": false,
+  "stage_parameters": {
+    "bootstrap_draws": 1000,
+    "min_dependency_days": 5,
+    "trace_stress": false,
+    "open_tolerance_sec": 120,
+    "state_theta_default": 1.8,
+    "paired_search": true,
+    "search_budget": 10,
+    "rules": {
+      "early": 0.75,
+      "late": 1.25,
+      "slow": 1.5,
+      "confirm_timeout": 15,
+      "ttl": 5,
+      "pause": 60,
+      "margin": 0.0
+    },
+    "consensus_peer": {
+      "SYN": 1
+    }
+  }
+}

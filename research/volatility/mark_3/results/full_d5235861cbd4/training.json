@@ -1,0 +1,24 @@
+{
+  "iterations": 120,
+  "depth": 5,
+  "learning_rate": 0.07,
+  "seed": 53,
+  "threads": 4,
+  "extra_horizons": [
+    60,
+    140,
+    1200
+  ],
+  "blend_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "ridge_alpha": 1.0,
+  "ticker": "MAGN",
+  "input": "research/tradeflow/mark_8/outputs/full_20261228T222258Z_55e7e7ea/MAGN/volatility/vol_input.json",
+  "tf_run_id": "full_20261228T222258Z_55e7e7ea",
+  "capital": 1000000,
+  "source_sha": "07266d54b43c88da950c14e249718650fed9db4f600b76e179d8e554ddbfee76",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry"
+}

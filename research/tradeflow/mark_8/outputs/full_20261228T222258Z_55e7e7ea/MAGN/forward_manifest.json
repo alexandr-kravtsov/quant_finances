@@ -1,0 +1,70 @@
+{
+  "run_id": "full_20261228T222258Z_55e7e7ea",
+  "schema_version": 1,
+  "development_only": true,
+  "not_before_exclusive": "2026-12-20",
+  "model_selection": "development B",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "policy_fit": "last fold A or original reference",
+  "cutoff_msk": "penultimate",
+  "no_auto_promotion": true,
+  "live_trading_approved": false,
+  "models": [
+    {
+      "role": "champion",
+      "trial": 205,
+      "model_sha256": "76be2b55d4b2c15f6b4e5d195eda97636eafdd8f46f7c9b3998768845963bbd1",
+      "manifest": "champion/manifest.json",
+      "train_end": "2026-11-25",
+      "policy": {
+        "mode": "utility",
+        "params": {
+          "step": 0.5,
+          "band": 0.25,
+          "edge": 11.729589264176703,
+          "risk": 0.8750169536660315
+        },
+        "scale": 0.12053285532836017,
+        "stop_bps": 0.0,
+        "take_bps": 0.0
+      },
+      "W_trades": 435,
+      "H_seconds": 805
+    },
+    {
+      "role": "challenger",
+      "trial": 202,
+      "model_sha256": "4ab6d26badbc5be6a16894eeae41229b15933d41b71d001beead3fd173bb8606",
+      "manifest": "challenger/manifest.json",
+      "train_end": "2026-11-25",
+      "policy": {
+        "mode": "close_only",
+        "params": {
+          "threshold": 1.803156924576454
+        },
+        "scale": 0.13507656846600186,
+        "stop_bps": 0,
+        "take_bps": 0
+      },
+      "W_trades": 545,
+      "H_seconds": 765
+    }
+  ],
+  "default": "champion",
+  "requires_streaming_parity": true,
+  "clock": "exchange proxy",
+  "execution_assumptions": {
+    "entry_budget": 0.998,
+    "lots": {
+      "GAZP": 10,
+      "ROSN": 1,
+      "SMLT": 1,
+      "VTBR": 1,
+      "YDEX": 1,
+      "SYN": 1,
+      "MAGN": 10
+    },
+    "all_in_bps": 6
+  },
+  "policy_status": "baseline frozen, overlays diagnostic only"
+}

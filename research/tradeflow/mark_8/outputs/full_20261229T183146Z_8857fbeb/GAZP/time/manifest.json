@@ -1,0 +1,24 @@
+{
+  "run_id": "full_20261229T183146Z_8857fbeb",
+  "symbol": "GAZP",
+  "raw_hash": "ec24ae722a022f270bb95c1436b5fc96a34dc94a4867288370e02c8b8615ecf2",
+  "through": "2026-12-20",
+  "scope": "diagnostic B; no auto-promotion",
+  "timing": "next strictly later tick within 5s",
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "cutoff": "penultimate",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "cutoff_missing": "exit plan required, at21 uses penultimate on short tapes",
+  "locked_on_A": {},
+  "synthetic": false,
+  "stage_parameters": {
+    "bootstrap_draws": 1000,
+    "min_dependency_days": 5,
+    "trace_stress": false,
+    "open_tolerance_sec": 120
+  }
+}

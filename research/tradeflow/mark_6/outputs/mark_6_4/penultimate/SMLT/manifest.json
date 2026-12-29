@@ -1,0 +1,30 @@
+{
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "run_id": "9027e4565822d007",
+  "ticker": "SMLT",
+  "objective": "sortino",
+  "downside_floor": 0.001,
+  "trial_budget": 200,
+  "policy_trials": 12,
+  "selected_trial": 5,
+  "best_active_trial": 5,
+  "scales": [
+    {
+      "name": "best",
+      "window": 1025,
+      "h": 570,
+      "trial": 5,
+      "mode": "close_only",
+      "params": {
+        "threshold": 0.75
+      },
+      "scale": 0.1866483140198586
+    }
+  ],
+  "fresh_test_start": null,
+  "max_entry_wait": 5.0,
+  "max_exit_wait": 5.0,
+  "annual_sessions": 252,
+  "elapsed_current_run_sec": 2434.0470000000005,
+  "cumulative_trial_compute_sec": 1484.6539999999914
+}

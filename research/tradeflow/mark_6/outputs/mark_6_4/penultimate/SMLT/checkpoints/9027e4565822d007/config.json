@@ -1,0 +1,49 @@
+{
+  "version": "mark64_clock_v2",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "clock_sha": "cc592d92d316655f4ff49dea1aed7acc7fb7b98c653987bf7d7e529b738f2001",
+  "tickers": [
+    "SMLT"
+  ],
+  "seed": 66,
+  "policy_trials": 12,
+  "objective": "sortino",
+  "downside_floor": 0.001,
+  "annual_sessions": 252,
+  "threads": 4,
+  "window_range": [
+    25,
+    2000,
+    20
+  ],
+  "h_range": [
+    15,
+    1200,
+    5
+  ],
+  "anchor": [
+    600,
+    300
+  ],
+  "step": 5,
+  "tune_max": null,
+  "label_bps": 8.0,
+  "cost": 6.0,
+  "max_entry_wait": 5.0,
+  "max_exit_wait": 5.0,
+  "fresh": null,
+  "min_fills": 20,
+  "min_days": 3,
+  "clf": {
+    "iterations": 174,
+    "depth": 6,
+    "learning_rate": 0.04878345386663297,
+    "l2_leaf_reg": 2.8327848221755256
+  },
+  "reg": {
+    "iterations": 150,
+    "depth": 5,
+    "learning_rate": 0.08
+  },
+  "core": "7c07650ff28f97674a1726f5b108ecbd3a203bf0011c79da823b81585c72ec8a"
+}

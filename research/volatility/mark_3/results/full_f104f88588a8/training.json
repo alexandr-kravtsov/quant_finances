@@ -1,0 +1,24 @@
+{
+  "iterations": 120,
+  "depth": 5,
+  "learning_rate": 0.07,
+  "seed": 53,
+  "threads": 4,
+  "extra_horizons": [
+    60,
+    140,
+    1200
+  ],
+  "blend_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "ridge_alpha": 1.0,
+  "ticker": "GAZP",
+  "input": "research/tradeflow/mark_8/outputs/full_20261229T183146Z_8857fbeb/GAZP/volatility/vol_input.json",
+  "tf_run_id": "full_20261229T183146Z_8857fbeb",
+  "capital": 1000000,
+  "source_sha": "cc637711b868b06c1242765add3fe69320e137f42484facdde2213c661c1a847",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry"
+}

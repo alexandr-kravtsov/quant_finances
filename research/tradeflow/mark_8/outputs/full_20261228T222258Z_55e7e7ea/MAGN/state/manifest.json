@@ -1,0 +1,180 @@
+{
+  "run_id": "full_20261228T222258Z_55e7e7ea",
+  "symbol": "MAGN",
+  "raw_hash": "019e93ddda7019e754ac87c760866b529d23160526fd3c938c166a0c2f55d107",
+  "through": "2026-12-20",
+  "scope": "diagnostic B; no auto-promotion",
+  "timing": "next strictly later tick within 5s",
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "cutoff": "penultimate",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "cutoff_missing": "exit plan required, at21 uses penultimate on short tapes",
+  "locked_on_A": {
+    "0": {
+      "grid_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.5,
+            "band": 0.0,
+            "edge": 8.460270652307253,
+            "risk": 0.34915219972875244
+          },
+          "entry": 1.0,
+          "h": 805,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "stratified_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.5,
+            "band": 0.0,
+            "edge": 8.460270652307253,
+            "risk": 0.34915219972875244
+          },
+          "entry": 1.0,
+          "h": 805,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "tpe_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.5,
+            "band": 0.0,
+            "edge": 8.460270652307253,
+            "risk": 0.34915219972875244
+          },
+          "entry": 1.0,
+          "h": 805,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      }
+    },
+    "1": {
+      "grid_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.1,
+            "band": 0.0,
+            "edge": 8.0,
+            "risk": 0.1
+          },
+          "entry": 1.0,
+          "h": 805,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "stratified_A": {
+        "chosen": "2",
+        "kw": {
+          "entry": 1.8,
+          "close": 1.5,
+          "reverse": 2.25,
+          "h": 805,
+          "timeout": 15,
+          "ttl": 5
+        }
+      },
+      "tpe_A": {
+        "chosen": "5",
+        "kw": {
+          "entry": 1.8,
+          "close": 1.4705836697641297,
+          "reverse": 2.245374242627101,
+          "h": 805,
+          "timeout": 15,
+          "ttl": 5
+        }
+      }
+    },
+    "2": {
+      "grid_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.5,
+            "band": 0.25,
+            "edge": 11.729589264176703,
+            "risk": 0.8750169536660315
+          },
+          "entry": 1.0,
+          "h": 805,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "stratified_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.5,
+            "band": 0.25,
+            "edge": 11.729589264176703,
+            "risk": 0.8750169536660315
+          },
+          "entry": 1.0,
+          "h": 805,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "tpe_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.5,
+            "band": 0.25,
+            "edge": 11.729589264176703,
+            "risk": 0.8750169536660315
+          },
+          "entry": 1.0,
+          "h": 805,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      }
+    }
+  },
+  "synthetic": false,
+  "stage_parameters": {
+    "bootstrap_draws": 1000,
+    "min_dependency_days": 5,
+    "trace_stress": false,
+    "open_tolerance_sec": 120,
+    "state_theta_default": 1.8,
+    "paired_search": true,
+    "search_budget": 10,
+    "rules": {
+      "early": 0.75,
+      "late": 1.25,
+      "slow": 1.5,
+      "confirm_timeout": 15,
+      "ttl": 5,
+      "pause": 60,
+      "margin": 0.0
+    },
+    "consensus_peer": {
+      "SYN": 1
+    }
+  }
+}

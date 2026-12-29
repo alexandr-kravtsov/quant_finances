@@ -1,0 +1,30 @@
+{
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "run_id": "78e41eb818cbcc01",
+  "ticker": "RUAL",
+  "objective": "sortino",
+  "downside_floor": 0.001,
+  "trial_budget": 200,
+  "policy_trials": 12,
+  "selected_trial": 173,
+  "best_active_trial": 173,
+  "scales": [
+    {
+      "name": "best",
+      "window": 105,
+      "h": 1060,
+      "trial": 173,
+      "mode": "timed",
+      "params": {
+        "threshold": 1.9461425419468603
+      },
+      "scale": 0.14840145152036294
+    }
+  ],
+  "fresh_test_start": null,
+  "max_entry_wait": 5.0,
+  "max_exit_wait": 5.0,
+  "annual_sessions": 252,
+  "elapsed_current_run_sec": 1234.4060000000009,
+  "cumulative_trial_compute_sec": 1166.1700000000183
+}

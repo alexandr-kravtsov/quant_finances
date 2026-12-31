@@ -1,0 +1,5 @@
+scope,branch,fold,scenario,risk_mode,cost,pair,identical,first_count,second_count
+MAGN,history,0,Mark8,original,6,C,True,19,19
+MAGN,history,0,Mark8,original,6,E,True,19,19
+MAGN,causal,0,base,identity,6,C,True,16,16
+MAGN,causal,0,base,identity,6,E,True,16,16

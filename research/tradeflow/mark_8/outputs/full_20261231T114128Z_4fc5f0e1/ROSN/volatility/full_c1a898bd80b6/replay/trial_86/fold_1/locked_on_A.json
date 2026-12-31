@@ -1,0 +1,195 @@
+{
+  "source": "validation_a",
+  "dates": [
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-12-01"
+  ],
+  "winners": {
+    "grid_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "reverse",
+        "params": {
+          "threshold": 1.803156924576454
+        },
+        "entry": 1.803156924576454,
+        "h": 510,
+        "stop_bps": 0.0,
+        "take_bps": 0.0
+      }
+    },
+    "stratified_A": {
+      "chosen": "8",
+      "kw": {
+        "entry": 1.803156924576454,
+        "close": 2.10368307867253,
+        "reverse": 2.2038584633712217,
+        "h": 510,
+        "timeout": 15,
+        "ttl": 5
+      }
+    },
+    "tpe_A": {
+      "chosen": "9",
+      "kw": {
+        "entry": 1.803156924576454,
+        "close": 2.0197630109160554,
+        "reverse": 2.1996281804280953,
+        "h": 510,
+        "timeout": 15,
+        "ttl": 5
+      }
+    }
+  },
+  "fixed_variants": {
+    "unchanged": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.803156924576454
+      },
+      "entry": 1.803156924576454,
+      "h": 510,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "flat": {
+      "mode": "flat"
+    },
+    "state": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "early_close": {
+      "entry": 1.803156924576454,
+      "close": 1.3523676934323405,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "late_close": {
+      "entry": 1.803156924576454,
+      "close": 2.2539461557205676,
+      "reverse": 2.704735386864681,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "reverse": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 1.803156924576454,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "slow_reverse": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.704735386864681,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "weak_close": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "weak": "close"
+    },
+    "reduce_once": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "weak": "reduce"
+    },
+    "confirm2": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "confirm": 2
+    },
+    "confirm3": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "confirm": 3
+    },
+    "agree": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "agreement": true
+    },
+    "edge": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "agreement": true,
+      "margin": 0.0
+    },
+    "pause": {
+      "entry": 1.803156924576454,
+      "close": 1.803156924576454,
+      "reverse": 2.2539461557205676,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "cooldown": 60
+    },
+    "grid_A": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.803156924576454
+      },
+      "entry": 1.803156924576454,
+      "h": 510,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "stratified_A": {
+      "entry": 1.803156924576454,
+      "close": 2.10368307867253,
+      "reverse": 2.2038584633712217,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "tpe_A": {
+      "entry": 1.803156924576454,
+      "close": 2.0197630109160554,
+      "reverse": 2.1996281804280953,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    }
+  },
+  "peer": null,
+  "forecast_sha256": "499c3578c884e07e52af1ac6f2e922ce6f59776550ae242b8ed2c5c22d087e07",
+  "seed": 14
+}

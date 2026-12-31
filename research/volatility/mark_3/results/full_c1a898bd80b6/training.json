@@ -1,0 +1,24 @@
+{
+  "iterations": 120,
+  "depth": 5,
+  "learning_rate": 0.07,
+  "seed": 53,
+  "threads": 4,
+  "extra_horizons": [
+    60,
+    140,
+    1200
+  ],
+  "blend_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "ridge_alpha": 1.0,
+  "ticker": "ROSN",
+  "input": "research/tradeflow/mark_8/outputs/full_20261231T114128Z_4fc5f0e1/ROSN/volatility/vol_input.json",
+  "tf_run_id": "full_20261231T114128Z_4fc5f0e1",
+  "capital": 1000000,
+  "source_sha": "d3bd652ffb35b9399aa54742bdb012fc1025e6f3c3505b43d02ddccaed9b5b78",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry"
+}

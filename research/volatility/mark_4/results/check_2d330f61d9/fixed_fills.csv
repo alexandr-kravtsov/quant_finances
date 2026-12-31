@@ -1,0 +1,13 @@
+scope,branch,fold,scenario,risk_mode,cost,variant,fixed_qty_cost,net_at_fixed_fills
+MAGN,history,0,Mark8,original,6,unchanged,6,-13439.542875000043
+MAGN,history,0,Mark8,original,6,vol,6,-13439.542875000043
+MAGN,history,0,Mark8,original,6,grid_A,6,-13439.542875000043
+MAGN,history,0,Mark8,original,6,vol_state,6,-13439.542875000043
+MAGN,history,0,Mark8,original,6,wait_full,6,-13439.542875000043
+MAGN,history,0,Mark8,original,6,ready_state,6,-13439.542875000043
+MAGN,causal,0,base,identity,6,unchanged,6,-17645.790523201693
+MAGN,causal,0,base,identity,6,vol,6,-17645.790523201693
+MAGN,causal,0,base,identity,6,grid_A,6,-17645.790523201693
+MAGN,causal,0,base,identity,6,vol_state,6,-17645.790523201693
+MAGN,causal,0,base,identity,6,wait_full,6,-17645.790523201693
+MAGN,causal,0,base,identity,6,ready_state,6,-17645.790523201693

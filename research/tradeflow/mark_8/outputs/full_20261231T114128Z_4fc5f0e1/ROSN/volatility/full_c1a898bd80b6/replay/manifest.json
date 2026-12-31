@@ -1,0 +1,156 @@
+{
+  "run_id": "full_20261231T114128Z_4fc5f0e1",
+  "symbol": "ROSN",
+  "raw_hash": "6d9f90d14c018ec64ac81529f8e825b6ddd978c122f337e86844ab54f68a69f6",
+  "through": "2026-12-28",
+  "scope": "diagnostic B; no auto-promotion",
+  "timing": "next strictly later tick within 5s",
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "cutoff": "penultimate",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "cutoff_missing": "exit plan required, at21 uses penultimate on short tapes",
+  "locked_on_A": {
+    "0": {
+      "grid_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.25,
+            "band": 0.1,
+            "edge": 9.787055560995261,
+            "risk": 0.8768244030473404
+          },
+          "entry": 1.0,
+          "h": 510,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "stratified_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.25,
+            "band": 0.1,
+            "edge": 9.787055560995261,
+            "risk": 0.8768244030473404
+          },
+          "entry": 1.0,
+          "h": 510,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "tpe_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.25,
+            "band": 0.1,
+            "edge": 9.787055560995261,
+            "risk": 0.8768244030473404
+          },
+          "entry": 1.0,
+          "h": 510,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      }
+    },
+    "1": {
+      "grid_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "reverse",
+          "params": {
+            "threshold": 1.803156924576454
+          },
+          "entry": 1.803156924576454,
+          "h": 510,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "stratified_A": {
+        "chosen": "8",
+        "kw": {
+          "entry": 1.803156924576454,
+          "close": 2.10368307867253,
+          "reverse": 2.2038584633712217,
+          "h": 510,
+          "timeout": 15,
+          "ttl": 5
+        }
+      },
+      "tpe_A": {
+        "chosen": "9",
+        "kw": {
+          "entry": 1.803156924576454,
+          "close": 2.0197630109160554,
+          "reverse": 2.1996281804280953,
+          "h": 510,
+          "timeout": 15,
+          "ttl": 5
+        }
+      }
+    },
+    "2": {
+      "grid_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.1,
+            "band": 0.0,
+            "edge": 6.0,
+            "risk": 0.1
+          },
+          "entry": 1.0,
+          "h": 510,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "stratified_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.1,
+            "band": 0.0,
+            "edge": 6.0,
+            "risk": 0.1
+          },
+          "entry": 1.0,
+          "h": 510,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      },
+      "tpe_A": {
+        "chosen": "unchanged",
+        "kw": {
+          "mode": "utility",
+          "params": {
+            "step": 0.1,
+            "band": 0.0,
+            "edge": 6.0,
+            "risk": 0.1
+          },
+          "entry": 1.0,
+          "h": 510,
+          "stop_bps": 0.0,
+          "take_bps": 0.0
+        }
+      }
+    }
+  },
+  "synthetic": false
+}

@@ -1,0 +1,224 @@
+{
+  "source": "validation_a",
+  "dates": [
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20"
+  ],
+  "winners": {
+    "grid_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "utility",
+        "params": {
+          "step": 0.25,
+          "band": 0.1,
+          "edge": 9.787055560995261,
+          "risk": 0.8768244030473404
+        },
+        "entry": 1.0,
+        "h": 510,
+        "stop_bps": 0.0,
+        "take_bps": 0.0
+      }
+    },
+    "stratified_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "utility",
+        "params": {
+          "step": 0.25,
+          "band": 0.1,
+          "edge": 9.787055560995261,
+          "risk": 0.8768244030473404
+        },
+        "entry": 1.0,
+        "h": 510,
+        "stop_bps": 0.0,
+        "take_bps": 0.0
+      }
+    },
+    "tpe_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "utility",
+        "params": {
+          "step": 0.25,
+          "band": 0.1,
+          "edge": 9.787055560995261,
+          "risk": 0.8768244030473404
+        },
+        "entry": 1.0,
+        "h": 510,
+        "stop_bps": 0.0,
+        "take_bps": 0.0
+      }
+    }
+  },
+  "fixed_variants": {
+    "unchanged": {
+      "mode": "utility",
+      "params": {
+        "step": 0.25,
+        "band": 0.1,
+        "edge": 9.787055560995261,
+        "risk": 0.8768244030473404
+      },
+      "entry": 1.0,
+      "h": 510,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "flat": {
+      "mode": "flat"
+    },
+    "state": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "early_close": {
+      "entry": 1.8,
+      "close": 1.35,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "late_close": {
+      "entry": 1.8,
+      "close": 2.25,
+      "reverse": 2.7,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "reverse": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 1.8,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "slow_reverse": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.7,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "weak_close": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "weak": "close"
+    },
+    "reduce_once": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "weak": "reduce"
+    },
+    "confirm2": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "confirm": 2
+    },
+    "confirm3": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "confirm": 3
+    },
+    "agree": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "agreement": true
+    },
+    "edge": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "agreement": true,
+      "margin": 0.0
+    },
+    "pause": {
+      "entry": 1.8,
+      "close": 1.8,
+      "reverse": 2.25,
+      "h": 510,
+      "timeout": 15,
+      "ttl": 5,
+      "cooldown": 60
+    },
+    "grid_A": {
+      "mode": "utility",
+      "params": {
+        "step": 0.25,
+        "band": 0.1,
+        "edge": 9.787055560995261,
+        "risk": 0.8768244030473404
+      },
+      "entry": 1.0,
+      "h": 510,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "stratified_A": {
+      "mode": "utility",
+      "params": {
+        "step": 0.25,
+        "band": 0.1,
+        "edge": 9.787055560995261,
+        "risk": 0.8768244030473404
+      },
+      "entry": 1.0,
+      "h": 510,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    },
+    "tpe_A": {
+      "mode": "utility",
+      "params": {
+        "step": 0.25,
+        "band": 0.1,
+        "edge": 9.787055560995261,
+        "risk": 0.8768244030473404
+      },
+      "entry": 1.0,
+      "h": 510,
+      "stop_bps": 0.0,
+      "take_bps": 0.0
+    }
+  },
+  "peer": null,
+  "forecast_sha256": "a1b3f19b6513017de21caeb15cffc95e2f1f564f533da41cb5830b9920c49a5f",
+  "seed": 13
+}

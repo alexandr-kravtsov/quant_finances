@@ -1,0 +1,3 @@
+day,event_id,submitted_ts_ns,filled_ts_ns,side,delta_lots,price,lot_size,notional,fee,price_source,q_before,q_after,equity,gross,net,exit_rule,reason,action,instrument,fold_id,cost_model_id,run_id,policy_variant,schema_version
+2026-11-25,ROSN:1795579375000000000:0,1795579375000000000,1795579377000000000,BUY,3084,323.6,1,997982.4,598.78944,trade_proxy,0,3084,999401.21056,0.0,-598.78944,,signal,OPEN_LONG,ROSN,0,all_in_12bps_rt,full_20261231T114128Z_4fc5f0e1,open_only,1
+2026-11-25,ROSN:1795598440000000000:0,1795598440000000000,1795598441000000000,SELL,-3084,325.65,1,1004304.6,602.5827599999999,trade_proxy,3084,0,1005120.8278,6322.19999999986,5719.6172399998595,,time_or_warmup,CLOSE,ROSN,0,all_in_12bps_rt,full_20261231T114128Z_4fc5f0e1,open_only,1

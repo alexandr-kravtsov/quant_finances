@@ -1,0 +1,24 @@
+{
+  "run_id": "full_20261231T114128Z_4fc5f0e1",
+  "symbol": "ROSN",
+  "raw_hash": "6d9f90d14c018ec64ac81529f8e825b6ddd978c122f337e86844ab54f68a69f6",
+  "through": "2026-12-28",
+  "scope": "diagnostic B; no auto-promotion",
+  "timing": "next strictly later tick within 5s",
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "cutoff": "penultimate",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "cutoff_missing": "exit plan required, at21 uses penultimate on short tapes",
+  "locked_on_A": {},
+  "synthetic": false,
+  "stage_parameters": {
+    "bootstrap_draws": 1000,
+    "min_dependency_days": 5,
+    "trace_stress": false,
+    "open_tolerance_sec": 120
+  }
+}

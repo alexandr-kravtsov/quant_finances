@@ -1,0 +1,13 @@
+scope,branch,fold,scenario,risk_mode,cost,variant,fixed_qty_cost,net_at_fixed_fills
+ROSN,history,0,Mark8,original,6,unchanged,6,-3401.499390000128
+ROSN,history,0,Mark8,original,6,vol,6,799.8265949998747
+ROSN,history,0,Mark8,original,6,grid_A,6,-3401.499390000128
+ROSN,history,0,Mark8,original,6,vol_state,6,799.8265949998747
+ROSN,history,0,Mark8,original,6,wait_full,6,799.8265949998747
+ROSN,history,0,Mark8,original,6,ready_state,6,799.8265949998747
+ROSN,causal,0,base,identity,6,unchanged,6,-1320.4668956180103
+ROSN,causal,0,base,identity,6,vol,6,2742.671906328993
+ROSN,causal,0,base,identity,6,grid_A,6,-1320.4668956180103
+ROSN,causal,0,base,identity,6,vol_state,6,2742.671906328993
+ROSN,causal,0,base,identity,6,wait_full,6,2742.671906328993
+ROSN,causal,0,base,identity,6,ready_state,6,2742.671906328993

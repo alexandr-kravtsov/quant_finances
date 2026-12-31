@@ -1,0 +1,7 @@
+scope,branch,fold,scenario,risk_mode,cost,pair,identical,first_count,second_count
+ROSN,causal,0,base,identity,6,C,True,484,484
+ROSN,causal,0,base,identity,6,E,True,484,484
+ROSN,causal,1,base,identity,6,C,True,270,270
+ROSN,causal,1,base,identity,6,E,True,270,270
+ROSN,causal,2,base,identity,6,C,True,1551,1551
+ROSN,causal,2,base,identity,6,E,True,1551,1551

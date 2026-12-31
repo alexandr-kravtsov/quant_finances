@@ -1,0 +1,13 @@
+scope,branch,fold,scenario,risk_mode,cost,variant,fixed_qty_cost,net_at_fixed_fills
+GAZP,history,0,Mark8,original,6,unchanged,6,-5142.0125100000305
+GAZP,history,0,Mark8,original,6,vol,6,-5142.0125100000305
+GAZP,history,0,Mark8,original,6,grid_A,6,-5142.0125100000305
+GAZP,history,0,Mark8,original,6,vol_state,6,-5142.0125100000305
+GAZP,history,0,Mark8,original,6,wait_full,6,-5142.0125100000305
+GAZP,history,0,Mark8,original,6,ready_state,6,-5142.0125100000305
+GAZP,causal,0,base,identity,6,unchanged,6,-5020.698535142117
+GAZP,causal,0,base,identity,6,vol,6,-5020.698535142117
+GAZP,causal,0,base,identity,6,grid_A,6,-5020.698535142117
+GAZP,causal,0,base,identity,6,vol_state,6,-5020.698535142117
+GAZP,causal,0,base,identity,6,wait_full,6,-5020.698535142117
+GAZP,causal,0,base,identity,6,ready_state,6,-5020.698535142117

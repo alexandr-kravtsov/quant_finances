@@ -1,0 +1,5 @@
+scope,branch,fold,scenario,risk_mode,cost,pair,identical,first_count,second_count
+SYN,causal,0,base,identity,6,C,False,335,351
+SYN,causal,0,base,identity,6,E,False,287,242
+SYN,causal,1,base,identity,6,C,False,309,340
+SYN,causal,1,base,identity,6,E,False,244,262

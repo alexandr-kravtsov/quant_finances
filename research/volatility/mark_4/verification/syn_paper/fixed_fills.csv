@@ -1,0 +1,13 @@
+scope,branch,fold,scenario,risk_mode,cost,variant,fixed_qty_cost,net_at_fixed_fills
+SYN,causal,0,base,identity,6,unchanged,6,613.4704979950329
+SYN,causal,0,base,identity,6,vol,6,728.7257788715651
+SYN,causal,0,base,identity,6,grid_A,6,758.1092024460668
+SYN,causal,0,base,identity,6,vol_state,6,921.863019533921
+SYN,causal,0,base,identity,6,wait_full,6,609.4939509411342
+SYN,causal,0,base,identity,6,ready_state,6,683.1030322470469
+SYN,causal,1,base,identity,6,unchanged,6,561.2063730993541
+SYN,causal,1,base,identity,6,vol,6,602.2019989136606
+SYN,causal,1,base,identity,6,grid_A,6,532.3909556636354
+SYN,causal,1,base,identity,6,vol_state,6,615.1576483190292
+SYN,causal,1,base,identity,6,wait_full,6,455.0078771464759
+SYN,causal,1,base,identity,6,ready_state,6,641.234372939798

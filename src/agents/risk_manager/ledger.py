@@ -190,7 +190,7 @@ class Ledger:
             raise ValueError("unknown reservation")
         del self.pending[order.event.instrument]
 
-    def confirm(self, order, price, lots=None):
+    def confirm(self, order, price, lots=None, *, reported=False):
         """Simulate a fill at the current marked price. Partial quantity is unsigned."""
         e = order.event
         s = e.instrument
@@ -202,7 +202,9 @@ class Ledger:
             or s in self.unavailable
         ):
             raise ValueError("mark fill price first")
-        if order.entry and (
+        # A confirmed paper receipt is a fact even if cancellation was requested.
+        # The default Mark 1 simulator still rejects unsafe hypothetical fills.
+        if order.entry and not reported and (
             self.kill
             or self.liquidate
             or not self.feasible()

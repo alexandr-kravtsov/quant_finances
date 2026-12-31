@@ -1,0 +1,5 @@
+scope,branch,fold,scenario,risk_mode,cost,pair,identical,first_count,second_count
+GAZP,history,0,Mark8,original,6,C,True,4,4
+GAZP,history,0,Mark8,original,6,E,True,4,4
+GAZP,causal,0,base,identity,6,C,True,3,3
+GAZP,causal,0,base,identity,6,E,True,3,3

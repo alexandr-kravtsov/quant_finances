@@ -1,0 +1,11 @@
+﻿action,value,result,events
+CLOSE,0,expired,8
+CLOSE,0,filled,58
+FLAT,hold,unchanged,15416
+HOLD,hold,unchanged,24341
+OPEN_LONG,1,filled,26
+OPEN_SHORT,-1,expired,11
+OPEN_SHORT,-1,filled,33
+REVERSE,-1,expired,15
+REVERSE,-1,filled,15
+REVERSE,1,filled,15

@@ -1,0 +1,203 @@
+{
+  "source": "validation_a",
+  "dates": [
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21"
+  ],
+  "winners": {
+    "grid_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "reverse",
+        "params": {
+          "threshold": 1.25
+        },
+        "entry": 1.25,
+        "h": 730,
+        "stop_bps": 160,
+        "take_bps": 80
+      }
+    },
+    "stratified_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "reverse",
+        "params": {
+          "threshold": 1.25
+        },
+        "entry": 1.25,
+        "h": 730,
+        "stop_bps": 160,
+        "take_bps": 80
+      }
+    },
+    "tpe_A": {
+      "chosen": "unchanged",
+      "kw": {
+        "mode": "reverse",
+        "params": {
+          "threshold": 1.25
+        },
+        "entry": 1.25,
+        "h": 730,
+        "stop_bps": 160,
+        "take_bps": 80
+      }
+    }
+  },
+  "fixed_variants": {
+    "unchanged": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.25
+      },
+      "entry": 1.25,
+      "h": 730,
+      "stop_bps": 160,
+      "take_bps": 80
+    },
+    "flat": {
+      "mode": "flat"
+    },
+    "state": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "early_close": {
+      "entry": 1.25,
+      "close": 0.9375,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "late_close": {
+      "entry": 1.25,
+      "close": 1.5625,
+      "reverse": 1.875,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "reverse": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.25,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "slow_reverse": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.875,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5
+    },
+    "weak_close": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "weak": "close"
+    },
+    "reduce_once": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "weak": "reduce"
+    },
+    "confirm2": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "confirm": 2
+    },
+    "confirm3": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "confirm": 3
+    },
+    "agree": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "agreement": true
+    },
+    "edge": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "agreement": true,
+      "margin": 0.0
+    },
+    "pause": {
+      "entry": 1.25,
+      "close": 1.25,
+      "reverse": 1.5625,
+      "h": 730,
+      "timeout": 15,
+      "ttl": 5,
+      "cooldown": 60
+    },
+    "grid_A": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.25
+      },
+      "entry": 1.25,
+      "h": 730,
+      "stop_bps": 160,
+      "take_bps": 80
+    },
+    "stratified_A": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.25
+      },
+      "entry": 1.25,
+      "h": 730,
+      "stop_bps": 160,
+      "take_bps": 80
+    },
+    "tpe_A": {
+      "mode": "reverse",
+      "params": {
+        "threshold": 1.25
+      },
+      "entry": 1.25,
+      "h": 730,
+      "stop_bps": 160,
+      "take_bps": 80
+    }
+  },
+  "peer": null,
+  "forecast_sha256": "dd19209bc98f5ee0d91185ec2fe8244e3a4cc91f774541449ada873a42a43076",
+  "seed": 13
+}

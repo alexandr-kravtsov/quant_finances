@@ -1,0 +1,64 @@
+{
+  "capital": 1000000,
+  "costs": [
+    6,
+    8,
+    12
+  ],
+  "min_fills": 20,
+  "min_days": 3,
+  "min_episodes": 10,
+  "min_retention": 0.2,
+  "max_dd": 0.1,
+  "reference_trial": {},
+  "target_trials": {},
+  "legacy_n": 6,
+  "threads": 4,
+  "seed": 13,
+  "state_theta_default": 1.8,
+  "min_dependency_days": 5,
+  "allow_refit": true,
+  "gate_dir": null,
+  "entry_budget": 0.998,
+  "paired_search": true,
+  "search_budget": 10,
+  "bootstrap_draws": 1000,
+  "trace_stress": false,
+  "open_tolerance_sec": 120,
+  "minimum_train_sessions": 15,
+  "consensus_peer": {
+    "SYN": 1
+  },
+  "development_end": "2026-12-28",
+  "lot_sizes": {
+    "GAZP": 10,
+    "ROSN": 1,
+    "RUAL": 10,
+    "SMLT": 1,
+    "VTBR": 1,
+    "YDEX": 1,
+    "MAGN": 10
+  },
+  "calendar": "per_symbol",
+  "wf_runs": {
+    "ROSN": "07024fc1e22628dd"
+  },
+  "exit_mode": "penultimate",
+  "session_contract": "tape-v3|penultimate|Europe/Moscow|no_same_ts_entry",
+  "cutoff_msk": "penultimate",
+  "require_resolved_A": true,
+  "tickers": [
+    "ROSN"
+  ],
+  "wf_inputs": {
+    "ROSN": {
+      "training.json": "f885f6e09f082bf396091986e1872abf69a5704ad961dd1e59fa76fc32dadc5b",
+      "selection.json": "c7f249f9e02115f5a351d81d22f856a30c483ca9169221f1c7f07b3f70d393f4",
+      "trials.csv": "8d5b27a73f3170dd51f03b8055e9f1f04b6db567c8ec3aa2ec6c27528f7e289a",
+      "folds.csv": "9d3ebf1a3e437cc117a022a85131056e7d992f61352ccf47873d9f2e701b9ce2"
+    }
+  },
+  "mode": "full",
+  "run_id": "full_20261231T114128Z_4fc5f0e1",
+  "signature": "011f0e31b8c551113d672b7368ba5595afe2d839646a1e68a0d32753ae2a579f"
+}

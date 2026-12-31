@@ -90,21 +90,21 @@ def labels(t,p,dt,h):
 
 from src.tradeflow import session_clock as clock
 
-def make_session(t,p,q,s):
+def make_session(t,p,q,s, *, attach_exit=True):
     if len(t)<25: return pd.DataFrame()
     buckets=t//(STEP*NS); first=np.r_[True,buckets[1:]!=buckets[:-1]]; dt=t[first]
     ix=np.searchsorted(t,dt,side='right')-1
     z=window_features(t,p,q,s,25,ix).add_suffix('_25'); _,ep,et=entry_data(t,p,dt)
     z['ts']=pd.to_datetime(dt,unit='ns',utc=True); z['price']=p[ix]; z['entry_price']=ep; z['entry_ts']=pd.to_datetime(et,unit='ns',utc=True)
     z['session_end']=pd.to_datetime(int(t[-1]),unit='ns',utc=True); z['last_price']=p[-1]
-    clock.attach(z,t,p)
+    if attach_exit: clock.attach(z,t,p)
     return z
 
-def build_base(raw,ticker):
+def build_base(raw,ticker, *, attach_exit=True):
     """Original four regimes and EWMA. Previous observed sessions only, max five."""
     frames=[]; history=[]
     for day in sorted(raw):
-        t,p,q,s=raw[day]; z=make_session(t,p,q,s)
+        t,p,q,s=raw[day]; z=make_session(t,p,q,s,attach_exit=attach_exit)
         if z.empty: continue
         ref=z[['tfi_25','activity_25','move_25']].dropna().copy()
         if ref.empty: continue

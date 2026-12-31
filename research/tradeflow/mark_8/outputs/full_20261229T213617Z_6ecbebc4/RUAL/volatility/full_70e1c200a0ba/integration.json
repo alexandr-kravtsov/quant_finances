@@ -1,0 +1,24 @@
+{
+  "tf_run": "full_20261229T213617Z_6ecbebc4",
+  "vol_run": "full_70e1c200a0ba",
+  "trial": 41,
+  "gate_sha256": {
+    "fold_0": "24476f020445532bb48e11167cd895d5a2e626f8df62c375b514d90edbd8132f",
+    "fold_1": "5e5d5ee76f0d4fe62c2bb486dcc25cbae3ff3ecf4751e0bd3b7bcd41be3c7873",
+    "fold_2": "996609ca868b0250913cc0c21dbfcc7252e136ef7d4b49f3859606300aee7249"
+  },
+  "comparison_sha256": "95dbde2070f6f8a0e05d144bfc7a078878484754678b59f3061abb8cdcdbff1b",
+  "state_sha256": "6298ba2547816c0dcfd728dfb03f3a36c41e9298d50683fac775ae33ab35610b",
+  "synthetic": false,
+  "live": false,
+  "selection": "frozen A, matched B",
+  "stress": "freeze RT6 gate",
+  "variants": {
+    "B": "unchanged",
+    "C": "vol",
+    "D": "grid_A",
+    "E": "vol_state",
+    "B_ready": "wait_full",
+    "D_ready": "ready_state"
+  }
+}
